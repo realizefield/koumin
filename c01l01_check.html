@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1 確認問題 グローバル化① | GAMBA公民</title>
+<style>
+:root{
+  --primary:#1d4ed8;--primary-light:#dbeafe;--primary-mid:#3b82f6;
+  --accent:#f59e0b;--accent-light:#fef3c7;
+  --success:#16a34a;--success-light:#dcfce7;
+  --danger:#dc2626;--danger-light:#fee2e2;
+  --purple:#7c3aed;--purple-light:#ede9fe;
+  --bg:#f0f4ff;--card:#fff;--border:#bfdbfe;
+  --text:#1e293b;--text-sub:#64748b;
+  --radius:12px;--shadow:0 2px 12px rgba(29,78,216,.10);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'BIZ UDPGothic','BIZ UDP Gothic','Meiryo',sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:15px;padding-bottom:80px;}
+
+/* ナビ */
+.topnav{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.82em;font-weight:700;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(29,78,216,.3);}
+.topnav .brand{opacity:.95;}
+.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;transition:.15s;}
+.topnav a:hover{color:#fff;}
+
+/* ヒーロー */
+.hero{background:linear-gradient(135deg,#4c1d95 0%,#7c3aed 55%,#1d4ed8 100%);color:#fff;padding:22px 18px 18px;position:relative;overflow:hidden;}
+.hero::before{content:'📋';position:absolute;right:16px;top:14px;font-size:4em;opacity:.12;pointer-events:none;}
+.crumb{font-size:.75em;opacity:.75;margin-bottom:5px;}
+.hero h1{font-size:clamp(1.15em,4.5vw,1.5em);font-weight:700;margin-bottom:5px;}
+.hero .sub{font-size:.82em;opacity:.88;line-height:1.6;}
+.hero .badges{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;}
+.hero .badge{display:inline-block;padding:3px 10px;border-radius:50px;font-size:.72em;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);}
+
+.wrap{max-width:720px;margin:0 auto;padding:0 12px;}
+
+/* 進捗バー */
+.progress-wrap{background:var(--card);border-bottom:1.5px solid var(--border);padding:10px 16px;position:sticky;top:42px;z-index:90;}
+.progress-inner{max-width:720px;margin:0 auto;}
+.progress-label{display:flex;justify-content:space-between;font-size:.76em;font-weight:700;color:var(--text-sub);margin-bottom:5px;}
+.progress-label span{color:var(--primary);}
+.progress-bar{background:#e2e8f0;border-radius:8px;height:8px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--primary));border-radius:8px;transition:width .4s ease;width:0%;}
+
+/* 注意書き */
+.info-box{background:var(--purple-light);border:1.5px solid #c4b5fd;border-radius:var(--radius);padding:12px 16px;margin:14px 0;font-size:.82em;line-height:1.7;color:#4c1d95;}
+.info-box strong{color:#6d28d9;}
+
+/* 問題カード */
+.q-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);margin:14px 0;box-shadow:var(--shadow);overflow:hidden;transition:border-color .2s;}
+.q-card.answered-correct{border-color:var(--success);}
+.q-card.answered-wrong{border-color:var(--danger);}
+
+.q-header{background:linear-gradient(135deg,#f5f3ff,#ede9fe);padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #ddd6fe;}
+.q-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--purple);color:#fff;font-size:.82em;font-weight:700;flex-shrink:0;}
+.q-type{font-size:.72em;font-weight:700;padding:2px 8px;border-radius:50px;background:#ede9fe;color:#6d28d9;border:1px solid #c4b5fd;}
+.q-diff{font-size:.72em;font-weight:700;padding:2px 8px;border-radius:50px;}
+.diff-1{background:#dcfce7;color:#14532d;border:1px solid #86efac;}
+.diff-2{background:#fef3c7;color:#78350f;border:1px solid #fcd34d;}
+.diff-3{background:#fee2e2;color:#7f1d1d;border:1px solid #fca5a5;}
+.q-pref{font-size:.7em;color:var(--text-sub);margin-left:auto;}
+
+.q-body{padding:14px 14px 10px;}
+.q-stem{font-size:.92em;line-height:1.8;margin-bottom:12px;font-weight:600;}
+.q-stem .blank{
+  display:inline-block;min-width:4em;padding:0 8px;
+  border-bottom:2px solid var(--purple);color:var(--purple);
+  font-weight:700;
+}
+
+/* 6択ボタン */
+.q-choices{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.q-c{
+  font-family:inherit;width:100%;text-align:left;
+  padding:9px 14px;border-radius:8px;
+  border:1.5px solid var(--border);background:#fff;
+  font-size:.86em;line-height:1.55;color:var(--text);
+  cursor:pointer;transition:all .15s;
+  -webkit-tap-highlight-color:transparent;
+  display:flex;align-items:flex-start;gap:8px;
+}
+.q-c:hover:not(:disabled){border-color:#a78bfa;background:var(--purple-light);transform:translateX(2px);}
+.q-c .choice-label{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#ede9fe;color:#6d28d9;font-size:.78em;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.q-c .choice-text{flex:1;}
+.q-c.correct{background:var(--success-light);border-color:var(--success);color:var(--success);}
+.q-c.correct .choice-label{background:var(--success);color:#fff;}
+.q-c.wrong{background:var(--danger-light);border-color:var(--danger);color:var(--danger);}
+.q-c.wrong .choice-label{background:var(--danger);color:#fff;}
+.q-c:disabled{cursor:not-allowed;transform:none;}
+
+/* 解説 */
+.q-exp{display:none;margin:8px 0 4px;padding:10px 14px;border-radius:8px;font-size:.84em;line-height:1.75;}
+.q-exp.show{display:block;animation:fadeIn .25s ease;}
+.q-exp.exp-correct{background:var(--success-light);border-left:3px solid var(--success);}
+.q-exp.exp-wrong{background:var(--danger-light);border-left:3px solid var(--danger);}
+.q-exp .key{font-weight:700;color:#14532d;}
+.q-exp .ng{font-weight:700;color:var(--danger);}
+
+.q-source{font-size:.7em;color:var(--text-sub);text-align:right;padding:0 14px 10px;}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(-5px);}to{opacity:1;transform:translateY(0);}}
+
+/* スコアパネル */
+#score-panel{display:none;background:var(--card);border:2px solid var(--purple);border-radius:var(--radius);margin:16px 0;padding:22px;text-align:center;box-shadow:0 4px 20px rgba(124,58,237,.15);}
+.score-title{font-size:.9em;font-weight:700;color:var(--purple);margin-bottom:8px;}
+.score-main{font-size:2.2em;font-weight:700;color:var(--primary);margin:6px 0;}
+.score-stars{font-size:1.8em;margin:6px 0;}
+.score-msg{font-size:.9em;color:var(--text-sub);margin-bottom:14px;line-height:1.65;}
+.score-breakdown{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;}
+.score-chip{padding:4px 14px;border-radius:50px;font-size:.78em;font-weight:700;}
+.chip-ok{background:var(--success-light);color:var(--success);border:1px solid #86efac;}
+.chip-ng{background:var(--danger-light);color:var(--danger);border:1px solid #fca5a5;}
+.retry-btn{font-family:inherit;padding:9px 22px;border-radius:50px;background:var(--purple);color:#fff;border:none;font-size:.86em;font-weight:700;cursor:pointer;transition:.15s;margin:4px;}
+.retry-btn:hover{background:#6d28d9;}
+.retry-btn.outline{background:#fff;color:var(--purple);border:2px solid var(--purple);}
+.retry-btn.outline:hover{background:var(--purple-light);}
+
+/* ページナビ */
+.pagenav{display:flex;gap:8px;padding:16px 12px 0;max-width:720px;margin:0 auto;}
+.pagenav a{flex:1;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:12px 14px;text-decoration:none;color:var(--text);transition:all .15s;display:block;}
+.pagenav a:hover{border-color:var(--primary-mid);box-shadow:var(--shadow);}
+.pagenav a.next{text-align:right;border-color:var(--primary);background:var(--primary-light);}
+.pagenav a .label{display:block;font-size:.72em;color:var(--text-sub);margin-bottom:2px;}
+.pagenav a .title{display:block;font-size:.88em;font-weight:700;color:var(--primary);}
+
+/* 花吹雪 */
+.hanafubuki-overlay{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;}
+.petal{position:absolute;top:-20px;animation:fall linear forwards;opacity:.9;}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);}80%{opacity:.9;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+
+/* 合格オーバーレイ */
+.pass-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s;}
+.pass-overlay.show{opacity:1;pointer-events:all;}
+.pass-dialog{background:#fff;border-radius:20px;padding:32px 28px;text-align:center;max-width:340px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,.25);transform:scale(.85);transition:transform .3s;}
+.pass-overlay.show .pass-dialog{transform:scale(1);}
+.pass-emoji{font-size:3.2em;margin-bottom:8px;}
+.pass-dialog h2{font-size:1.7em;font-weight:700;color:var(--success);margin-bottom:4px;}
+.pass-score{font-size:1.5em;font-weight:700;color:var(--primary);margin:8px 0 6px;}
+.pass-stars{font-size:1.6em;margin-bottom:10px;}
+.pass-dialog p{font-size:.88em;color:var(--text-sub);margin-bottom:14px;line-height:1.65;}
+.pass-dialog .btn{font-family:inherit;padding:10px 22px;border-radius:50px;font-size:.88em;font-weight:700;cursor:pointer;border:2px solid var(--primary);background:var(--primary);color:#fff;transition:.15s;margin:4px;}
+.pass-dialog .btn:hover{background:#1e40af;}
+.pass-dialog .btn.outline{background:#fff;color:var(--primary);}
+.pass-dialog .btn.outline:hover{background:var(--primary-light);}
+
+@media(max-width:480px){.q-body{padding:12px 12px 8px;}.q-c{padding:8px 10px;font-size:.83em;}}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <span class="brand">🏛️ GAMBA 公民</span>
+  <span class="sep">|</span>
+  <a href="civics_index.html">📋 単元表</a>
+  <a href="c01l01.html">📖 レッスンへ戻る</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumb">L1 グローバル化① / 確認問題</div>
+    <h1>確認問題 <span style="font-size:.65em;opacity:.8;">全8問</span></h1>
+    <p class="sub">練習問題より一歩進んだ、入試に近いレベルの問題です。じっくり考えて選んでください。</p>
+    <div class="badges">
+      <span class="badge">📋 全8問</span>
+      <span class="badge" style="background:rgba(255,255,255,.28);">🔴 難問あり</span>
+      <span class="badge">過去問改題</span>
+    </div>
+  </div>
+</header>
+
+<!-- 進捗バー -->
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-label">
+      <span id="prog-text">0 / 8 問 回答済み</span>
+      <span id="prog-score">正解 0問</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+  </div>
+</div>
+
+<div class="wrap">
+<main>
+
+<div class="info-box">
+  <strong>💡 取り組み方：</strong>6つの選択肢からひとつ選んでください。解説をよく読んで、まちがえた問題はレッスンに戻って確認しましょう。6問以上正解で<strong>合格</strong>です！
+</div>
+
+<!-- ===== 問1 ===== -->
+<div class="q-card" id="q1">
+  <div class="q-header">
+    <span class="q-num">1</span>
+    <span class="q-type">用語選択</span>
+    <span class="q-diff diff-1">★☆☆ 基本</span>
+    <span class="q-pref">岡山県改題</span>
+  </div>
+  <div class="q-body">
+    <div class="q-stem">
+      交通・通信手段の発達などにより、人・物・お金・情報などが国境をこえて大量に移動している。こうした動きを何というか。
+    </div>
+    <div class="q-choices">
+      <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">情報化</span></button>
+      <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">工業化</span></button>
+      <button class="q-c" data-v="c"><span class="choice-label">ウ</span><span class="choice-text">少子高齢化</span></button>
+      <button class="q-c" data-v="d" data-correct="true"><span class="choice-label">エ</span><span class="choice-text">グローバル化</span></button>
+      <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">都市化</span></button>
+      <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">民主化</span></button>
+    </div>
+    <div class="q-exp">
+      <span class="key">エ：グローバル化</span>が正解です。「グローバル」＝地球規模。人・物・お金・情報の4つが国境をこえる動きです。<br>
+      情報化は「情報が社会の中心になる変化」で別の意味です。
+    </div>
+  </div>
+  <div class="q-source">出典：岡山県改題</div>
+</div>
+
+<!-- ===== 問2 ===== -->
+<div class="q-card" id="q2">
+  <div class="q-header">
+    <span class="q-num">2</span>
+    <span class="q-type">説明選択</span>
+    <span class="q-diff diff-2">★★☆ 標準</span>
+    <span class="q-pref">新潟県改題</span>
+  </div>
+  <div class="q-body">
+    <div class="q-stem">
+      グローバル化の説明として最も正しいものはどれか。
+    </div>
+    <div class="q-choices">
+      <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">各国が独自の文化や言語を守り、国境の内側で経済を発展させること</span></button>
+      <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">コンピューターやインターネットが国内に普及し、情報が行き渡ること</span></button>
+      <button class="q-c" data-v="c" data-correct="true"><span class="choice-label">ウ</span><span class="choice-text">人や物、お金や情報などの移動が国境をこえて地球規模に広がっていくこと</span></button>
+      <button class="q-c" data-v="d"><span class="choice-label">エ</span><span class="choice-text">出生率が低下し、全人口に占める高齢者の割合が増えること</span></button>
+      <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">国際連合が中心となって、各国間の紛争を解決すること</span></button>
+      <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">各国が条約を結び、関税をゼロにして自由に貿易すること</span></button>
+    </div>
+    <div class="q-exp">
+      <span class="key">ウ</span>が正解です。記述問題では「<span class="key">国境をこえて</span>」「<span class="key">地球規模</span>」の2語が必ずポイントになります。<br>
+      <span class="ng">イ</span>は「情報化」、<span class="ng">エ</span>は「少子高齢化」の説明です。混同しないように！
+    </div>
+  </div>
+  <div class="q-source">出典：新潟県改題</div>
+</div>
+
+<!-- ===== 問3 ===== -->
+<div class="q-card" id="q3">
+  <div class="q-header">
+    <span class="q-num">3</span>
+    <span class="q-type">理由選択</span>
+    <span class="q-diff diff-2">★★☆ 標準</span>
+    <span class="q-pref">群馬県改題</span>
+  </div>
+  <div class="q-body">
+    <div class="q-stem">
+      グローバル化が急速に進んだ主な理由として、最も正しいものはどれか。
+    </div>
+    <div class="q-choices">
+      <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">世界共通語として英語が普及したから</span></button>
+      <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">すべての国が同じ通貨（お金）を使うようになったから</span></button>
+      <button class="q-c" data-v="c"><span class="choice-label">ウ</span><span class="choice-text">国境がなくなり、人が自由に移動できるようになったから</span></button>
+      <button class="q-c" data-v="d" data-correct="true"><span class="choice-label">エ</span><span class="choice-text">飛行機やコンテナ船などの交通手段と、インターネットなどの通信手段が発達したから</span></button>
+      <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">各国の政治制度が民主主義に統一されたから</span></button>
+      <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">世界各国の法律が統一されたから</span></button>
+    </div>
+    <div class="q-exp">
+      <span class="key">エ</span>が正解です。<span class="key">交通手段</span>（飛行機・コンテナ船）と<span class="key">通信手段</span>（インターネット）の発達がセットでポイントです。<br>
+      アの英語普及は理由のひとつですが、主な理由ではありません。
+    </div>
+  </div>
+  <div class="q-source">出典：群馬県改題</div>
+</div>
+
+<!-- ===== 問4 ===== -->
+<div class="q-card" id="q4">
+  <div class="q-header">
+    <span class="q-num">4</span>
+    <span class="q-type">用語区別</span>
+    <span class="q-diff diff-2">★★☆ 標準</span>
+    <span class="q-pref">三重県改題</span>
+  </div>
+  <div class="q-body">
+    <div class="q-stem">
+      各国が得意な産業に集中して商品を生産し、不得意なものは貿易で輸入してまかなうしくみを何というか。
+    </div>
+    <div class="q-choices">
+      <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">国際競争</span></button>
+      <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">グローバル化</span></button>
+      <button class="q-c" data-v="c" data-correct="true"><span class="choice-label">ウ</span><span class="choice-text">国際分業</span></button>
+      <button class="q-c" data-v="d"><span class="choice-label">エ</span><span class="choice-text">国際貢献</span></button>
+      <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">多文化共生</span></button>
+      <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">経済連携</span></button>
+    </div>
+    <div class="q-exp">
+      <span class="key">ウ：国際分業</span>が正解です。「分業」は役割分担のこと。<br>
+      <span class="ng">ア：国際競争</span>は「品質・価格を競い合うこと」で意味がちがいます。この2つは入試で最も混同されやすいペアです！
+    </div>
+  </div>
+  <div class="q-source">出典：三重県改題</div>
+</div>
+
+<!-- ===== 問5 ===== -->
+<div class="q-card" id="q5">
+  <div class="q-header">
+    <span class="q-num">5</span>
+    <span class="q-type">説明区別</span>
+    <span class="q-diff diff-3">★★★ 発展</span>
+    <span class="q-pref">滋賀県改題</span>
+  </div>
+  <div class="q-body">
+    <div class="q-stem">
+      「国際分業」の説明として最も正しいものはどれか。
+    </div>
+    <div class="q-choices">
+      <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">国内の商品と外国の輸入品とが、品質や価格を競い合うこと</span></button>
+      <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">人や物、お金、情報が国境をこえて地球規模に広がること</span></button>
+      <button class="q-c" data-v="c"><span class="choice-label">ウ</span><span class="choice-text">外国から食料や工業製品を大量に輸入し、国内消費をまかなうこと</span></button>
+      <button class="q-c" data-v="d" data-correct="true"><span class="choice-label">エ</span><span class="choice-text">それぞれの国が国際競争力のある産業に力を入れ、不得意なものは輸入することで、効率よく生産すること</span></button>
+      <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">さまざまな国の人や文化が、たがいを尊重しながら共に生活すること</span></button>
+      <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">国際連合の決議にもとづき、各国が軍隊を出し合って平和を守ること</span></button>
+    </div>
+    <div class="q-exp">
+      <span class="key">エ</span>が正解です。「<span class="key">得意な産業に集中</span>」「<span class="key">不得意なものは輸入</span>」「<span class="key">効率よく生産</span>」の3つが国際分業のポイントです。<br>
+      <span class="ng">ア</span>は「国際競争」、<span class="ng">イ</span>は「グローバル化」、<span class="ng">オ</span>は「多文化共生」です。
+    </div>
+  </div>
+  <div class="q-source">出典：滋賀県改題</div>
+</div>
+
+<!-- ===== 問6 ===== -->
+<div class="q-card" id="q6">
+  <div class="q-header">
+    <span class="q-num">6</span>
+    <span class="q-type">穴埋め選択</span>
+    <span class="q-diff diff-2">★★☆ 標準</span>
+    <span class="q-pref">補充問題（オリジナル）</span>
+  </div>
+  <div class="q-body">
+    <div class="q-stem">
+      次の文の（ A ）・（ B ）に入る語句の組み合わせとして正しいものはどれか。<br><br>
+      グローバル化によって（ A ）が進む一方で、各国が得意産業に集中する（ B ）も広がっている。
+    </div>
+    <div class="q-choices">
+      <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">A：国際分業　　B：国際競争</span></button>
+      <button class="q-c" data-v="b" data-correct="true"><span class="choice-label">イ</span><span class="choice-text">A：国際競争　　B：国際分業</span></button>
+      <button class="q-c" data-v="c"><span class="choice-label">ウ</span><span class="choice-text">A：情報化　　　B：少子高齢化</span></button>
+      <button class="q-c" data-v="d"><span class="choice-label">エ</span><span class="choice-text">A：国際競争　　B：グローバル化</span></button>
+      <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">A：多文化化　　B：国際競争</span></button>
+      <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">A：国際分業　　B：多文化共生</span></button>
+    </div>
+    <div class="q-exp">
+      <span class="key">イ：A＝国際競争・B＝国際分業</span>が正解です。<br>
+      貿易が活発になるとまず「競争」が生まれ（国際競争）、その競争を勝ち抜くために「得意なものに集中する分業」が進みます（国際分業）。<strong>順番と因果関係</strong>がポイントです。
+    </div>
+  </div>
+  <div class="q-source">出典：補充問題（オリジナル）</div>
+</div>
+
+<!-- ===== 問7 ===== -->
+<div class="q-card" id="q7">
+  <div class="q-header">
+    <span class="q-num">7</span>
+    <span class="q-type">具体例選択</span>
+    <span class="q-diff diff-3">★★★ 発展</span>
+    <span class="q-pref">福岡県改題</span>
+  </div>
+  <div class="q-body">
+    <div class="q-stem">
+      グローバル化の具体的な例として、当てはまらないものはどれか。
+    </div>
+    <div class="q-choices">
+      <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">日本の自動車メーカーが東南アジアに工場を建て、現地で生産・販売するようになった</span></button>
+      <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">スーパーマーケットにオーストラリア産の牛肉やアメリカ産のオレンジが並ぶようになった</span></button>
+      <button class="q-c" data-v="c"><span class="choice-label">ウ</span><span class="choice-text">インターネットで海外のニュースや動画をリアルタイムで見られるようになった</span></button>
+      <button class="q-c" data-v="d" data-correct="true"><span class="choice-label">エ</span><span class="choice-text">少子化によって国内の小学校の数が減り、統廃合が進んでいる</span></button>
+      <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">外国人観光客が増え、まちなかに多言語表示の案内板が増えた</span></button>
+      <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">日本に住む外国人労働者が増え、職場で多くの国籍の人が働くようになった</span></button>
+    </div>
+    <div class="q-exp">
+      <span class="key">エ</span>が正解（当てはまらないもの）です。小学校の統廃合は「少子化」の例であり、グローバル化とは関係ありません。<br>
+      ア〜ウ・オ・カはすべて「人・物・お金・情報が国境をこえて動く」グローバル化の具体例です。
+    </div>
+  </div>
+  <div class="q-source">出典：福岡県改題</div>
+</div>
+
+<!-- ===== 問8 ===== -->
+<div class="q-card" id="q8">
+  <div class="q-header">
+    <span class="q-num">8</span>
+    <span class="q-type">総合判断</span>
+    <span class="q-diff diff-3">★★★ 発展</span>
+    <span class="q-pref">千葉県改題</span>
+  </div>
+  <div class="q-body">
+    <div class="q-stem">
+      グローバル化・国際競争・国際分業の3つの語句の関係について説明した文として、最も正しいものはどれか。
+    </div>
+    <div class="q-choices">
+      <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">グローバル化・国際競争・国際分業は、すべて同じ意味の言葉である</span></button>
+      <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">国際分業が進むと国際競争がなくなり、グローバル化も止まる</span></button>
+      <button class="q-c" data-v="c"><span class="choice-label">ウ</span><span class="choice-text">グローバル化とは国際分業のことであり、国際競争とは関係がない</span></button>
+      <button class="q-c" data-v="d" data-correct="true"><span class="choice-label">エ</span><span class="choice-text">グローバル化が進むと貿易が活発になり国際競争が生まれ、競争に勝つために各国が得意産業に集中する国際分業が進む</span></button>
+      <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">国際競争は先進国だけの問題であり、発展途上国はグローバル化の影響を受けない</span></button>
+      <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">国際分業によって各国は同じ商品をつくるようになり、貿易は減少する</span></button>
+    </div>
+    <div class="q-exp">
+      <span class="key">エ</span>が正解です。3つの語句の関係を整理しましょう。<br>
+      <strong>グローバル化</strong>（大きな流れ）→ 貿易が活発になる → <strong>国際競争</strong>（品質・価格の競い合い）が生まれる → 競争に勝つために <strong>国際分業</strong>（得意産業への集中）が進む。<br>
+      この<strong>因果関係の流れ</strong>を理解しておくと、記述問題でも対応できます。
+    </div>
+  </div>
+  <div class="q-source">出典：千葉県改題</div>
+</div>
+
+<!-- スコアパネル -->
+<div id="score-panel">
+  <div class="score-title">📋 確認問題 結果発表</div>
+  <div class="score-main" id="score-main">0 / 8</div>
+  <div class="score-stars" id="score-stars"></div>
+  <div class="score-msg" id="score-msg"></div>
+  <div class="score-breakdown">
+    <span class="score-chip chip-ok" id="chip-ok">✅ 正解 0問</span>
+    <span class="score-chip chip-ng" id="chip-ng">❌ 不正解 0問</span>
+  </div>
+  <button class="retry-btn" onclick="retryQuiz()">🔄 もう一度挑戦する</button>
+  <button class="retry-btn outline" onclick="location.href='c01l01.html'">📖 レッスンに戻る</button>
+</div>
+
+<!-- ページナビ -->
+<nav class="pagenav">
+  <a href="c01l01_practice.html">
+    <span class="label">◀ 練習問題</span>
+    <span class="title">L1 練習問題</span>
+  </a>
+  <a href="c01l02.html" class="next">
+    <span class="label">NEXT ▶</span>
+    <span class="title">L2 グローバル化②</span>
+  </a>
+</nav>
+
+</main>
+</div>
+
+<div class="hanafubuki-overlay" id="hanafubuki"></div>
+
+<div class="pass-overlay" id="pass-overlay">
+  <div class="pass-dialog">
+    <div class="pass-emoji">🌸</div>
+    <h2>合　格！</h2>
+    <div class="pass-score" id="pass-score-text"></div>
+    <div class="pass-stars" id="pass-stars-text"></div>
+    <p id="pass-msg">よくできました！</p>
+    <button class="btn" onclick="location.href='c01l02.html'">▶ L2へ進む</button>
+    <button class="btn outline" onclick="closePass()">閉じる</button>
+  </div>
+</div>
+
+<script>
+const TOTAL = 8;
+const PASS  = 6; // 合格ライン
+let answered = 0;
+let correct  = 0;
+
+document.querySelectorAll('.q-card').forEach(card => {
+  const btns = card.querySelectorAll('.q-c');
+  const exp  = card.querySelector('.q-exp');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if(btn.disabled) return;
+      btns.forEach(b => b.disabled = true);
+
+      const isCorrect = btn.dataset.correct === 'true';
+      if(isCorrect){
+        btn.classList.add('correct');
+        exp.classList.add('show','exp-correct');
+        card.classList.add('answered-correct');
+        correct++;
+      } else {
+        btn.classList.add('wrong');
+        exp.classList.add('show','exp-wrong');
+        card.classList.add('answered-wrong');
+        btns.forEach(b => { if(b.dataset.correct==='true') b.classList.add('correct'); });
+      }
+      answered++;
+      updateProgress();
+      if(answered === TOTAL) setTimeout(showResult, 700);
+    });
+  });
+});
+
+function updateProgress(){
+  document.getElementById('prog-text').textContent  = `${answered} / ${TOTAL} 問 回答済み`;
+  document.getElementById('prog-score').textContent = `正解 ${correct}問`;
+  document.getElementById('prog-fill').style.width  = (answered/TOTAL*100)+'%';
+}
+
+function getStars(c){
+  if(c === TOTAL)  return '⭐⭐⭐';
+  if(c >= PASS)    return '⭐⭐';
+  if(c >= PASS-2)  return '⭐';
+  return '';
+}
+function getMsg(c){
+  if(c === TOTAL)  return '🎉 パーフェクト！全問正解です！入試本番でも必ず取れます！';
+  if(c >= 7)       return 'すばらしい！あと1問で満点です。解説を確認しておこう。';
+  if(c >= PASS)    return '合格！基礎はしっかり身についています。まちがえた問題を復習しよう。';
+  if(c >= PASS-2)  return 'もう少し！まちがえた問題をレッスンで確認してから再挑戦しよう。';
+  return 'もう一度レッスンをよく読んでから挑戦してみよう！';
+}
+
+function showResult(){
+  const panel = document.getElementById('score-panel');
+  document.getElementById('score-main').textContent  = `${correct} / ${TOTAL} 問正解`;
+  document.getElementById('score-stars').textContent = getStars(correct);
+  document.getElementById('score-msg').textContent   = getMsg(correct);
+  document.getElementById('chip-ok').textContent     = `✅ 正解 ${correct}問`;
+  document.getElementById('chip-ng').textContent     = `❌ 不正解 ${TOTAL-correct}問`;
+  panel.style.display = 'block';
+  panel.scrollIntoView({behavior:'smooth', block:'center'});
+
+  if(correct >= PASS) setTimeout(() => showPass(), 500);
+}
+
+function showPass(){
+  launchHanafubuki();
+  document.getElementById('pass-score-text').textContent = `${correct} / ${TOTAL} 問正解`;
+  document.getElementById('pass-stars-text').textContent = getStars(correct);
+  document.getElementById('pass-msg').textContent        = getMsg(correct);
+  document.getElementById('pass-overlay').classList.add('show');
+}
+function closePass(){
+  document.getElementById('pass-overlay').classList.remove('show');
+}
+
+function launchHanafubuki(){
+  const c = document.getElementById('hanafubuki');
+  c.innerHTML = '';
+  const p = ['🌸','🌺','🌼','✨','⭐','🎊','🎉','💮','🌷','🎀','🏆','🎖️'];
+  for(let i=0;i<75;i++){
+    const el = document.createElement('div');
+    el.className = 'petal';
+    el.textContent = p[Math.floor(Math.random()*p.length)];
+    el.style.left = Math.random()*100+'vw';
+    el.style.animationDuration = (2+Math.random()*3)+'s';
+    el.style.animationDelay   = (Math.random()*2)+'s';
+    el.style.fontSize = (.8+Math.random()*1.4)+'em';
+    c.appendChild(el);
+  }
+  setTimeout(()=>{ c.innerHTML=''; }, 6000);
+}
+
+function retryQuiz(){ location.reload(); }
+</script>
+</body>
+</html>

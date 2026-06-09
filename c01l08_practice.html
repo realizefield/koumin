@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L8 練習問題 少子高齢化の課題 | GAMBA公民</title>
+<style>
+:root{--primary:#1d4ed8;--primary-light:#dbeafe;--primary-mid:#3b82f6;--accent:#f59e0b;--accent-light:#fef3c7;--success:#16a34a;--success-light:#dcfce7;--danger:#dc2626;--danger-light:#fee2e2;--bg:#f0f4ff;--card:#fff;--border:#bfdbfe;--text:#1e293b;--text-sub:#64748b;--radius:12px;--shadow:0 2px 12px rgba(29,78,216,.10);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'BIZ UDPGothic','BIZ UDP Gothic','Meiryo',sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:15px;padding-bottom:80px;}
+.topnav{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.82em;font-weight:700;position:sticky;top:0;z-index:100;}
+.topnav .brand{opacity:.95;}.topnav .sep{opacity:.4;}.topnav a{color:#bfdbfe;text-decoration:none;}.topnav a:hover{color:#fff;}
+.hero{background:linear-gradient(135deg,#134e4a 0%,#0f766e 50%,#0891b2 100%);color:#fff;padding:22px 18px 18px;position:relative;overflow:hidden;}
+.hero::before{content:'✏️';position:absolute;right:16px;top:14px;font-size:4em;opacity:.12;pointer-events:none;}
+.crumb{font-size:.75em;opacity:.75;margin-bottom:5px;}
+.hero h1{font-size:clamp(1.15em,4.5vw,1.5em);font-weight:700;margin-bottom:5px;}
+.hero .sub{font-size:.82em;opacity:.88;}
+.wrap{max-width:720px;margin:0 auto;padding:0 12px;}
+.progress-wrap{background:var(--card);border-bottom:1.5px solid var(--border);padding:10px 16px;position:sticky;top:42px;z-index:90;}
+.progress-inner{max-width:720px;margin:0 auto;}
+.progress-label{display:flex;justify-content:space-between;font-size:.76em;font-weight:700;color:var(--text-sub);margin-bottom:5px;}
+.progress-label span{color:var(--primary);}
+.progress-bar{background:#e2e8f0;border-radius:8px;height:8px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,#0f766e,#0891b2);border-radius:8px;transition:width .4s ease;width:0%;}
+.q-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);margin:14px 0;box-shadow:var(--shadow);overflow:hidden;transition:border-color .2s;}
+.q-card.answered-correct{border-color:var(--success);}.q-card.answered-wrong{border-color:var(--danger);}
+.q-header{background:linear-gradient(135deg,#f0fdfa,#ccfbf1);padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #99f6e4;}
+.q-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#0f766e;color:#fff;font-size:.82em;font-weight:700;flex-shrink:0;}
+.q-type{font-size:.72em;font-weight:700;padding:2px 8px;border-radius:50px;background:#ccfbf1;color:#134e4a;border:1px solid #99f6e4;}
+.q-pref{font-size:.7em;color:var(--text-sub);margin-left:auto;}
+.q-body{padding:14px 14px 10px;}
+.q-stem{font-size:.92em;line-height:1.8;margin-bottom:12px;font-weight:600;}
+.q-choices{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.q-c{font-family:inherit;width:100%;text-align:left;padding:9px 14px;border-radius:8px;border:1.5px solid var(--border);background:#fff;font-size:.86em;line-height:1.55;color:var(--text);cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;display:flex;align-items:flex-start;gap:8px;}
+.q-c:hover:not(:disabled){border-color:#99f6e4;background:#f0fdfa;transform:translateX(2px);}
+.q-c .choice-label{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#ccfbf1;color:#0f766e;font-size:.78em;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.q-c .choice-text{flex:1;}
+.q-c.correct{background:var(--success-light);border-color:var(--success);color:var(--success);}
+.q-c.correct .choice-label{background:var(--success);color:#fff;}
+.q-c.wrong{background:var(--danger-light);border-color:var(--danger);color:var(--danger);}
+.q-c.wrong .choice-label{background:var(--danger);color:#fff;}
+.q-c:disabled{cursor:not-allowed;transform:none;}
+.q-exp{display:none;margin:8px 0 4px;padding:10px 14px;border-radius:8px;font-size:.84em;line-height:1.75;}
+.q-exp.show{display:block;animation:fadeIn .25s ease;}
+.q-exp.exp-correct{background:var(--success-light);border-left:3px solid var(--success);}
+.q-exp.exp-wrong{background:var(--danger-light);border-left:3px solid var(--danger);}
+.q-source{font-size:.7em;color:var(--text-sub);text-align:right;padding:0 14px 10px;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-5px);}to{opacity:1;transform:translateY(0);}}
+#score-panel{display:none;background:var(--card);border:2px solid #0f766e;border-radius:var(--radius);margin:16px 0;padding:20px;text-align:center;}
+#score-panel .score-main{font-size:2em;font-weight:700;color:var(--primary);margin:8px 0;}
+#score-panel .score-msg{font-size:.9em;color:var(--text-sub);}
+#score-panel .retry-btn{font-family:inherit;padding:9px 22px;border-radius:50px;background:#0f766e;color:#fff;border:none;font-size:.86em;font-weight:700;cursor:pointer;margin-top:14px;}
+.pagenav{display:flex;gap:8px;padding:16px 12px 0;max-width:720px;margin:0 auto;}
+.pagenav a{flex:1;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:12px 14px;text-decoration:none;color:var(--text);display:block;}
+.pagenav a.next{text-align:right;border-color:var(--primary);background:var(--primary-light);}
+.pagenav a .label{display:block;font-size:.72em;color:var(--text-sub);margin-bottom:2px;}
+.pagenav a .title{display:block;font-size:.88em;font-weight:700;color:var(--primary);}
+.hanafubuki-overlay{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;}
+.petal{position:absolute;top:-20px;animation:fall linear forwards;opacity:.9;}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);}80%{opacity:.9;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+.pass-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s;}
+.pass-overlay.show{opacity:1;pointer-events:all;}
+.pass-dialog{background:#fff;border-radius:20px;padding:32px 28px;text-align:center;max-width:320px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,.25);transform:scale(.85);transition:transform .3s;}
+.pass-overlay.show .pass-dialog{transform:scale(1);}
+.pass-emoji{font-size:3em;margin-bottom:8px;}
+.pass-dialog h2{font-size:1.6em;font-weight:700;color:var(--success);margin-bottom:6px;}
+.pass-dialog p{font-size:.9em;color:var(--text-sub);margin-bottom:6px;}
+.pass-score{font-size:1.5em;font-weight:700;color:var(--primary);margin:8px 0 14px;}
+.pass-dialog .btn{font-family:inherit;padding:10px 22px;border-radius:50px;font-size:.88em;font-weight:700;cursor:pointer;border:2px solid var(--primary);background:var(--primary);color:#fff;margin:4px;}
+.pass-dialog .btn.outline{background:#fff;color:var(--primary);}
+@media(max-width:480px){.q-body{padding:12px;}.q-c{padding:8px 10px;font-size:.83em;}}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <span class="brand">🏛️ GAMBA 公民</span><span class="sep">|</span>
+  <a href="civics_index.html">📋 単元表</a>
+  <a href="c01l08.html">📖 レッスンへ戻る</a>
+</nav>
+<header class="hero">
+  <div class="wrap">
+    <div class="crumb">L8 少子高齢化の課題 / 練習問題</div>
+    <h1>練習問題 <span style="font-size:.65em;opacity:.8;">全6問</span></h1>
+    <p class="sub">6つの選択肢から正しいものを1つ選んでください。</p>
+  </div>
+</header>
+<div class="progress-wrap"><div class="progress-inner">
+  <div class="progress-label"><span id="prog-text">0 / 6 問 回答済み</span><span id="prog-score">正解 0問</span></div>
+  <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+</div></div>
+
+<div class="wrap"><main>
+
+<!-- 問1 -->
+<div class="q-card"><div class="q-header"><span class="q-num">1</span><span class="q-type">用語選択</span><span class="q-pref">補充問題（オリジナル）</span></div>
+<div class="q-body">
+  <div class="q-stem">病気・老後・障がいなどで困難な状態になったとき、国や社会が保護を行うしくみの総称を何というか。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">社会保険</span></button>
+    <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">公的扶助</span></button>
+    <button class="q-c" data-v="c" data-correct="true"><span class="choice-label">ウ</span><span class="choice-text">社会保障</span></button>
+    <button class="q-c" data-v="d"><span class="choice-label">エ</span><span class="choice-text">社会福祉</span></button>
+    <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">介護保険</span></button>
+    <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">生活保護</span></button>
+  </div>
+  <div class="q-exp"><strong>ウ：社会保障</strong>が正解です。社会保障は「社会保険・公的扶助・社会福祉」の3つを含む総称です。社会保険（医療・年金・介護）はその一部です。</div>
+</div><div class="q-source">出典：補充問題（オリジナル）</div></div>
+
+<!-- 問2 -->
+<div class="q-card"><div class="q-header"><span class="q-num">2</span><span class="q-type">説明選択</span><span class="q-pref">補充問題（オリジナル）</span></div>
+<div class="q-body">
+  <div class="q-stem">「公的扶助」の説明として最も正しいものはどれか。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">加入者が保険料を出し合い、必要なときに給付を受けるしくみ</span></button>
+    <button class="q-c" data-v="b" data-correct="true"><span class="choice-label">イ</span><span class="choice-text">生活に困っている人に、国が生活費などを支給するしくみ（生活保護が代表例）</span></button>
+    <button class="q-c" data-v="c"><span class="choice-label">ウ</span><span class="choice-text">高齢者・障がい者・ひとり親家庭などを支援するサービス</span></button>
+    <button class="q-c" data-v="d"><span class="choice-label">エ</span><span class="choice-text">病気・老後・障がいから国や社会が生活を守るしくみの総称</span></button>
+    <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">外国人労働者を支援するしくみ</span></button>
+    <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">国民全員が加入する健康保険のしくみ</span></button>
+  </div>
+  <div class="q-exp"><strong>イ</strong>が正解です。ア＝社会保険、ウ＝社会福祉、エ＝社会保障（総称）の説明です。公的扶助＝「困っている人への支給」と覚えましょう。</div>
+</div><div class="q-source">出典：補充問題（オリジナル）</div></div>
+
+<!-- 問3 -->
+<div class="q-card"><div class="q-header"><span class="q-num">3</span><span class="q-type">影響選択</span><span class="q-pref">千葉県改題</span></div>
+<div class="q-body">
+  <div class="q-stem">少子高齢化が進むと社会保障の面でどのような影響があるか。最も正しいものはどれか。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">保障を受ける人が減り、負担する人が増えるため、財源が増える</span></button>
+    <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">少子化により子どもへの給付が増え、高齢者への給付は変わらない</span></button>
+    <button class="q-c" data-v="c" data-correct="true"><span class="choice-label">ウ</span><span class="choice-text">保障を受ける高齢者が増え、負担する現役世代が減るため、財源が不足する</span></button>
+    <button class="q-c" data-v="d"><span class="choice-label">エ</span><span class="choice-text">少子高齢化は社会保障とは無関係である</span></button>
+    <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">高齢者が増えると経済が活発になり、税収が増えるため問題ない</span></button>
+    <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">若者の数が減ると保険料が上がり、高齢者の負担が増える</span></button>
+  </div>
+  <div class="q-exp"><strong>ウ</strong>が正解です。「保障を受ける人（高齢者）が増加し、負担する人（現役世代）が減少して財源が不足する」——この文章は入試の記述問題でそのまま使える表現です！</div>
+</div><div class="q-source">出典：千葉県改題</div></div>
+
+<!-- 問4 -->
+<div class="q-card"><div class="q-header"><span class="q-num">4</span><span class="q-type">用語選択</span><span class="q-pref">補充問題（オリジナル）</span></div>
+<div class="q-body">
+  <div class="q-stem">少子高齢化により、社会の中で働く人の数が減る問題を何というか。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">社会保障の危機</span></button>
+    <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">財源不足</span></button>
+    <button class="q-c" data-v="c" data-correct="true"><span class="choice-label">ウ</span><span class="choice-text">労働力不足</span></button>
+    <button class="q-c" data-v="d"><span class="choice-label">エ</span><span class="choice-text">少子高齢化</span></button>
+    <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">人口置換水準</span></button>
+    <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">デジタルデバイド</span></button>
+  </div>
+  <div class="q-exp"><strong>ウ：労働力不足</strong>が正解です。少子高齢化によって現役世代が減り、働き手が足りなくなります。これが経済の停滞につながります。</div>
+</div><div class="q-source">出典：補充問題（オリジナル）</div></div>
+
+<!-- 問5 -->
+<div class="q-card"><div class="q-header"><span class="q-num">5</span><span class="q-type">対策選択</span><span class="q-pref">広島県改題</span></div>
+<div class="q-body">
+  <div class="q-stem">少子高齢化による労働力不足への対策として、当てはまらないものはどれか。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">女性が働きやすい環境をつくる</span></button>
+    <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">定年を延長して高齢者に長く働いてもらう</span></button>
+    <button class="q-c" data-v="c"><span class="choice-label">ウ</span><span class="choice-text">外国人労働者を受け入れる</span></button>
+    <button class="q-c" data-v="d" data-correct="true"><span class="choice-label">エ</span><span class="choice-text">食料自給率を上げる</span></button>
+    <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">AIやロボットを活用して自動化を進める</span></button>
+    <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">育児と仕事が両立しやすいワークライフバランスを推進する</span></button>
+  </div>
+  <div class="q-exp"><strong>エ</strong>が正解（当てはまらないもの）です。「食料自給率を上げる」はL2で学んだ食料問題への対策であり、労働力不足の対策ではありません。ア・イ・ウ・オ・カはすべて労働力不足の対策です。</div>
+</div><div class="q-source">出典：広島県改題</div></div>
+
+<!-- 問6 -->
+<div class="q-card"><div class="q-header"><span class="q-num">6</span><span class="q-type">総合選択</span><span class="q-pref">奈良県改題</span></div>
+<div class="q-body">
+  <div class="q-stem">少子高齢化が社会に与える影響として、正しいものはどれか。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">子どもの数が増えるため、教育費の支出が増加する</span></button>
+    <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">高齢者が増えるが、社会保障費は変わらない</span></button>
+    <button class="q-c" data-v="c" data-correct="true"><span class="choice-label">ウ</span><span class="choice-text">社会保障の財源不足と労働力不足の2つが同時に深刻化する</span></button>
+    <button class="q-c" data-v="d"><span class="choice-label">エ</span><span class="choice-text">若者が減るため経済は縮小するが、社会保障には問題が生じない</span></button>
+    <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">高齢者が増えると消費が活発になり、経済成長が加速する</span></button>
+    <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">少子高齢化の影響は経済面のみで、社会保障には関係しない</span></button>
+  </div>
+  <div class="q-exp"><strong>ウ</strong>が正解です。L8のまとめとして：少子高齢化の2大問題は①社会保障の財源不足（支える人減・受ける人増）と②労働力不足（働く人が減る）です。この2つがセットで起きることが深刻な問題です。</div>
+</div><div class="q-source">出典：奈良県改題</div></div>
+
+<div id="score-panel">
+  <div style="font-size:1em;font-weight:700;color:#0f766e;">⚖️ 結果発表</div>
+  <div class="score-main" id="score-main">0 / 6</div>
+  <div class="score-msg" id="score-msg"></div>
+  <button class="retry-btn" onclick="location.reload()">🔄 もう一度挑戦する</button>
+</div>
+<nav class="pagenav">
+  <a href="c01l08.html"><span class="label">◀ レッスン</span><span class="title">L8 少子高齢化の課題</span></a>
+  <a href="c01l08_check.html" class="next"><span class="label">NEXT ▶</span><span class="title">確認問題へ</span></a>
+</nav>
+</main></div>
+
+<div class="hanafubuki-overlay" id="hanafubuki"></div>
+<div class="pass-overlay" id="pass-overlay">
+  <div class="pass-dialog">
+    <div class="pass-emoji">🌸</div><h2>合　格！</h2><p>全問正解！すばらしい！</p>
+    <div class="pass-score" id="pass-score-text">6 / 6 問正解</div>
+    <button class="btn" onclick="location.href='c01l08_check.html'">▶ 確認問題へ</button>
+    <button class="btn outline" onclick="closePass()">閉じる</button>
+  </div>
+</div>
+<script>
+const TOTAL=6;let answered=0,correct=0;
+document.querySelectorAll('.q-card').forEach(card=>{
+  const btns=card.querySelectorAll('.q-c'),exp=card.querySelector('.q-exp');
+  btns.forEach(btn=>{btn.addEventListener('click',()=>{
+    if(btn.disabled)return;btns.forEach(b=>b.disabled=true);
+    const ok=btn.dataset.correct==='true';
+    if(ok){btn.classList.add('correct');exp.classList.add('show','exp-correct');card.classList.add('answered-correct');correct++;}
+    else{btn.classList.add('wrong');exp.classList.add('show','exp-wrong');card.classList.add('answered-wrong');btns.forEach(b=>{if(b.dataset.correct==='true')b.classList.add('correct');});}
+    answered++;updateProgress();if(answered===TOTAL)setTimeout(showResult,600);
+  });});
+});
+function updateProgress(){document.getElementById('prog-text').textContent=`${answered} / ${TOTAL} 問 回答済み`;document.getElementById('prog-score').textContent=`正解 ${correct}問`;document.getElementById('prog-fill').style.width=(answered/TOTAL*100)+'%';}
+function showResult(){
+  const panel=document.getElementById('score-panel'),msg=document.getElementById('score-msg');
+  document.getElementById('score-main').textContent=`${correct} / ${TOTAL} 問正解`;
+  if(correct===TOTAL){msg.textContent='🎉 パーフェクト！全問正解です！';msg.style.color='var(--success)';setTimeout(()=>showPass(correct,TOTAL),400);}
+  else if(correct>=4){msg.textContent='よくできました！まちがえた問題を確認しよう。';msg.style.color='var(--accent)';}
+  else{msg.textContent='もう一度レッスンに戻って確認しよう！';msg.style.color='var(--danger)';}
+  panel.style.display='block';panel.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function showPass(c,t){launchHanafubuki();document.getElementById('pass-score-text').textContent=`${c} / ${t} 問正解`;document.getElementById('pass-overlay').classList.add('show');}
+function closePass(){document.getElementById('pass-overlay').classList.remove('show');}
+function launchHanafubuki(){
+  const c=document.getElementById('hanafubuki');c.innerHTML='';
+  const p=['🌸','⚖️','🤝','✨','⭐','🎊','🎉','💮','🌷','🎀','🏆','🤖'];
+  for(let i=0;i<70;i++){const el=document.createElement('div');el.className='petal';el.textContent=p[Math.floor(Math.random()*p.length)];el.style.left=Math.random()*100+'vw';el.style.animationDuration=(2+Math.random()*2.5)+'s';el.style.animationDelay=(Math.random()*1.8)+'s';el.style.fontSize=(.85+Math.random()*1.3)+'em';c.appendChild(el);}
+  setTimeout(()=>{c.innerHTML='';},5500);
+}
+</script>
+</body>
+</html>

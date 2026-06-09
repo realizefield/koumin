@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L13 国会 | GAMBA公民</title>
+<style>
+:root{
+  --primary:#1d4ed8;--primary-light:#dbeafe;--primary-mid:#3b82f6;
+  --accent:#f59e0b;--accent-light:#fef3c7;
+  --success:#16a34a;--success-light:#dcfce7;
+  --danger:#dc2626;--danger-light:#fee2e2;
+  --bg:#f0f4ff;--card:#fff;--border:#bfdbfe;
+  --text:#1e293b;--text-sub:#64748b;
+  --radius:12px;--shadow:0 2px 12px rgba(29,78,216,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+*::before,*::after{box-sizing:inherit;}
+body{font-family:'BIZ UDPGothic','BIZ UDP Gothic','Meiryo',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;font-size:15px;padding-bottom:80px;}
+.topnav{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.82em;font-weight:700;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(29,78,216,.3);}
+.topnav .sep{opacity:.4;}.topnav a{color:#bfdbfe;text-decoration:none;}.topnav a:hover{color:#fff;}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#1d4ed8 100%);color:#fff;padding:24px 18px 20px;position:relative;overflow:hidden;}
+.hero::before{content:'🏛';position:absolute;right:16px;top:12px;font-size:4.5em;opacity:.13;pointer-events:none;}
+.crumb{font-size:.75em;opacity:.75;margin-bottom:6px;}
+.hero h1{font-size:clamp(1.2em,4.5vw,1.6em);font-weight:700;margin-bottom:6px;}
+.hero .sub{font-size:.83em;opacity:.88;line-height:1.6;}
+.hero .badges{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;}
+.hero .badge{display:inline-block;padding:3px 10px;border-radius:50px;font-size:.72em;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);}
+.wrap{max-width:720px;margin:0 auto;padding:0 12px;}
+.unit{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);margin:16px 0;box-shadow:var(--shadow);}
+.unit-title{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:10px 16px;font-size:.9em;font-weight:700;display:flex;align-items:center;gap:8px;border-radius:var(--radius) var(--radius) 0 0;}
+.unit-title .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.25);font-size:.85em;font-weight:700;flex-shrink:0;}
+.stage{padding:16px 16px 4px;}
+.read-box{background:#f8faff;border:1px solid #c7d7fd;border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:.92em;line-height:1.85;}
+.read-box p{margin-bottom:.85em;}.read-box p:last-child{margin-bottom:0;}
+
+/* ポップアップ */
+.kw{color:var(--primary);font-weight:700;border-bottom:2px solid var(--primary-mid);cursor:pointer;position:relative;white-space:nowrap;}
+.kw[data-tip]:hover::after,.kw[data-tip]:focus::after{
+  content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);
+  transform:translateX(-50%);background:#0f172a;color:#fff;
+  font-size:.76em;font-weight:400;line-height:1.55;padding:7px 11px;border-radius:8px;
+  width:max-content;max-width:260px;white-space:normal;
+  box-shadow:0 4px 16px rgba(15,23,42,.4);z-index:300;pointer-events:none;
+  animation:fadeUp .15s ease;
+}
+.kw[data-tip]:hover::before,.kw[data-tip]:focus::before{
+  content:'';position:absolute;left:50%;bottom:calc(100% + 1px);
+  transform:translateX(-50%);border:5px solid transparent;
+  border-top-color:#0f172a;z-index:301;pointer-events:none;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateX(-50%) translateY(4px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+
+/* 衆参比較表 */
+.house-table{width:100%;border-collapse:collapse;font-size:.84em;margin-bottom:14px;}
+.house-table th{padding:8px 10px;text-align:center;color:#fff;font-size:.84em;}
+.house-table th.item{background:#475569;}
+.house-table th.shu{background:#1e3a8a;}
+.house-table th.san{background:#065f46;}
+.house-table td{padding:8px 10px;border:1px solid #e2e8f0;vertical-align:middle;text-align:center;line-height:1.6;}
+.house-table tr:nth-child(even) td{background:#f8faff;}
+.house-table .row-label{font-weight:700;background:#f1f5f9;text-align:center;}
+.house-table .shu-val{color:#1e3a8a;font-weight:700;}
+.house-table .san-val{color:#065f46;font-weight:700;}
+
+/* 国会の種類 */
+.kokkai-cards{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.kk-card{border-radius:9px;padding:10px 14px;border:1.5px solid;font-size:.87em;line-height:1.7;}
+.kk-card .kk-title{font-weight:700;display:block;margin-bottom:3px;}
+.kk-tsuj{background:#eff6ff;border-color:#93c5fd;}.kk-tsuj .kk-title{color:#1e40af;}
+.kk-rinji{background:#fefce8;border-color:#fde047;}.kk-rinji .kk-title{color:#a16207;}
+.kk-tokub{background:#f0fdf4;border-color:#86efac;}.kk-tokub .kk-title{color:#15803d;}
+
+/* 衆議院の優越 */
+.yuetsu-list{display:flex;flex-direction:column;gap:7px;margin-bottom:14px;}
+.yuetsu-item{display:flex;gap:10px;align-items:flex-start;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:9px;padding:9px 12px;font-size:.87em;line-height:1.65;}
+.yuetsu-num{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:#1e3a8a;color:#fff;font-size:.8em;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+
+/* 立法の流れ */
+.flow-box{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:14px;font-size:.84em;}
+.fl-box{background:#dbeafe;border:1.5px solid #93c5fd;border-radius:8px;padding:6px 10px;text-align:center;flex:1;min-width:80px;line-height:1.5;}
+.fl-box strong{display:block;font-size:.88em;color:#1e40af;}
+.fl-box small{font-size:.76em;color:var(--text-sub);}
+.fl-arrow{color:#64748b;font-size:1.2em;flex-shrink:0;}
+
+/* ポイントボックス */
+.point-box{background:linear-gradient(135deg,#eff6ff,#fef9c3);border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin-bottom:14px;}
+.point-box .label{font-size:.8em;font-weight:700;color:#92400e;display:block;margin-bottom:6px;}
+.point-box ul{padding-left:0;list-style:none;}
+.point-box li{font-size:.88em;line-height:1.7;color:var(--text);padding:2px 0 2px 16px;position:relative;}
+.point-box li::before{content:'✦';position:absolute;left:0;color:var(--accent);font-size:.75em;top:5px;}
+
+/* ミニテスト */
+.minitest-block{border-top:1.5px solid var(--border);padding:14px 16px;background:#fafbff;}
+.mt-block-title{font-size:.82em;font-weight:700;color:var(--primary);margin-bottom:10px;}
+.minitest{background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.mt-stem{font-size:.88em;line-height:1.75;margin-bottom:10px;}
+.mt-num{font-weight:700;color:var(--primary);background:var(--primary-light);padding:1px 7px;border-radius:5px;margin-right:6px;font-size:.85em;}
+.mt-choices{display:flex;flex-direction:column;gap:6px;}
+.mt-c{font-family:inherit;width:100%;text-align:left;padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);background:#fff;font-size:.87em;color:var(--text);cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;display:flex;align-items:flex-start;gap:8px;line-height:1.6;}
+.mt-c:hover:not(:disabled){border-color:var(--primary-mid);background:var(--primary-light);transform:translateX(2px);}
+.mt-c .cl{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#dbeafe;color:#1e3a8a;font-size:.78em;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.mt-c .ct{flex:1;}
+.mt-c.correct{background:var(--success-light);border-color:var(--success);color:var(--success);}
+.mt-c.correct .cl{background:var(--success);color:#fff;}
+.mt-c.wrong{background:var(--danger-light);border-color:var(--danger);color:var(--danger);}
+.mt-c.wrong .cl{background:var(--danger);color:#fff;}
+.mt-c:disabled{cursor:not-allowed;transform:none;}
+.mt-exp{display:none;margin-top:8px;padding:9px 13px;border-radius:8px;font-size:.85em;line-height:1.7;}
+.mt-exp.show{display:block;animation:fadeIn .2s ease;}
+.mt-exp.ok{background:var(--success-light);border-left:3px solid var(--success);}
+.mt-exp.ng{background:var(--danger-light);border-left:3px solid var(--danger);}
+.mt-block-result{text-align:center;font-size:.9em;font-weight:700;padding:8px;color:var(--text-sub);min-height:28px;}
+.mt-block-reset{font-family:inherit;background:#f1f5f9;border:1.5px solid #cbd5e1;color:#64748b;padding:5px 16px;border-radius:50px;cursor:pointer;font-size:.78em;margin-top:4px;}
+.mt-block-reset:hover{background:#e2e8f0;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+
+/* 花火 */
+.fireworks-overlay{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden;}
+.fw-particle{position:absolute;border-radius:50%;animation:fw-fly linear forwards;}
+@keyframes fw-fly{0%{transform:translate(0,0) scale(1);opacity:1;}100%{transform:translate(var(--fx),var(--fy)) scale(0);opacity:0;}}
+
+.lesson-end{background:var(--card);border:2px solid var(--accent);border-radius:var(--radius);padding:16px;margin:16px 0;text-align:center;}
+.lesson-end .end-title{font-size:.92em;font-weight:700;color:#92400e;margin-bottom:12px;}
+.lesson-end .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.lesson-end .links a{text-decoration:none;padding:8px 16px;border-radius:8px;font-size:.82em;font-weight:700;transition:.15s;border:1.5px solid;}
+.lesson-end .links a.main-link{background:var(--primary);color:#fff;border-color:var(--primary);}
+.lesson-end .links a.sub-link{background:#fff;color:var(--primary);border-color:var(--primary-mid);}
+.pagenav{display:flex;gap:8px;padding:16px 12px 0;max-width:720px;margin:0 auto;}
+.pagenav a{flex:1;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:12px 14px;text-decoration:none;color:var(--text);transition:all .15s;display:block;}
+.pagenav a:hover{border-color:var(--primary-mid);box-shadow:var(--shadow);}
+.pagenav a.next{text-align:right;border-color:var(--primary);background:var(--primary-light);}
+.pagenav a .label{display:block;font-size:.72em;color:var(--text-sub);margin-bottom:2px;}
+.pagenav a .title{display:block;font-size:.88em;font-weight:700;color:var(--primary);}
+.hanafubuki-overlay{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;}
+.petal{position:absolute;top:-20px;animation:fall linear forwards;opacity:.9;}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);}80%{opacity:.9;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+.pass-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s;}
+.pass-overlay.show{opacity:1;pointer-events:all;}
+.pass-dialog{background:#fff;border-radius:20px;padding:32px 28px;text-align:center;max-width:320px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,.25);transform:scale(.85);transition:transform .3s;}
+.pass-overlay.show .pass-dialog{transform:scale(1);}
+.pass-emoji{font-size:3em;margin-bottom:8px;}
+.pass-dialog h2{font-size:1.6em;font-weight:700;color:var(--success);margin-bottom:6px;}
+.pass-dialog p{font-size:.9em;color:var(--text-sub);margin-bottom:14px;}
+.pass-dialog .btn{font-family:inherit;padding:10px 24px;border-radius:50px;font-size:.88em;font-weight:700;cursor:pointer;border:2px solid var(--primary);background:var(--primary);color:#fff;}
+@media(max-width:480px){.stage{padding:12px 12px 4px;}.house-table{font-size:.76em;}.flow-box{flex-direction:column;}.fl-arrow{transform:rotate(90deg);}.mt-c{font-size:.84em;}}
+
+.stage-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.stage-label{font-size:.78em;font-weight:700;padding:3px 10px;border-radius:50px;background:var(--primary-light);color:var(--primary);}
+.stage-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.ch-btn{font-family:inherit;padding:5px 12px;border-radius:50px;font-size:.78em;font-weight:700;cursor:pointer;transition:all .15s;border:1.5px solid;}
+.ch-btn.start{background:#eff6ff;border-color:var(--primary);color:var(--primary);}
+.ch-btn.start:hover{background:var(--primary);color:#fff;}
+.ch-btn.judge{background:#dcfce7;border-color:var(--success);color:var(--success);}
+.ch-btn.judge:hover{background:var(--success);color:#fff;}
+.ch-btn.example{background:#fef3c7;border-color:var(--accent);color:#92400e;}
+.ch-btn.reset{background:#f1f5f9;border-color:#94a3b8;color:#64748b;}
+.ch-btn.cancel{background:#fee2e2;border-color:var(--danger);color:var(--danger);}
+.challenge-timer{font-size:.82em;font-weight:700;color:var(--danger);min-width:48px;text-align:center;}
+.word-bank-inline{display:none;background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px solid var(--accent);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.challenge-active .word-bank-inline{display:block;animation:fadeIn .2s ease;}
+.wb-title{font-size:.8em;font-weight:700;color:#92400e;margin-bottom:10px;}
+.wb-words{display:flex;gap:8px;flex-wrap:wrap;}
+.wb-word{font-family:inherit;padding:6px 16px;border-radius:50px;border:2px solid var(--accent);background:#fff;font-size:.88em;font-weight:700;color:#92400e;cursor:pointer;transition:all .15s;}
+.wb-word:hover{background:var(--accent);color:#fff;transform:translateY(-1px);}
+.wb-word.used{opacity:.3;pointer-events:none;text-decoration:line-through;}
+.wb-word.selected-word{background:var(--accent);color:#fff;box-shadow:0 0 0 3px #fbbf24;transform:translateY(-1px);}
+.kw-blank{display:inline-block;min-width:4em;padding:1px 6px;border-radius:4px;border-bottom:2px solid var(--primary-mid);color:var(--primary);font-weight:700;cursor:default;transition:background .2s;}
+.challenge-active .kw-blank{background:#e0e7ff;color:transparent;border:2px dashed var(--primary-mid);border-radius:6px;cursor:pointer;min-width:5em;text-align:center;display:inline-block;padding:1px 6px;}
+.challenge-active .kw-blank:hover{background:#c7d2fe;}
+.challenge-active .kw-blank.selected{background:#fef9c3;color:var(--text);border-color:var(--accent);}
+.challenge-active .kw-blank.correct-blink{background:#dcfce7;color:var(--success);border-color:var(--success);}
+.challenge-active .kw-blank.wrong-blink{background:#fee2e2;color:var(--danger);border-color:var(--danger);}
+.ranking{padding:8px 16px 12px;border-top:1px solid var(--border);}
+.ranking h3{font-size:.82em;font-weight:700;color:var(--primary);margin-bottom:6px;}
+.ranking-list{list-style:none;font-size:.8em;color:var(--text-sub);}
+.ranking-list li{padding:2px 0;}
+.fail-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#dc2626;color:#fff;padding:10px 20px;border-radius:50px;font-size:.84em;font-weight:700;opacity:0;pointer-events:none;transition:all .3s;z-index:500;white-space:nowrap;}
+.fail-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.pass-time{font-size:1.4em;font-weight:700;color:var(--primary);margin-bottom:8px;}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <span class="brand">🏛️ GAMBA 公民</span><span class="sep">|</span>
+  <a href="civics_index.html">📋 単元表</a>
+  <a href="c01l12.html">◀ L12へ</a>
+</nav>
+<header class="hero">
+  <div class="wrap">
+    <div class="crumb">三権分立 / L13【第4章】</div>
+    <h1>国会</h1>
+    <p class="sub">国会の役割・衆議院と参議院の違い・衆議院の優越・法律ができるまでを学びます。</p>
+    <div class="badges">
+      <span class="badge">⏱ 約7分</span>
+      <span class="badge">📖 3ユニット</span>
+      <span class="badge">✏️ ミニテスト各4問</span>
+      <span class="badge" style="background:rgba(255,255,255,.28);">📊 数値頻出</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><main>
+
+<!-- ユニット1：国会の役割と構成 -->
+<div class="unit">
+  <div class="unit-title"><span class="num">1</span>国会の役割と衆議院・参議院</div>
+  <div class="stage challenge" data-ch-id="u1" data-target="#c01l13-u1">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― タップして選び、空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+
+    <div class="read-box" id="c01l13-u1">
+      <p>国会は<span class="kw" data-tip="三権（立法・行政・司法）のうち、法律を作る権力のこと。日本国憲法第41条で「国会は、国の唯一の立法機関である」と定められている。" data-a="立法権">立法権</span>をもつ機関です。憲法第41条に「国会は、国の<span class="kw" data-tip="唯一（ゆいいつ）とは「ただひとつだけ」という意味。法律を作ることができるのは国会だけであることを示す。" data-a="唯一">唯一</span>の立法機関である」と定められています。</p>
+      <p>国会は<span class="kw" data-tip="衆議院と参議院の2つの議院からなる国会のしくみ。2つの議院が互いにチェックし合うことで、慎重な審議が行われる。" data-a="二院制">二院制</span>（両院制）をとっており、<strong>衆議院</strong>と<strong>参議院</strong>の2つの議院から成ります。</p>
+    </div>
+
+    <table class="house-table">
+      <tr>
+        <th class="item"></th>
+        <th class="shu">衆議院</th>
+        <th class="san">参議院</th>
+      </tr>
+      <tr>
+        <td class="row-label">定数</td>
+        <td class="shu-val">465人</td>
+        <td class="san-val">248人</td>
+      </tr>
+      <tr>
+        <td class="row-label">任期</td>
+        <td class="shu-val">4年<br><small>（解散あり）</small></td>
+        <td class="san-val">6年<br><small>（解散なし・3年ごとに半数改選）</small></td>
+      </tr>
+      <tr>
+        <td class="row-label">被選挙権<br><small>（立候補できる年齢）</small></td>
+        <td class="shu-val">満25歳以上</td>
+        <td class="san-val">満30歳以上</td>
+      </tr>
+      <tr>
+        <td class="row-label">選挙権</td>
+        <td colspan="2" style="text-align:center;">両院とも満18歳以上</td>
+      </tr>
+    </table>
+
+    <div class="read-box">
+      <p>国会には以下の3種類があります。</p>
+    </div>
+
+    <div class="kokkai-cards">
+      <div class="kk-card kk-tsuj">
+        <span class="kk-title">通常国会（常会）</span>
+        毎年1月に召集。会期は<span class="kw" data-tip="通常国会の会期は150日間。予算の審議が主な仕事。">150日間</span>。主に予算の審議を行います。
+      </div>
+      <div class="kk-card kk-rinji">
+        <span class="kk-title">臨時国会（臨時会）</span>
+        必要に応じて召集。内閣または<span class="kw" data-tip="いずれかの議院の総議員の4分の1以上の要求があれば、内閣は臨時国会を召集しなければならない。">いずれかの議院の総議員の4分の1以上</span>の要求で開かれます。
+      </div>
+      <div class="kk-card kk-tokub">
+        <span class="kk-title">特別国会（特別会）</span>
+        衆議院解散後の<span class="kw" data-tip="衆議院が解散されると、40日以内に総選挙が行われ、その後30日以内に特別国会が召集される。">総選挙後30日以内</span>に召集。内閣総理大臣の指名が主な仕事。
+      </div>
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ ポイント（数値を覚えよう）</span>
+      <ul>
+        <li>衆議院：定数<strong>465人</strong>・任期<strong>4年</strong>・被選挙権<strong>25歳</strong>以上・解散あり</li>
+        <li>参議院：定数<strong>248人</strong>・任期<strong>6年</strong>・被選挙権<strong>30歳</strong>以上・解散なし（3年ごとに半数改選）</li>
+        <li>両院とも選挙権は<strong>18歳</strong>以上</li>
+        <li>通常国会：毎年1月召集・会期<strong>150日</strong></li>
+      </ul>
+    </div>
+  </div>
+
+      <div class="ranking"><h3>🏆 ベストタイム</h3><ul id="ranking-u1" class="ranking-list"></ul></div>
+<div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト①（全4問）</div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問1</span>日本国憲法第41条で「国の唯一の立法機関」と定められているのはどれですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">内閣</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">イ</span><span class="ct">国会</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">裁判所</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">天皇</span></button>
+      </div>
+      <div class="mt-exp">正解はイの国会です。憲法第41条に「国会は、国権の最高機関であって、国の唯一の立法機関である」と定められています。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問2</span>参議院議員の任期と被選挙権（立候補できる年齢）の組み合わせとして正しいものはどれですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">任期4年・25歳以上</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">任期4年・30歳以上</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">任期6年・25歳以上</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">エ</span><span class="ct">任期6年・30歳以上</span></button>
+      </div>
+      <div class="mt-exp">正解はエです。参議院は任期6年・被選挙権30歳以上です。衆議院は任期4年・被選挙権25歳以上です。この違いは入試頻出です。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問3</span>毎年1月に召集され、主に予算の審議を行う国会を何といいますか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">臨時国会</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">特別国会</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">通常国会</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">緊急国会</span></button>
+      </div>
+      <div class="mt-exp">正解はウの通常国会（常会）です。毎年1月に召集され、会期は150日間です。主に国の予算を審議・議決します。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問4</span>衆議院解散後の総選挙後に召集され、内閣総理大臣の指名を主な仕事とする国会を何といいますか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">通常国会</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">臨時国会</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">特別国会</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">緊急集会</span></button>
+      </div>
+      <div class="mt-exp">正解はウの特別国会（特別会）です。衆議院解散→40日以内に総選挙→30日以内に特別国会召集という流れです。内閣総理大臣の指名が主な仕事です。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-1"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<!-- ユニット2：衆議院の優越 -->
+<div class="unit">
+  <div class="unit-title"><span class="num">2</span>衆議院の優越</div>
+  <div class="stage">
+    <div class="read-box" id="c01l13-u2">
+      <p>衆議院と参議院が異なる議決をした場合、衆議院の議決が優先されることがあります。これを<span class="kw" data-tip="衆議院が参議院より強い権限をもつこと。任期が短く解散もある衆議院のほうが、より直接的に民意を反映しているという考えから設けられている。" data-a="衆議院の優越">衆議院の優越</span>といいます。</p>
+      <p>衆議院の優越が認められる理由は、任期が短く解散もある衆議院のほうが、より直接的に民意を反映しているからです。</p>
+    </div>
+
+    <div class="yuetsu-list">
+      <div class="yuetsu-item">
+        <div class="yuetsu-num">1</div>
+        <div>
+          <strong>法律案の議決</strong>：参議院が否決・60日以内に議決しない場合、衆議院で<span class="kw" data-tip="出席議員の3分の2以上が賛成すること。通常の過半数より厳しい条件。法律案の再議決に必要。">出席議員の3分の2以上</span>の賛成で再可決できます。
+        </div>
+      </div>
+      <div class="yuetsu-item">
+        <div class="yuetsu-num">2</div>
+        <div>
+          <strong>予算の議決・条約の承認・内閣総理大臣の指名</strong>：両院の議決が異なる場合、<span class="kw" data-tip="衆議院と参議院の代表が集まって話し合う会議。両院協議会でも意見が一致しない場合、衆議院の議決が国会の議決になる。">両院協議会</span>を開いても意見が一致しない場合、衆議院の議決が国会の議決になります。
+        </div>
+      </div>
+      <div class="yuetsu-item">
+        <div class="yuetsu-num">3</div>
+        <div>
+          <strong>内閣不信任決議</strong>：衆議院のみが行うことができます。可決されると内閣は<span class="kw" data-tip="内閣が職を辞すること。内閣不信任決議が可決された場合、内閣は10日以内に衆議院を解散するか、総辞職しなければならない。">総辞職</span>するか、10日以内に衆議院を<span class="kw" data-tip="任期途中で衆議院議員全員を辞めさせること。解散後は40日以内に総選挙が行われる。">解散</span>しなければなりません。
+        </div>
+      </div>
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ ポイント</span>
+      <ul>
+        <li>法律案の再可決：衆議院の<strong>出席議員の3分の2以上</strong>の賛成が必要</li>
+        <li>予算・条約・首相指名：両院協議会でも不一致→<strong>衆議院の議決</strong>が優先</li>
+        <li><strong>内閣不信任決議</strong>は衆議院のみ。可決→内閣は<strong>10日以内</strong>に解散か総辞職</li>
+        <li>予算は必ず衆議院から先に審議（<strong>予算の先議権</strong>）</li>
+      </ul>
+    </div>
+  </div>
+
+      <div class="ranking"><h3>🏆 ベストタイム</h3><ul id="ranking-u2" class="ranking-list"></ul></div>
+<div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト②（全4問）</div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問5</span>参議院が法律案を否決した場合、衆議院で再可決するために必要な賛成の割合はどれですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">総議員の過半数</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">出席議員の過半数</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">総議員の3分の2以上</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">エ</span><span class="ct">出席議員の3分の2以上</span></button>
+      </div>
+      <div class="mt-exp">正解はエです。法律案の再可決には「出席議員の3分の2以上」が必要です。憲法改正の発議では「総議員の3分の2以上」が必要なので、混同しないよう注意しましょう。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問6</span>内閣不信任決議を行うことができるのはどちらの議院ですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c" data-correct="true"><span class="cl">ア</span><span class="ct">衆議院のみ</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">参議院のみ</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">衆議院・参議院どちらも</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">天皇の許可を得た場合のみ</span></button>
+      </div>
+      <div class="mt-exp">正解はアの衆議院のみです。内閣不信任決議は衆議院の専権事項です。可決された場合、内閣は10日以内に衆議院を解散するか、総辞職しなければなりません。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問7</span>内閣不信任決議が可決された場合、内閣がとらなければならない行動として正しいものはどれですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">ただちに総辞職する</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">30日以内に衆議院を解散するか総辞職する</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">10日以内に衆議院を解散するか総辞職する</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">参議院の賛成を得れば継続できる</span></button>
+      </div>
+      <div class="mt-exp">正解はウです。内閣不信任決議が可決されると、内閣は「10日以内」に衆議院を解散するか、総辞職しなければなりません。「30日以内」ではないので注意しましょう。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問8</span>予算の審議は必ず衆議院から先に行われます。これを何といいますか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">衆議院の優越</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">衆議院の先決権</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">予算の先議権</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">衆議院の専権</span></button>
+      </div>
+      <div class="mt-exp">正解はウの予算の先議権です。予算案は必ず衆議院から先に審議されます。これも衆議院の優越のひとつです。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-2"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<!-- ユニット3：法律ができるまで・国会の仕事 -->
+<div class="unit">
+  <div class="unit-title"><span class="num">3</span>法律ができるまで・国会の仕事</div>
+  <div class="stage challenge" data-ch-id="u2" data-target="#c01l13-u2">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― タップして選び、空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+
+    <div class="read-box">
+      <p>法律案（法案）は、国会議員または内閣が提出します。委員会で審議されたあと、本会議で採決されます。</p>
+    </div>
+
+    <div class="flow-box">
+      <div class="fl-box"><strong>法律案の提出</strong><small>国会議員または内閣</small></div>
+      <div class="fl-arrow">▶</div>
+      <div class="fl-box"><strong>委員会で審議</strong><small>専門的に審査</small></div>
+      <div class="fl-arrow">▶</div>
+      <div class="fl-box"><strong>本会議で採決</strong><small>過半数で可決</small></div>
+      <div class="fl-arrow">▶</div>
+      <div class="fl-box"><strong>両院で可決</strong><small>衆・参それぞれ</small></div>
+      <div class="fl-arrow">▶</div>
+      <div class="fl-box"><strong>天皇が公布</strong><small>国事行為</small></div>
+    </div>
+
+    <div class="read-box" id="c01l13-u3">
+      <p>国会の主な仕事には次のものがあります。</p>
+      <p>①<strong>法律の制定</strong>（立法）　②<strong>予算の議決</strong>　③<strong>条約の承認</strong>　④<strong>内閣総理大臣の指名</strong>　⑤<strong>憲法改正の発議</strong>　⑥<span class="kw" data-tip="裁判官としてふさわしくない行為をした裁判官を辞めさせるかどうかを判断する裁判所。国会議員によって組織される。" data-a="弾劾裁判所">弾劾裁判所</span>の設置</p>
+      <p>また、国会は<span class="kw" data-tip="国権の最高機関とは、国の政治において最も重要な地位にある機関ということ。ただし最高裁判所などが国会に従属するわけではなく、三権分立のもとで互いを抑制し合う関係にある。" data-a="国権の最高機関">国権の最高機関</span>でもあります。</p>
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ ポイント</span>
+      <ul>
+        <li>法律案は<strong>国会議員または内閣</strong>が提出できる</li>
+        <li>委員会で審議→本会議で採決→両院で可決→天皇が<strong>公布</strong></li>
+        <li>国会の仕事：法律の制定・予算の議決・条約の承認・首相の指名・<strong>弾劾裁判所</strong>の設置</li>
+        <li>国会は「<strong>国権の最高機関</strong>かつ唯一の<strong>立法機関</strong>」</li>
+      </ul>
+    </div>
+  </div>
+
+      <div class="ranking"><h3>🏆 ベストタイム</h3><ul id="ranking-u3" class="ranking-list"></ul></div>
+<div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト③（全4問）</div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問9</span>法律案（法案）を国会に提出できるのはだれですか。正しいものを選んでください。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">国会議員のみ</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">内閣のみ</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">国会議員または内閣</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">天皇の許可を得た者</span></button>
+      </div>
+      <div class="mt-exp">正解はウです。法律案は国会議員と内閣の両方が提出できます。実際には内閣提出の法案（閣法）が多くなっています。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問10</span>国会が設置し、裁判官としてふさわしくない行為をした裁判官を裁く裁判所を何といいますか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">憲法裁判所</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">行政裁判所</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">弾劾裁判所</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">特別裁判所</span></button>
+      </div>
+      <div class="mt-exp">正解はウの弾劾裁判所です。国会議員によって組織され、裁判官の罷免（辞めさせること）を判断します。これは国会が司法を監視するしくみです。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問11</span>日本国憲法に定められた国会の性格として正しいものはどれですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">国権の最高機関かつ唯一の行政機関</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">国権の最高機関かつ唯一の司法機関</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">国権の最高機関かつ唯一の立法機関</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">唯一の立法機関かつ行政機関</span></button>
+      </div>
+      <div class="mt-exp">正解はウです。憲法第41条に「国会は、国権の最高機関であって、国の唯一の立法機関である」と定められています。行政は内閣、司法は裁判所が担います。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問12</span>法律が成立した後、天皇が国民に向けて法律を正式に知らせる行為を何といいますか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">承認</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">施行</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">公布</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">発議</span></button>
+      </div>
+      <div class="mt-exp">正解はウの公布です。公布とは法律・憲法を国民に正式に知らせることです。公布は天皇の国事行為です。施行は「実際に効力が発生すること」で、公布後に行われます。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-3"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<div class="lesson-end">
+  <div class="end-title">🎉 L13 完了！次に進もう</div>
+  <div class="links">
+    <a href="c01l13_practice.html" class="main-link">📝 練習問題へ</a>
+    <a href="c01l14.html" class="sub-link">▶ L14へ</a>
+    <a href="civics_index.html" class="sub-link">📋 単元表へ</a>
+  </div>
+</div>
+<nav class="pagenav">
+  <a href="c01l12.html"><span class="label">◀ L12</span><span class="title">基本的人権・国民の義務</span></a>
+  <a href="c01l13_practice.html" class="next"><span class="label">NEXT ▶</span><span class="title">練習問題</span></a>
+</nav>
+</main></div>
+
+<div class="hanafubuki-overlay" id="hanafubuki"></div>
+<div class="pass-overlay" id="pass-overlay">
+  <div class="pass-dialog">
+    <div class="pass-emoji">🌸</div><h2>合　格！</h2>
+    <div class="pass-time" id="pass-time-display"></div>
+    <p id="pass-msg">全問正解！すばらしい！</p>
+    <button class="btn" onclick="closePass()">つぎへ進む</button>
+  </div>
+</div>
+
+<script>
+
+const RANKING_MAX=5;
+document.querySelectorAll('.stage.challenge').forEach(stage=>{
+  let sel=null,timer=null,t0=0;
+  const cid=stage.dataset.chId,tsel=stage.dataset.target;
+  const wb=stage.querySelector('.wb-words'),tel=stage.querySelector('.challenge-timer');
+  const bS=stage.querySelector('.ch-btn.start'),bJ=stage.querySelector('.ch-btn.judge');
+  const bE=stage.querySelector('.ch-btn.example'),bR=stage.querySelector('.ch-btn.reset'),bC=stage.querySelector('.ch-btn.cancel');
+  const rb=document.querySelector(tsel)||stage.querySelector('.read-box');
+  if(!rb)return;
+  const blanks=()=>rb.querySelectorAll('.kw-blank');
+  const getAnswers=()=>Array.from(blanks()).map(b=>b.dataset.a);
+  function stopT(){if(timer){clearInterval(timer);timer=null;}}
+  function pickWord(btn){stage.querySelectorAll('.wb-word').forEach(w=>w.classList.remove('selected-word'));if(sel===btn){sel=null;return;}btn.classList.add('selected-word');sel=btn;}
+  function fillB(b){
+    if(!sel)return;
+    const prev=b.dataset.filled;
+    if(prev){stage.querySelectorAll('.wb-word').forEach(w=>{if(w.textContent===prev&&w.classList.contains('used'))w.classList.remove('used');});}
+    b.textContent=sel.textContent;b.dataset.filled=sel.textContent;
+    b.classList.add('selected');b.classList.remove('correct-blink','wrong-blink');
+    sel.classList.add('used');sel.classList.remove('selected-word');sel=null;
+  }
+  function end(ok){
+    stopT();stage.classList.remove('challenge-active');
+    bS.style.display='';bJ.style.display='none';bE.style.display='none';bR.style.display='none';bC.style.display='none';tel.style.display='none';
+    if(!ok){const ans=getAnswers();blanks().forEach((b,i)=>{b.textContent=ans[i];});}
+  }
+  bS&&bS.addEventListener('click',()=>{
+    sel=null;stage.classList.add('challenge-active');
+    const ans=getAnswers();
+    blanks().forEach(b=>{b.textContent='　　';b.classList.remove('selected','correct-blink','wrong-blink');b.dataset.filled='';});
+    const ws=shuffle([...new Set(ans)]);wb.innerHTML='';
+    ws.forEach(w=>{const btn=document.createElement('button');btn.className='wb-word';btn.textContent=w;btn.addEventListener('click',()=>pickWord(btn));wb.appendChild(btn);});
+    bS.style.display='none';bJ.style.display='';bE.style.display='';bR.style.display='';bC.style.display='';tel.style.display='';
+    t0=Date.now();stopT();timer=setInterval(()=>{tel.textContent=fmtT(Date.now()-t0);},100);
+    blanks().forEach(b=>{const f=b.cloneNode(true);b.parentNode.replaceChild(f,b);f.textContent='　　';f.dataset.filled='';f.classList.remove('selected','correct-blink','wrong-blink');f.addEventListener('click',()=>fillB(f));});
+  });
+  bJ&&bJ.addEventListener('click',()=>{
+    const ans=getAnswers();let ok=true;
+    blanks().forEach((b,i)=>{
+      if(b.dataset.filled===ans[i]){b.classList.add('correct-blink');b.classList.remove('wrong-blink','selected');}
+      else{b.classList.add('wrong-blink');b.classList.remove('correct-blink','selected');ok=false;
+        const w=b.dataset.filled;
+        if(w){stage.querySelectorAll('.wb-word').forEach(bw=>{if(bw.textContent===w&&bw.classList.contains('used'))bw.classList.remove('used','selected-word');});b.textContent='　　';b.dataset.filled='';}
+      }
+    });
+    if(ok){stopT();const ms=Date.now()-t0;saveR(cid,ms);showR(cid);end(true);showPassC(fmtT(ms));}
+    else{showFT('まだ間違いがあります！');}
+  });
+  bE&&bE.addEventListener('click',()=>{stopT();const ans=getAnswers();blanks().forEach((b,i)=>{b.textContent=ans[i];b.dataset.filled=ans[i];b.classList.remove('selected','wrong-blink');b.classList.add('correct-blink');});stage.querySelectorAll('.wb-word').forEach(w=>w.classList.add('used'));});
+  bR&&bR.addEventListener('click',()=>{stopT();end(false);setTimeout(()=>bS&&bS.click(),80);});
+  bC&&bC.addEventListener('click',()=>{end(false);});
+});
+function saveR(id,ms){const k='gcr_'+id+'_'+location.pathname.replace(/\D/g,'');let a=JSON.parse(localStorage.getItem(k)||'[]');a.push(ms);a.sort((x,y)=>x-y);a=a.slice(0,5);localStorage.setItem(k,JSON.stringify(a));}
+function showR(id){const k='gcr_'+id+'_'+location.pathname.replace(/\D/g,'');const a=JSON.parse(localStorage.getItem(k)||'[]');const ul=document.getElementById('ranking-'+id);if(ul)ul.innerHTML=a.map((ms,i)=>`<li>${i+1}位：${fmtT(ms)}</li>`).join('')||'<li>まだ記録がありません</li>';}
+function fmtT(ms){const s=Math.floor(ms/1000),d=Math.floor((ms%1000)/100);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}.${d}`;}
+function showPassC(t){const el=document.getElementById('pass-time-display');if(el)el.textContent='⏱ '+t;showPass('チャレンジ完了！');}
+function showFT(msg){const t=document.getElementById('fail-toast');if(t){t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}}
+
+document.querySelectorAll('.minitest').forEach(mt=>{
+  const exp=mt.querySelector('.mt-exp');
+  const btns=mt.querySelectorAll('.mt-c');
+  btns.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(btn.disabled)return;
+      btns.forEach(b=>b.disabled=true);
+      const ok=btn.dataset.correct==='true';
+      if(ok){btn.classList.add('correct');if(exp){exp.classList.add('show','ok');}miniHanafubuki();}
+      else{btn.classList.add('wrong');if(exp){exp.classList.add('show','ng');}btns.forEach(b=>{if(b.dataset.correct==='true')b.classList.add('correct');});}
+      checkBlockResult(mt.closest('.minitest-block'));
+    });
+  });
+});
+function checkBlockResult(block){
+  const tests=block.querySelectorAll('.minitest');
+  const resultEl=block.querySelector('.mt-block-result');
+  let correct=0,answered=0;
+  tests.forEach(t=>{const c=t.querySelector('.mt-c.correct,.mt-c.wrong');if(!c)return;answered++;if(c.classList.contains('correct'))correct++;});
+  if(answered<tests.length)return;
+  if(correct===tests.length){resultEl.innerHTML='🎉 全問正解！';resultEl.style.color='var(--success)';checkAllDone();}
+  else{resultEl.innerHTML=`${correct}/${tests.length}問 正解。`;resultEl.style.color='var(--danger)';}
+}
+function checkAllDone(){
+  const blocks=document.querySelectorAll('.minitest-block');let allDone=true;
+  blocks.forEach(b=>{const res=b.querySelector('.mt-block-result');if(!res||!res.textContent.includes('全問正解'))allDone=false;});
+  if(allDone){launchFireworks();setTimeout(()=>showPass('全ミニテスト完了！'),600);}
+}
+function resetBlock(btn){
+  const block=btn.closest('.minitest-block');
+  block.querySelectorAll('.mt-c').forEach(b=>{b.classList.remove('correct','wrong');b.disabled=false;});
+  block.querySelectorAll('.mt-exp').forEach(e=>e.classList.remove('show','ok','ng'));
+  const r=block.querySelector('.mt-block-result');if(r){r.innerHTML='';r.style.color='';}
+}
+function launchFireworks(){
+  let fwEl=document.getElementById('fireworks-overlay');
+  if(!fwEl){fwEl=document.createElement('div');fwEl.id='fireworks-overlay';fwEl.className='fireworks-overlay';document.body.appendChild(fwEl);}
+  fwEl.innerHTML='';
+  const colors=['#f59e0b','#ef4444','#3b82f6','#10b981','#8b5cf6','#f97316','#ec4899','#facc15','#fff'];
+  for(let b=0;b<12;b++){
+    setTimeout(()=>{
+      const cx=15+Math.random()*70,cy=10+Math.random()*60;
+      const count=22+Math.floor(Math.random()*18);
+      const c1=colors[Math.floor(Math.random()*colors.length)];
+      const c2=colors[Math.floor(Math.random()*colors.length)];
+      for(let i=0;i<count;i++){
+        const angle=(360/count)*i+Math.random()*10;
+        const dist=60+Math.random()*90;
+        const rad=angle*Math.PI/180;
+        const p=document.createElement('div');p.className='fw-particle';
+        p.style.cssText=`left:${cx}vw;top:${cy}vh;width:${3+Math.random()*5}px;height:${3+Math.random()*5}px;background:${i%2===0?c1:c2};--fx:${Math.cos(rad)*dist}px;--fy:${Math.sin(rad)*dist}px;animation-duration:${0.6+Math.random()*0.7}s;`;
+        fwEl.appendChild(p);
+      }
+    },b*180);
+  }
+  setTimeout(()=>{if(fwEl)fwEl.innerHTML='';},4500);
+}
+function miniHanafubuki(){
+  const c=document.getElementById('hanafubuki');
+  const p=['🌸','⭐','✨','🎉','💮','🎊','🌷','🏆'];
+  for(let i=0;i<28;i++){
+    const el=document.createElement('div');el.className='petal';
+    el.textContent=p[Math.floor(Math.random()*p.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(1.2+Math.random()*1.5)+'s';
+    el.style.animationDelay=(Math.random()*0.6)+'s';
+    el.style.fontSize=(.8+Math.random()*1.0)+'em';
+    c.appendChild(el);
+  }
+  setTimeout(()=>{Array.from(c.children).slice(0,28).forEach(el=>el.remove());},3000);
+}
+function showPass(msg){
+  launchHanafubuki();
+  document.getElementById('pass-msg').textContent=msg;
+  document.getElementById('pass-overlay').classList.add('show');
+}
+function closePass(){document.getElementById('pass-overlay').classList.remove('show');}
+function launchHanafubuki(){
+  const c=document.getElementById('hanafubuki');c.innerHTML='';
+  const p=['🌸','🏛','⚖️','✨','⭐','🎊','🎉','💮','🌷','🎀','🏆','📜'];
+  for(let i=0;i<65;i++){
+    const el=document.createElement('div');el.className='petal';
+    el.textContent=p[Math.floor(Math.random()*p.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(2+Math.random()*2.5)+'s';
+    el.style.animationDelay=(Math.random()*1.5)+'s';
+    el.style.fontSize=(.9+Math.random()*1.2)+'em';
+    c.appendChild(el);
+  }
+  setTimeout(()=>{c.innerHTML='';},5500);
+}
+document.querySelectorAll('.kw[data-tip]').forEach(kw=>{
+  kw.setAttribute('tabindex','0');
+  kw.addEventListener('touchstart',e=>{e.preventDefault();kw.focus();},{passive:false});
+});
+showR('u1');
+showR('u2');
+showR('u3');
+</script>
+</body>
+</html>

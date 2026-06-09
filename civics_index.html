@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAMBA 公民 単元表</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'BIZ UDPGothic','Hiragino Kaku Gothic ProN','Yu Gothic UI',Meiryo,sans-serif;background:#f5f3ff;color:#1e293b;min-height:100vh;font-size:15px}
+.top-header{background:linear-gradient(135deg,#3730a3 0%,#6366f1 60%,#7c3aed 100%);color:#fff;padding:16px 16px 0;text-align:center}
+.top-header h1{font-size:1.15rem;font-weight:800;letter-spacing:.04em}
+.top-header p{font-size:.78rem;margin-top:3px;opacity:.85}
+.summary-bar{background:rgba(0,0,0,.22);margin-top:12px;padding:9px 14px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:.78rem;color:#fff}
+.sum-item{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.sum-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.sum-dot-a{background:#4ade80}.sum-dot-b{background:#fbbf24}.sum-dot-c{background:#f87171}.sum-dot-n{background:#94a3b8}
+.sum-count{font-weight:800;font-size:1rem;min-width:18px;text-align:center}
+.tab-nav{background:rgba(255,255,255,.97);border-bottom:2px solid #c7d2fe;padding:8px 12px;display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;z-index:300;backdrop-filter:blur(8px);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.tnav{font-family:inherit;font-size:.8em;font-weight:700;padding:7px 18px;border:2px solid #c7d2fe;border-radius:50px;background:#fff;color:#6b7a99;cursor:pointer;transition:.14s}
+.tnav:hover{border-color:#6366f1;color:#6366f1}
+.tnav.on{background:#6366f1;color:#fff;border-color:#6366f1}
+.tab-sec{display:none}.tab-sec.on{display:block}
+.wrap{max-width:960px;margin:0 auto;padding:14px 12px 70px}
+.progress-wrap{background:#fff;border-radius:14px;border:1px solid #c7d2fe;padding:13px 16px;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.progress-lbl{font-size:.8rem;font-weight:800;color:#6366f1;margin-bottom:8px}
+.progress-bar-bg{background:#e0e7ff;border-radius:20px;height:12px;overflow:hidden}
+.progress-bar-fill{background:linear-gradient(90deg,#6366f1,#7c3aed);height:100%;border-radius:20px;transition:.6s}
+.progress-pct{font-size:.8rem;font-weight:700;color:#6366f1;margin-top:5px;text-align:right}
+.unit{background:#fff;border-radius:14px;border:1px solid #c7d2fe;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.05);overflow:hidden}
+.unit-hd{padding:11px 16px;display:flex;align-items:center;gap:10px;color:#fff}
+
+
+
+
+.unit-num{background:rgba(255,255,255,.2);border-radius:7px;padding:3px 10px;font-size:.78rem;font-weight:800;white-space:nowrap}
+.unit-title{font-size:1rem;font-weight:800;flex:1}
+.unit-badge{font-size:.72rem;background:rgba(255,255,255,.25);border-radius:999px;padding:2px 9px;font-weight:700;white-space:nowrap}
+.unit-body{padding:12px 14px}
+.group-label{font-size:.75rem;font-weight:800;color:#64748b;margin:12px 0 8px;letter-spacing:.05em;padding-bottom:4px;border-bottom:1.5px dashed #c7d2fe;display:flex;align-items:center;gap:7px}
+.group-label:first-child{margin-top:0}
+.sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:4px}
+.sec-card{border-radius:10px;border:1.5px solid #c7d2fe;overflow:hidden;transition:.18s;background:#fff;display:flex;flex-direction:column}
+.sec-card:hover{box-shadow:0 3px 14px rgba(37,99,235,.15);transform:translateY(-1px)}
+.sc-hd{background:#f5f3ff;border-bottom:2px solid #6366f1;padding:9px 12px;display:flex;align-items:center;gap:8px}
+.sc-num{background:#6366f1;color:#fff;border-radius:7px;padding:3px 9px;font-size:.75rem;font-weight:800;flex-shrink:0}
+.sc-title{font-size:.88rem;font-weight:800;flex:1;color:#3730a3;line-height:1.3}
+.sc-status{font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:50px;white-space:nowrap;flex-shrink:0;background:#e2e8f0;color:#64748b;border:1px solid #cbd5e1}
+.sc-status.done{background:#dcfce7;color:#16a34a;border-color:#16a34a}
+.sc-status.partial{background:#fef3c7;color:#92400e;border-color:#fbbf24}
+.sc-status.studying{background:#e0e7ff;color:#1d4ed8;border-color:#818cf8}
+.sc-body{padding:8px 12px;background:#fff;flex:1}
+.sc-topics{list-style:none;margin:0;padding:0}
+.sc-topics li{font-size:.78rem;color:#475569;padding:2px 0;border-bottom:1px solid #eef2ff;line-height:1.5}
+.sc-topics li:last-child{border-bottom:none}
+.sc-topics li::before{content:"・";color:#6366f1}
+.sc-meta{display:flex;align-items:center;gap:12px;padding:4px 12px 6px;font-size:.72rem;color:#64748b;background:#f8faff;border-top:1px dashed #c7d2fe}
+.sc-meta-item{display:flex;align-items:center;gap:3px}
+.sc-meta-val{font-weight:700;color:#3730a3}
+.sc-btn-row{display:flex;gap:5px;padding:8px 12px 0;flex-wrap:wrap}
+.sc-btn{flex:1;min-width:60px;text-align:center;padding:8px 4px;border-radius:8px;font-size:.78rem;font-weight:800;text-decoration:none;transition:.13s;border:none;cursor:pointer;display:block;color:#fff;font-family:inherit;background:#6366f1}
+.sc-btn:hover{background:#3730a3}
+.sc-btn-sub{background:#7c3aed}.sc-btn-sub:hover{background:#6d28d9}
+.sc-btn-fill{background:#0891b2}.sc-btn-fill:hover{background:#0e7490}
+.sc-btn-half{background:#6d28d9}.sc-btn-half:hover{background:#5b21b6}
+.abc-row{display:flex;gap:5px;padding:8px 12px 10px}
+.abc-lbl{font-size:.68rem;color:#64748b;font-weight:700;align-self:center;margin-right:2px;white-space:nowrap}
+.abc-btn{flex:1;padding:7px 2px;border-radius:20px;font-size:.75rem;font-weight:800;font-family:inherit;cursor:pointer;transition:.13s;border:2px solid;text-align:center;background:#fff}
+.abc-a{border-color:#16a34a;color:#16a34a}.abc-a.sel{background:#16a34a;color:#fff}
+.abc-b{border-color:#d97706;color:#d97706}.abc-b.sel{background:#d97706;color:#fff}
+.abc-c{border-color:#dc2626;color:#dc2626}.abc-c.sel{background:#dc2626;color:#fff}
+.abc-btn:hover{opacity:.8}
+.sec-card.s-a{border-color:#16a34a}.sec-card.s-a .sc-hd{background:#dcfce7!important;border-bottom-color:#16a34a!important}
+.sec-card.s-b{border-color:#d97706}.sec-card.s-b .sc-hd{background:#fef3c7!important;border-bottom-color:#d97706!important}
+.sec-card.s-c{border-color:#dc2626}.sec-card.s-c .sc-hd{background:#fee2e2!important;border-bottom-color:#dc2626!important}
+.record-wrap{background:#fff;border-radius:14px;border:1px solid #c7d2fe;padding:14px 16px;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.record-title{font-size:.88rem;font-weight:800;color:#6366f1;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid #e0e7ff}
+.prog-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eef2ff}
+.prog-row:last-child{border-bottom:none}
+.prog-num{width:26px;height:26px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#6366f1,#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700}
+.prog-title{flex:1;font-size:.85rem;font-weight:700}
+.prog-grade{font-size:.73em;font-weight:700;padding:3px 10px;border-radius:50px;background:#f5f3ff;color:#64748b;border:1px solid #c7d2fe}
+.prog-grade.a{background:#16a34a;color:#fff;border-color:#16a34a}
+.prog-grade.b{background:#d97706;color:#fff;border-color:#d97706}
+.prog-grade.c{background:#dc2626;color:#fff;border-color:#dc2626}
+.prog-meta{font-size:.68em;color:#64748b;white-space:nowrap}
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:900;align-items:center;justify-content:center}
+.modal-ov.open{display:flex}
+.modal-box{background:#fff;border-radius:18px;padding:34px 38px;text-align:center;max-width:340px;width:90%;box-shadow:0 16px 56px rgba(0,0,0,.22);position:relative;overflow:hidden}
+.modal-box::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#6366f1,#7c3aed)}
+.modal-emoji{font-size:3em;margin-bottom:12px}
+.modal-title{font-size:1.2em;font-weight:900;margin-bottom:8px}
+.modal-sub{font-size:.87em;color:#64748b;margin-bottom:22px;line-height:1.6}
+.modal-close{font-family:inherit;font-size:.9em;font-weight:700;background:linear-gradient(135deg,#6366f1,#7c3aed);color:#fff;border:none;border-radius:50px;padding:11px 32px;cursor:pointer}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.9em;line-height:1.1;}
+.frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
+.frac .fd{padding:0 3px;}
+canvas#cnf{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:none}
+
+.unit-hd.ch1{background:linear-gradient(90deg,#1e1b4b,#4338ca)}
+.unit-hd.ch2{background:linear-gradient(90deg,#064e3b,#047857)}
+.unit-hd.ch3{background:linear-gradient(90deg,#7c2d12,#b45309)}
+.unit-hd.ch4{background:linear-gradient(90deg,#0c4a6e,#0369a1)}
+.unit-hd.ch5{background:linear-gradient(90deg,#78350f,#b45309)}
+.unit-hd.ch6{background:linear-gradient(90deg,#134e4a,#0f766e)}
+.unit-hd.ch7{background:linear-gradient(90deg,#14532d,#16a34a)}
+
+@media(max-width:480px){.unit-title{font-size:.9rem}.sec-grid{grid-template-columns:1fr}.sc-btn{font-size:.73rem;padding:7px 2px}}
+</style>
+</head>
+<body>
+<canvas id="cnf"></canvas>
+<div class="top-header">
+  <h1>🏛️ GAMBA 公民 単元表</h1>
+  <p>中学公民 — 現代社会・日本国憲法・三権分立・経済・国際社会</p>
+  <div class="summary-bar">
+    <div class="sum-item"><span class="sum-dot sum-dot-a"></span>A 完璧 <span class="sum-count" id="cnt-a">0</span></div>
+    <div class="sum-item"><span class="sum-dot sum-dot-b"></span>B 良好 <span class="sum-count" id="cnt-b">0</span></div>
+    <div class="sum-item"><span class="sum-dot sum-dot-c"></span>C 要復習 <span class="sum-count" id="cnt-c">0</span></div>
+    <div class="sum-item"><span class="sum-dot sum-dot-n"></span>未学習 <span class="sum-count" id="cnt-n">0</span></div>
+  </div>
+</div>
+<div class="tab-nav">
+  <button class="tnav on" onclick="switchTab('tab-units',this)">📋 単元表</button>
+  <button class="tnav"    onclick="switchTab('tab-record',this)">📊 学習記録</button>
+</div>
+<div class="wrap">
+<div class="tab-sec on" id="tab-units">
+  <div class="progress-wrap">
+    <div class="progress-lbl">📊 習熟度（全単元）</div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progFill" style="width:0%"></div></div>
+    <div class="progress-pct" id="progPct">0%　A評価 <span id="progNote">0 / 23</span> 単元</div>
+  </div>
+  <div class="unit">
+    <div class="unit-hd ch1"><span class="unit-num">第1章</span><span class="unit-title">現代社会と私たちの生活</span><span class="unit-badge">5レッスン</span></div>
+    <div class="unit-body">
+      <div class="group-label">🌍 現代社会・情報化・消費者問題</div>
+      <div class="sec-grid" id="grid-ch1"></div>
+    </div>
+  </div>
+  <div class="unit">
+    <div class="unit-hd ch2"><span class="unit-num">第2章</span><span class="unit-title">民主主義と政治参加</span><span class="unit-badge">4レッスン</span></div>
+    <div class="unit-body">
+      <div class="group-label">🗳️ 選挙・政党・地方自治・持続可能な社会</div>
+      <div class="sec-grid" id="grid-ch2"></div>
+    </div>
+  </div>
+  <div class="unit">
+    <div class="unit-hd ch3"><span class="unit-num">第3章</span><span class="unit-title">人権と日本国憲法</span><span class="unit-badge">3レッスン</span></div>
+    <div class="unit-body">
+      <div class="group-label">⚖️ 人権の歴史・三大原則・基本的人権</div>
+      <div class="sec-grid" id="grid-ch3"></div>
+    </div>
+  </div>
+  <div class="unit">
+    <div class="unit-hd ch4"><span class="unit-num">第4章</span><span class="unit-title">三権分立・国会・内閣・裁判所・地方自治</span><span class="unit-badge">4レッスン</span></div>
+    <div class="unit-body">
+      <div class="group-label">🏛️ 立法権・行政権・司法権・地方自治</div>
+      <div class="sec-grid" id="grid-ch4"></div>
+    </div>
+  </div>
+  <div class="unit">
+    <div class="unit-hd ch5"><span class="unit-num">第5章</span><span class="unit-title">財政・経済・労働</span><span class="unit-badge">4レッスン</span></div>
+    <div class="unit-body">
+      <div class="group-label">💰 財政・市場・金融・株式会社・労働</div>
+      <div class="sec-grid" id="grid-ch5"></div>
+    </div>
+  </div>
+  <div class="unit">
+    <div class="unit-hd ch6"><span class="unit-num">第6章</span><span class="unit-title">福祉・環境</span><span class="unit-badge">1レッスン</span></div>
+    <div class="unit-body">
+      <div class="group-label">🌿 社会保障・少子高齢化・公害・循環型社会</div>
+      <div class="sec-grid" id="grid-ch6"></div>
+    </div>
+  </div>
+  <div class="unit">
+    <div class="unit-hd ch7"><span class="unit-num">第7章</span><span class="unit-title">国際社会と日本</span><span class="unit-badge">2レッスン</span></div>
+    <div class="unit-body">
+      <div class="group-label">🌐 国連・安保理・地域統合・SDGs・環境問題</div>
+      <div class="sec-grid" id="grid-ch7"></div>
+    </div>
+  </div>
+</div>
+<div class="tab-sec" id="tab-record">
+  <div class="record-wrap">
+    <div class="record-title">📊 単元別　理解度一覧</div>
+    <div id="record-list"></div>
+  </div>
+</div>
+</div>
+<div class="modal-ov" id="modal" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-emoji" id="modal-emoji"></div>
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-sub"   id="modal-sub"></div>
+    <button class="modal-close" onclick="closeModal()">閉じる</button>
+  </div>
+</div>
+<script>'use strict';
+const UNITS=[
+  {id:'l01',num:'L01',title:'現代社会の特色',sub:['グローバル化・情報化・少子高齢化','持続可能な社会・文化の多様性','伝統文化と現代文化'],file:'c01l01.html',group:'ch1',btns:[{label:'📖 レッスン',href:'c01l01.html',cls:''},{label:'📝 練習問題',href:'c01l01_practice.html',cls:''},{label:'📋 確認問題',href:'c01l01_check.html',cls:'sc-btn-sub'}]},
+  {id:'l02',num:'L02',title:'情報化社会',sub:['ICT・AI・SNSの影響','情報リテラシー・著作権','個人情報保護法・サイバー犯罪'],file:'c01l02.html',group:'ch1',btns:[{label:'📖 レッスン',href:'c01l02.html',cls:''},{label:'📝 練習問題',href:'c01l02_practice.html',cls:''},{label:'📋 確認問題',href:'c01l02_check.html',cls:'sc-btn-sub'}]},
+  {id:'l03',num:'L03',title:'情報化②・現代文化',sub:['メディアリテラシー','文化の継承と変容','宗教・国際文化理解'],file:'c01l03.html',group:'ch1',btns:[{label:'📖 レッスン',href:'c01l03.html',cls:''},{label:'📝 練習問題',href:'c01l03_practice.html',cls:''},{label:'📋 確認問題',href:'c01l03_check.html',cls:'sc-btn-sub'}]},
+  {id:'l04',num:'L04',title:'情報化②・消費者問題',sub:['クレジットカード・電子マネー','消費者の4つの権利・クーリングオフ','製造物責任法・消費者庁'],file:'c01l04.html',group:'ch1',btns:[{label:'📖 レッスン',href:'c01l04.html',cls:''},{label:'📝 練習問題',href:'c01l04_practice.html',cls:''},{label:'📋 確認問題',href:'c01l04_check.html',cls:'sc-btn-sub'}]},
+  {id:'l05',num:'L05',title:'多文化共生・家族',sub:['共生社会・バリアフリー','ジェンダー平等・家族のあり方','ユニバーサルデザイン'],file:'c01l05.html',group:'ch1',btns:[{label:'📖 レッスン',href:'c01l05.html',cls:''},{label:'📝 練習問題',href:'c01l05_practice.html',cls:''},{label:'📋 確認問題',href:'c01l05_check.html',cls:'sc-btn-sub'}]},
+  {id:'l06',num:'L06',title:'民主主義・選挙のしくみ',sub:['直接民主制・間接民主制','選挙の4原則・小選挙区・比例代表','比例代表並立制・選挙権18歳以上'],file:'c01l06.html',group:'ch2',btns:[{label:'📖 レッスン',href:'c01l06.html',cls:''},{label:'📝 練習問題',href:'c01l06_practice.html',cls:''},{label:'📋 確認問題',href:'c01l06_check.html',cls:'sc-btn-sub'}]},
+  {id:'l07',num:'L07',title:'政党・世論・圧力団体',sub:['政党政治・連立政権','世論とマスメディア','圧力団体・NGO・NPO'],file:'c01l07.html',group:'ch2',btns:[{label:'📖 レッスン',href:'c01l07.html',cls:''},{label:'📝 練習問題',href:'c01l07_practice.html',cls:''},{label:'📋 確認問題',href:'c01l07_check.html',cls:'sc-btn-sub'}]},
+  {id:'l08',num:'L08',title:'地方自治①',sub:['地方公共団体・首長・条例','直接請求権（50分の1・3分の1）','地方財政・地方交付税交付金'],file:'c01l08.html',group:'ch2',btns:[{label:'📖 レッスン',href:'c01l08.html',cls:''},{label:'📝 練習問題',href:'c01l08_practice.html',cls:''},{label:'📋 確認問題',href:'c01l08_check.html',cls:'sc-btn-sub'}]},
+  {id:'l09',num:'L09',title:'持続可能な社会',sub:['SDGs・環境問題','少子高齢化・福祉社会','地球市民としての責任'],file:'c01l09.html',group:'ch2',btns:[{label:'📖 レッスン',href:'c01l09.html',cls:''},{label:'📝 練習問題',href:'c01l09_practice.html',cls:''},{label:'📋 確認問題',href:'c01l09_check.html',cls:'sc-btn-sub'}]},
+  {id:'l10',num:'L10',title:'人権の歴史・大日本帝国憲法',sub:['啓蒙思想（ロック・ルソー・モンテスキュー）','ワイマール憲法・世界人権宣言','欽定憲法vs民定憲法・統帥権'],file:'c01l10.html',group:'ch3',btns:[{label:'📖 レッスン',href:'c01l10.html',cls:''},{label:'📝 練習問題',href:'c01l10_practice.html',cls:''},{label:'📋 確認問題',href:'c01l10_check.html',cls:'sc-btn-sub'}]},
+  {id:'l11',num:'L11',title:'三大原則・天皇・第9条・憲法改正',sub:['国民主権・基本的人権・平和主義','天皇の国事行為・内閣の助言と承認','憲法改正（総議員3/2以上→国民投票過半数）'],file:'c01l11.html',group:'ch3',btns:[{label:'📖 レッスン',href:'c01l11.html',cls:''},{label:'📝 練習問題',href:'c01l11_practice.html',cls:''},{label:'📋 確認問題',href:'c01l11_check.html',cls:'sc-btn-sub'}]},
+  {id:'l12',num:'L12',title:'基本的人権・国民の義務',sub:['平等権・自由権・社会権（生存権）','新しい権利（環境権・知る権利・プライバシー）','国民の三大義務'],file:'c01l12.html',group:'ch3',btns:[{label:'📖 レッスン',href:'c01l12.html',cls:''},{label:'📝 練習問題',href:'c01l12_practice.html',cls:''},{label:'📋 確認問題',href:'c01l12_check.html',cls:'sc-btn-sub'}]},
+  {id:'l13',num:'L13',title:'国会',sub:['立法権・衆参の違い（任期・定数・被選挙権）','衆議院の優越・内閣不信任決議','弾劾裁判所・国権の最高機関'],file:'c01l13.html',group:'ch4',btns:[{label:'📖 レッスン',href:'c01l13.html',cls:''},{label:'📝 練習問題',href:'c01l13_practice.html',cls:''},{label:'📋 確認問題',href:'c01l13_check.html',cls:'sc-btn-sub'}]},
+  {id:'l14',num:'L14',title:'内閣',sub:['行政権・閣議・国務大臣','指名と任命（首相・最高裁長官）','議院内閣制・不信任→10日以内解散か総辞職'],file:'c01l14.html',group:'ch4',btns:[{label:'📖 レッスン',href:'c01l14.html',cls:''},{label:'📝 練習問題',href:'c01l14_practice.html',cls:''},{label:'📋 確認問題',href:'c01l14_check.html',cls:'sc-btn-sub'}]},
+  {id:'l15',num:'L15',title:'裁判所',sub:['司法権・三審制（控訴・上告）','裁判員制度（2009年〜・18歳以上）','違憲審査権・国民審査・司法権の独立'],file:'c01l15.html',group:'ch4',btns:[{label:'📖 レッスン',href:'c01l15.html',cls:''},{label:'📝 練習問題',href:'c01l15_practice.html',cls:''},{label:'📋 確認問題',href:'c01l15_check.html',cls:'sc-btn-sub'}]},
+  {id:'l16',num:'L16',title:'地方自治',sub:['条例・直接選挙・直接請求権','50分の1→首長・3分の1→選管','地方交付税交付金・国庫支出金・地方分権'],file:'c01l16.html',group:'ch4',btns:[{label:'📖 レッスン',href:'c01l16.html',cls:''},{label:'📝 練習問題',href:'c01l16_practice.html',cls:''},{label:'📋 確認問題',href:'c01l16_check.html',cls:'sc-btn-sub'}]},
+  {id:'l17',num:'L17',title:'財政・税金',sub:['財政・予算・国債・財政赤字','直接税vs間接税・累進課税・逆進性','公共財・所得再分配・財政政策'],file:'c01l17.html',group:'ch5',btns:[{label:'📖 レッスン',href:'c01l17.html',cls:''},{label:'📝 練習問題',href:'c01l17_practice.html',cls:''},{label:'📋 確認問題',href:'c01l17_check.html',cls:'sc-btn-sub'}]},
+  {id:'l18',num:'L18',title:'市場経済・価格のしくみ',sub:['家計・財・サービス・市場経済','需要曲線（右下がり）・供給曲線（右上がり）','均衡価格・独占禁止法・公共料金'],file:'c01l18.html',group:'ch5',btns:[{label:'📖 レッスン',href:'c01l18.html',cls:''},{label:'📝 練習問題',href:'c01l18_practice.html',cls:''},{label:'📋 確認問題',href:'c01l18_check.html',cls:'sc-btn-sub'}]},
+  {id:'l19',num:'L19',title:'金融・景気・為替',sub:['日本銀行の3つの役割（発券・政府・銀行）','金融政策・公開市場操作・インフレ・デフレ','為替相場・円高（輸出不利）・円安（輸出有利）'],file:'c01l19.html',group:'ch5',btns:[{label:'📖 レッスン',href:'c01l19.html',cls:''},{label:'📝 練習問題',href:'c01l19_practice.html',cls:''},{label:'📋 確認問題',href:'c01l19_check.html',cls:'sc-btn-sub'}]},
+  {id:'l20',num:'L20',title:'株式会社・労働',sub:['企業・私企業・公企業・ベンチャー企業','株式・株主・配当・株主総会・証券取引所','労働三法・ワークライフバランス'],file:'c01l20.html',group:'ch5',btns:[{label:'📖 レッスン',href:'c01l20.html',cls:''},{label:'📝 練習問題',href:'c01l20_practice.html',cls:''},{label:'📋 確認問題',href:'c01l20_check.html',cls:'sc-btn-sub'}]},
+  {id:'l21',num:'L21',title:'社会保障・少子高齢化・環境',sub:['社会保険・公的扶助・社会福祉・公衆衛生','少子高齢化・介護保険・生産年齢人口減少','四大公害病・環境基本法・循環型社会・3R'],file:'c01l21.html',group:'ch6',btns:[{label:'📖 レッスン',href:'c01l21.html',cls:''},{label:'📝 練習問題',href:'c01l21_practice.html',cls:''},{label:'📋 確認問題',href:'c01l21_check.html',cls:'sc-btn-sub'}]},
+  {id:'l22',num:'L22',title:'国際社会・国際連合',sub:['主権国家・領域・排他的経済水域（200海里・1852m）','安保理・常任理事国5か国・拒否権・PKO（1992年〜）','EU・ASEAN（10か国）・APEC（21か国）'],file:'c01l22.html',group:'ch7',btns:[{label:'📖 レッスン',href:'c01l22.html',cls:''},{label:'📝 練習問題',href:'c01l22_practice.html',cls:''},{label:'📋 確認問題',href:'c01l22_check.html',cls:'sc-btn-sub'}]},
+  {id:'l23',num:'L23',title:'国際問題・SDGs',sub:['地球温暖化・京都議定書（1997）・パリ協定（2015）','南北問題・ODA・フェアトレード・難民・UNHCR','SDGs（17目標・2030年）・人間の安全保障'],file:'c01l23.html',group:'ch7',btns:[{label:'📖 レッスン',href:'c01l23.html',cls:''},{label:'📝 練習問題',href:'c01l23_practice.html',cls:''},{label:'📋 確認問題',href:'c01l23_check.html',cls:'sc-btn-sub'}]},
+];
+
+const KEY_GRADE=id=>'chem_grade_'+id;
+const KEY_CNT  =id=>'chem_cnt_'  +id;
+const KEY_LAST =id=>'chem_last_' +id;
+const getGrade=id=>localStorage.getItem(KEY_GRADE(id))||'';
+const getCount=id=>parseInt(localStorage.getItem(KEY_CNT(id))||'0');
+const getLast =id=>localStorage.getItem(KEY_LAST(id))||'';
+
+function setGrade(id,g){
+  localStorage.setItem(KEY_GRADE(id),g);
+  const d=new Date().toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'});
+  localStorage.setItem(KEY_CNT(id), getCount(id)+1);
+  localStorage.setItem(KEY_LAST(id),d);
+}
+
+function buildCards(){
+  const grids={ch1:'grid-ch1',ch2:'grid-ch2',ch3:'grid-ch3',ch4:'grid-ch4',ch5:'grid-ch5',ch6:'grid-ch6',ch7:'grid-ch7'};
+  UNITS.forEach(u=>{
+    const el=document.createElement('div');
+    el.className='sec-card'; el.dataset.id=u.id;
+    const btnHtml=u.btns.map(b=>`<a href="${b.href}" class="sc-btn ${b.cls}">${b.label}</a>`).join('');
+    el.innerHTML=`
+      <div class="sc-hd">
+        <span class="sc-num">${u.num}</span>
+        <span class="sc-title">${u.title}</span>
+        <span class="sc-status" id="st-${u.id}">未学習</span>
+      </div>
+      <div class="sc-body">
+        <ul class="sc-topics">${u.sub.map(s=>`<li>${s}</li>`).join('')}</ul>
+      </div>
+      <div class="sc-meta">
+        <div class="sc-meta-item">📖 学習回数 <span class="sc-meta-val" id="cnt-${u.id}">0</span></div>
+        <div class="sc-meta-item">📅 最終日 <span class="sc-meta-val" id="last-${u.id}">─</span></div>
+      </div>
+      <div class="sc-btn-row">${btnHtml}</div>
+      <div class="abc-row">
+        <span class="abc-lbl">理解度：</span>
+        <button class="abc-btn abc-a" onclick="rate('${u.id}','a',this)">A 完璧</button>
+        <button class="abc-btn abc-b" onclick="rate('${u.id}','b',this)">B 良好</button>
+        <button class="abc-btn abc-c" onclick="rate('${u.id}','c',this)">C 要復習</button>
+      </div>`;
+    document.getElementById(grids[u.group]).appendChild(el);
+  });
+}
+
+function rate(id,g,btn){
+  setGrade(id,g); render();
+  const msgs={a:['🌟','完璧！','この調子でどんどん進もう！'],b:['📘','良好！','もう一度復習するとさらに定着するよ。'],c:['📌','要復習','苦手部分をレッスンで確認してみよう。']};
+  const[em,title,sub]=msgs[g];
+  document.getElementById('modal-emoji').textContent=em;
+  document.getElementById('modal-title').textContent=title;
+  document.getElementById('modal-sub').textContent=sub;
+  document.getElementById('modal').classList.add('open');
+  if(g==='a') launchConfetti();
+}
+
+function render(){
+  let ca=0,cb=0,cc=0,cn=0;
+  UNITS.forEach(u=>{
+    const g=getGrade(u.id); const cnt=getCount(u.id); const last=getLast(u.id);
+    const card=document.querySelector(`[data-id="${u.id}"]`);
+    if(card){
+      card.classList.remove('s-a','s-b','s-c');
+      if(g) card.classList.add('s-'+g);
+      card.querySelectorAll('.abc-btn').forEach(b=>{b.classList.remove('sel');if(b.classList.contains('abc-'+g))b.classList.add('sel');});
+    }
+    const ce=document.getElementById('cnt-'+u.id);  if(ce)ce.textContent=cnt;
+    const le=document.getElementById('last-'+u.id); if(le)le.textContent=last||'─';
+    const st=document.getElementById('st-'+u.id);
+    if(st){
+      if(g==='a'){st.className='sc-status done';st.textContent='✅ 完璧';}
+      else if(g==='b'){st.className='sc-status partial';st.textContent='📘 良好';}
+      else if(g==='c'){st.className='sc-status partial';st.textContent='📌 要復習';}
+      else if(cnt>0){st.className='sc-status studying';st.textContent='学習中';}
+      else{st.className='sc-status';st.textContent='未学習';}
+    }
+    if(g==='a')ca++; else if(g==='b')cb++; else if(g==='c')cc++; else cn++;
+  });
+  const total=UNITS.length;
+  document.getElementById('cnt-a').textContent=ca;
+  document.getElementById('cnt-b').textContent=cb;
+  document.getElementById('cnt-c').textContent=cc;
+  document.getElementById('cnt-n').textContent=cn;
+  const pct=total?Math.round(ca/total*100):0;
+  document.getElementById('progFill').style.width=pct+'%';
+  document.getElementById('progPct').innerHTML=`${pct}%　A評価 <span id="progNote">${ca} / ${total}</span> 単元`;
+  buildRecord();
+}
+
+function buildRecord(){
+  const el=document.getElementById('record-list'); el.innerHTML='';
+  UNITS.forEach(u=>{
+    const g=getGrade(u.id); const cnt=getCount(u.id); const last=getLast(u.id);
+    const row=document.createElement('div'); row.className='prog-row';
+    row.innerHTML=`<div class="prog-num">${u.num}</div><div class="prog-title">${u.title}</div><div class="prog-grade${g?' '+g:''}">${g?{a:'A 完璧',b:'B 良好',c:'C 要復習'}[g]:'未学習'}</div><div class="prog-meta">${cnt}回 / ${last||'─'}</div>`;
+    el.appendChild(row);
+  });
+}
+
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.tnav').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on'); btn.classList.add('on');
+}
+
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+
+function launchConfetti(){
+  const cvs=document.getElementById('cnf');
+  cvs.width=innerWidth; cvs.height=innerHeight; cvs.style.display='block';
+  const ctx=cvs.getContext('2d');
+  const parts=Array.from({length:120},()=>({
+    x:Math.random()*innerWidth,y:-10,
+    vx:(Math.random()-.5)*4,vy:Math.random()*4+2,
+    r:Math.random()*6+3,
+    color:['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa'][Math.floor(Math.random()*6)],
+    rot:Math.random()*360,rv:(Math.random()-.5)*8,
+  }));
+  let frame;
+  function draw(){
+    ctx.clearRect(0,0,cvs.width,cvs.height);
+    parts.forEach(p=>{
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.color;ctx.fillRect(-p.r,-p.r/2,p.r*2,p.r);ctx.restore();
+      p.x+=p.vx;p.y+=p.vy;p.rot+=p.rv;
+    });
+    if(parts.some(p=>p.y<innerHeight)){frame=requestAnimationFrame(draw);}
+    else{cvs.style.display='none';cancelAnimationFrame(frame);}
+  }
+  draw();
+  setTimeout(()=>{cvs.style.display='none';cancelAnimationFrame(frame);},3500);
+}
+
+document.addEventListener('DOMContentLoaded',()=>{buildCards();render();});</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L21 練習問題 社会保障・環境 | GAMBA公民</title>
+<style>
+:root{--primary:#1d4ed8;--primary-light:#dbeafe;--primary-mid:#3b82f6;--accent:#f59e0b;--accent-light:#fef3c7;--success:#16a34a;--success-light:#dcfce7;--danger:#dc2626;--danger-light:#fee2e2;--bg:#f0f4ff;--card:#fff;--border:#bfdbfe;--text:#1e293b;--text-sub:#64748b;--radius:12px;--shadow:0 2px 12px rgba(29,78,216,.10);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'BIZ UDPGothic','BIZ UDP Gothic','Meiryo',sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:15px;padding-bottom:80px;}
+.topnav{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.82em;font-weight:700;position:sticky;top:0;z-index:100;}
+.topnav .brand{opacity:.95;}.topnav .sep{opacity:.4;}.topnav a{color:#bfdbfe;text-decoration:none;}.topnav a:hover{color:#fff;}
+.hero{background:linear-gradient(135deg,#14532d 0%,#15803d 50%,#16a34a 100%);color:#fff;padding:22px 18px 18px;position:relative;overflow:hidden;}
+.hero::before{content:'✏️';position:absolute;right:16px;top:14px;font-size:4em;opacity:.12;pointer-events:none;}
+.crumb{font-size:.75em;opacity:.75;margin-bottom:5px;}
+.hero h1{font-size:clamp(1.15em,4.5vw,1.5em);font-weight:700;margin-bottom:5px;}
+.hero .sub{font-size:.82em;opacity:.88;}
+.wrap{max-width:720px;margin:0 auto;padding:0 12px;}
+.progress-wrap{background:var(--card);border-bottom:1.5px solid var(--border);padding:10px 16px;position:sticky;top:42px;z-index:90;}
+.progress-inner{max-width:720px;margin:0 auto;}
+.progress-label{display:flex;justify-content:space-between;font-size:.76em;font-weight:700;color:var(--text-sub);margin-bottom:5px;}
+.progress-label span{color:var(--primary);}
+.progress-bar{background:#e2e8f0;border-radius:8px;height:8px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,#15803d,#16a34a);border-radius:8px;transition:width .4s ease;width:0%;}
+.q-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);margin:14px 0;box-shadow:var(--shadow);overflow:hidden;transition:border-color .2s;}
+.q-card.answered-correct{border-color:var(--success);}.q-card.answered-wrong{border-color:var(--danger);}
+.q-header{background:linear-gradient(135deg,#f0fdf4,#dcfce7);padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #86efac;}
+.q-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#15803d;color:#fff;font-size:.82em;font-weight:700;flex-shrink:0;}
+.q-type{font-size:.72em;font-weight:700;padding:2px 8px;border-radius:50px;background:#dcfce7;color:#14532d;border:1px solid #86efac;}
+.q-pref{font-size:.7em;color:var(--text-sub);margin-left:auto;}
+.q-body{padding:14px 14px 10px;}
+.q-stem{font-size:.92em;line-height:1.8;margin-bottom:12px;font-weight:600;}
+.q-choices{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.q-c{font-family:inherit;width:100%;text-align:left;padding:9px 14px;border-radius:8px;border:1.5px solid var(--border);background:#fff;font-size:.86em;line-height:1.55;color:var(--text);cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;display:flex;align-items:flex-start;gap:8px;}
+.q-c:hover:not(:disabled){border-color:#86efac;background:#f0fdf4;transform:translateX(2px);}
+.q-c .choice-label{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#dcfce7;color:#15803d;font-size:.78em;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.q-c .choice-text{flex:1;}
+.q-c.correct{background:var(--success-light);border-color:var(--success);color:var(--success);}
+.q-c.correct .choice-label{background:var(--success);color:#fff;}
+.q-c.wrong{background:var(--danger-light);border-color:var(--danger);color:var(--danger);}
+.q-c.wrong .choice-label{background:var(--danger);color:#fff;}
+.q-c:disabled{cursor:not-allowed;transform:none;}
+.q-exp{display:none;margin:8px 0 4px;padding:10px 14px;border-radius:8px;font-size:.84em;line-height:1.75;}
+.q-exp.show{display:block;animation:fadeIn .25s ease;}
+.q-exp.exp-correct{background:var(--success-light);border-left:3px solid var(--success);}
+.q-exp.exp-wrong{background:var(--danger-light);border-left:3px solid var(--danger);}
+.q-source{font-size:.7em;color:var(--text-sub);text-align:right;padding:0 14px 10px;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-5px);}to{opacity:1;transform:translateY(0);}}
+#score-panel{display:none;background:var(--card);border:2px solid #15803d;border-radius:var(--radius);margin:16px 0;padding:20px;text-align:center;}
+#score-panel .score-main{font-size:2em;font-weight:700;color:var(--primary);margin:8px 0;}
+#score-panel .score-msg{font-size:.9em;color:var(--text-sub);}
+#score-panel .retry-btn{font-family:inherit;padding:9px 22px;border-radius:50px;background:#15803d;color:#fff;border:none;font-size:.86em;font-weight:700;cursor:pointer;margin-top:14px;}
+.pagenav{display:flex;gap:8px;padding:16px 12px 0;max-width:720px;margin:0 auto;}
+.pagenav a{flex:1;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:12px 14px;text-decoration:none;color:var(--text);display:block;}
+.pagenav a.next{text-align:right;border-color:var(--primary);background:var(--primary-light);}
+.pagenav a .label{display:block;font-size:.72em;color:var(--text-sub);margin-bottom:2px;}
+.pagenav a .title{display:block;font-size:.88em;font-weight:700;color:var(--primary);}
+.hanafubuki-overlay{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;}
+.petal{position:absolute;top:-20px;animation:fall linear forwards;opacity:.9;}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);}80%{opacity:.9;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+.pass-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s;}
+.pass-overlay.show{opacity:1;pointer-events:all;}
+.pass-dialog{background:#fff;border-radius:20px;padding:32px 28px;text-align:center;max-width:320px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,.25);transform:scale(.85);transition:transform .3s;}
+.pass-overlay.show .pass-dialog{transform:scale(1);}
+.pass-emoji{font-size:3em;margin-bottom:8px;}
+.pass-dialog h2{font-size:1.6em;font-weight:700;color:var(--success);margin-bottom:6px;}
+.pass-dialog p{font-size:.9em;color:var(--text-sub);margin-bottom:6px;}
+.pass-score{font-size:1.5em;font-weight:700;color:var(--primary);margin:8px 0 14px;}
+.pass-dialog .btn{font-family:inherit;padding:10px 22px;border-radius:50px;font-size:.88em;font-weight:700;cursor:pointer;border:2px solid var(--primary);background:var(--primary);color:#fff;margin:4px;}
+.pass-dialog .btn.outline{background:#fff;color:var(--primary);}
+@media(max-width:480px){.q-body{padding:12px;}.q-c{padding:8px 10px;font-size:.83em;}}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <span class="brand">🏛️ GAMBA 公民</span><span class="sep">|</span>
+  <a href="civics_index.html">📋 単元表</a>
+  <a href="c01l21.html">📖 レッスンへ戻る</a>
+</nav>
+<header class="hero" style="background:linear-gradient(135deg,#065f46 0%,#047857 50%,#059669 100%);">
+  <div class="wrap">
+    <div class="crumb">L21 練習問題 社会保障・環境</div>
+    <h1>練習問題 <span style="font-size:.65em;opacity:.8;">全6問</span></h1>
+    <p class="sub">社会保障・少子高齢化・環境の基本問題です。</p>
+    <div class="badges">
+      <span class="badge">📝 全6問</span>
+      <span class="badge">🎯 4問以上で合格</span>
+      
+    </div>
+  </div>
+</header>
+<div class="wrap">
+<div class="progress-bar-wrap"><div class="progress-fill" id="prog-fill"></div></div>
+<div class="progress-info">
+  <span id="prog-text">0 / 6 問 回答済み</span>
+  <span id="prog-score">正解 0問</span>
+</div>
+<main>
+<div class="info-box"><strong>💡 取り組み方：</strong>レッスンの内容を確認しながら取り組みましょう。<strong>4問以上正解で合格</strong>です！</div>
+<!-- 問1 -->
+<div class="q-card"><div class="q-header"><span class="q-num">1</span><span class="q-type">用語選択</span><span class="q-pref">江原予備校テキスト</span></div>
+<div class="q-body">
+  <div class="q-stem">社会保障制度の根拠となっている憲法第25条が保障する権利を何というか。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="ア"><span class="choice-label">ア</span><span class="choice-text">教育を受ける権利</span></button>
+    <button class="q-c" data-v="イ"><span class="choice-label">イ</span><span class="choice-text">参政権</span></button>
+    <button class="q-c" data-v="ウ" data-correct="true"><span class="choice-label">ウ</span><span class="choice-text">生存権</span></button>
+    <button class="q-c" data-v="エ"><span class="choice-label">エ</span><span class="choice-text">知る権利</span></button>
+  </div>
+  <div class="q-exp"><strong>ウ：生存権</strong>が正解です。「すべて国民は、健康で文化的な最低限度の生活を営む権利を有する」と定めた憲法第25条が根拠です。</div>
+</div><div class="q-source">出典：江原予備校テキスト</div></div>
+
+<!-- 問2 -->
+<div class="q-card"><div class="q-header"><span class="q-num">2</span><span class="q-type">分類選択</span><span class="q-pref">江原予備校テキスト</span></div>
+<div class="q-body">
+  <div class="q-stem">社会保障制度の4つの柱として正しいものはどれか。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="ア"><span class="choice-label">ア</span><span class="choice-text">社会保険・公的扶助・社会福祉・環境保全</span></button>
+    <button class="q-c" data-v="イ" data-correct="true"><span class="choice-label">イ</span><span class="choice-text">社会保険・公的扶助・社会福祉・公衆衛生</span></button>
+    <button class="q-c" data-v="ウ"><span class="choice-label">ウ</span><span class="choice-text">医療保険・公的扶助・社会福祉・公衆衛生</span></button>
+    <button class="q-c" data-v="エ"><span class="choice-label">エ</span><span class="choice-text">社会保険・生活保護・社会福祉・教育保障</span></button>
+  </div>
+  <div class="q-exp"><strong>イ：社会保険・公的扶助・社会福祉・公衆衛生</strong>が正解です。</div>
+</div><div class="q-source">出典：江原予備校テキスト</div></div>
+
+<!-- 問3 -->
+<div class="q-card"><div class="q-header"><span class="q-num">3</span><span class="q-type">用語選択</span><span class="q-pref">江原予備校テキスト</span></div>
+<div class="q-body">
+  <div class="q-stem">かけ金を積み立て、必要なときに給付を受ける社会保障の柱を何というか。また含まれる保険の種類は何種類か。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="ア"><span class="choice-label">ア</span><span class="choice-text">公的扶助・3種類</span></button>
+    <button class="q-c" data-v="イ"><span class="choice-label">イ</span><span class="choice-text">社会保険・4種類</span></button>
+    <button class="q-c" data-v="ウ" data-correct="true"><span class="choice-label">ウ</span><span class="choice-text">社会保険・5種類</span></button>
+    <button class="q-c" data-v="エ"><span class="choice-label">エ</span><span class="choice-text">社会福祉・5種類</span></button>
+  </div>
+  <div class="q-exp"><strong>ウ：社会保険・5種類</strong>が正解です。医療・年金・雇用・労災・介護保険の5種類です。</div>
+</div><div class="q-source">出典：江原予備校テキスト</div></div>
+
+<!-- 問4 -->
+<div class="q-card"><div class="q-header"><span class="q-num">4</span><span class="q-type">用語選択</span><span class="q-pref">江原予備校テキスト</span></div>
+<div class="q-body">
+  <div class="q-stem">少子高齢化が進んだ場合の社会への影響として正しいものはどれか。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="ア"><span class="choice-label">ア</span><span class="choice-text">社会保障費が減少する</span></button>
+    <button class="q-c" data-v="イ"><span class="choice-label">イ</span><span class="choice-text">生産年齢人口が増加する</span></button>
+    <button class="q-c" data-v="ウ" data-correct="true"><span class="choice-label">ウ</span><span class="choice-text">生産年齢人口が減少し現役世代の負担が増える</span></button>
+    <button class="q-c" data-v="エ"><span class="choice-label">エ</span><span class="choice-text">高齢者の数が減る</span></button>
+  </div>
+  <div class="q-exp"><strong>ウ</strong>が正解です。少子高齢化→生産年齢人口減少→社会保障費増大→現役世代の負担増、という流れです。</div>
+</div><div class="q-source">出典：江原予備校テキスト</div></div>
+
+<!-- 問5 -->
+<div class="q-card"><div class="q-header"><span class="q-num">5</span><span class="q-type">用語選択</span><span class="q-pref">江原予備校テキスト</span></div>
+<div class="q-body">
+  <div class="q-stem">四大公害病のひとつ、熊本県八代海沿岸で有機水銀による水質汚濁が原因で発生した公害病を何というか。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="ア"><span class="choice-label">ア</span><span class="choice-text">イタイイタイ病</span></button>
+    <button class="q-c" data-v="イ"><span class="choice-label">イ</span><span class="choice-text">新潟水俣病</span></button>
+    <button class="q-c" data-v="ウ"><span class="choice-label">ウ</span><span class="choice-text">四日市ぜんそく</span></button>
+    <button class="q-c" data-v="エ" data-correct="true"><span class="choice-label">エ</span><span class="choice-text">水俣病</span></button>
+  </div>
+  <div class="q-exp"><strong>エ：水俣病</strong>が正解です。熊本県・鹿児島県の八代海沿岸で発生しました。有機水銀が原因で神経系に障がいが生じました。</div>
+</div><div class="q-source">出典：江原予備校テキスト</div></div>
+
+<!-- 問6 -->
+<div class="q-card"><div class="q-header"><span class="q-num">6</span><span class="q-type">用語選択</span><span class="q-pref">江原予備校テキスト</span></div>
+<div class="q-body">
+  <div class="q-stem">廃棄物を減らす・再使用する・再生利用するという3R（スリーアール）を何というか。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="ア"><span class="choice-label">ア</span><span class="choice-text">リデュース・リユース・リフォーム</span></button>
+    <button class="q-c" data-v="イ" data-correct="true"><span class="choice-label">イ</span><span class="choice-text">リデュース・リユース・リサイクル</span></button>
+    <button class="q-c" data-v="ウ"><span class="choice-label">ウ</span><span class="choice-text">リサイクル・リユース・リニューアル</span></button>
+    <button class="q-c" data-v="エ"><span class="choice-label">エ</span><span class="choice-text">リデュース・リリース・リサイクル</span></button>
+  </div>
+  <div class="q-exp"><strong>イ：リデュース・リユース・リサイクル</strong>が正解です。循環型社会の実現に向けて推進されています。</div>
+</div><div class="q-source">出典：江原予備校テキスト</div></div>
+
+
+<div class="score-panel" id="score-panel" style="display:none;">
+  <div class="score-main" id="score-main"></div>
+  <div class="score-stars" id="score-stars"></div>
+  <div class="score-msg" id="score-msg"></div>
+  <div class="score-chips">
+    <span class="chip chip-ok" id="chip-ok"></span>
+    <span class="chip chip-ng" id="chip-ng"></span>
+  </div>
+  <div class="score-actions">
+    <a href="c01l21.html" class="btn-back">📖 レッスンへ戻る</a>
+    <a href="c01l21_check.html" class="btn-next">確認問題へ ▶</a>
+  </div>
+</div>
+</main>
+<nav class="pagenav">
+  <a href="c01l21.html"><span class="label">◀ レッスン</span><span class="title">L21 社会保障・環境</span></a>
+  <a href="c01l21_check.html" class="next"><span class="label">NEXT ▶</span><span class="title">確認問題へ</span></a>
+</nav>
+</div>
+<div class="hanafubuki-overlay" id="hanafubuki"></div>
+<div class="pass-overlay" id="pass-overlay">
+  <div class="pass-dialog">
+    <div class="pass-emoji">🌸</div><h2>合　格！</h2>
+    <div class="pass-score" id="pass-score-text"></div>
+    <div class="pass-stars" id="pass-stars-text"></div>
+    <p id="pass-msg"></p>
+    <button class="btn" onclick="location.href='civics_index.html'">📋 単元表へ</button>
+    <button class="btn outline" onclick="closePass()">閉じる</button>
+  </div>
+</div>
+
+
+
+
+
+<script>
+const TOTAL=6;let answered=0,correct=0;
+document.querySelectorAll('.q-card').forEach(card=>{
+  const btns=card.querySelectorAll('.q-c'),exp=card.querySelector('.q-exp');
+  btns.forEach(btn=>{btn.addEventListener('click',()=>{
+    if(btn.disabled)return;btns.forEach(b=>b.disabled=true);
+    const ok=btn.dataset.correct==='true';
+    if(ok){btn.classList.add('correct');exp.classList.add('show','exp-correct');card.classList.add('answered-correct');correct++;}
+    else{btn.classList.add('wrong');exp.classList.add('show','exp-wrong');card.classList.add('answered-wrong');btns.forEach(b=>{if(b.dataset.correct==='true')b.classList.add('correct');});}
+    answered++;updateProgress();if(answered===TOTAL)setTimeout(showResult,600);
+  });});
+});
+function updateProgress(){document.getElementById('prog-text').textContent=`${answered} / ${TOTAL} 問 回答済み`;document.getElementById('prog-score').textContent=`正解 ${correct}問`;document.getElementById('prog-fill').style.width=(answered/TOTAL*100)+'%';}
+function showResult(){
+  const panel=document.getElementById('score-panel'),msg=document.getElementById('score-msg');
+  document.getElementById('score-main').textContent=`${correct} / ${TOTAL} 問正解`;
+  if(correct===TOTAL){msg.textContent='🎉 パーフェクト！全問正解です！';msg.style.color='var(--success)';setTimeout(()=>showPass(correct,TOTAL),400);}
+  else if(correct>=4){msg.textContent='よくできました！まちがえた問題を確認しよう。';msg.style.color='var(--accent)';}
+  else{msg.textContent='もう一度レッスンに戻って確認しよう！';msg.style.color='var(--danger)';}
+  panel.style.display='block';panel.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function showPass(c,t){launchHanafubuki();document.getElementById('pass-score-text').textContent=`${c} / ${t} 問正解`;document.getElementById('pass-overlay').classList.add('show');}
+function closePass(){document.getElementById('pass-overlay').classList.remove('show');}
+function launchHanafubuki(){
+  const c=document.getElementById('hanafubuki');c.innerHTML='';
+  const p=['🌸','💰','⚖️','✨','⭐','🎊','🎉','💮','🌷','🎀','🏆','📋'];
+  for(let i=0;i<70;i++){const el=document.createElement('div');el.className='petal';el.textContent=p[Math.floor(Math.random()*p.length)];el.style.left=Math.random()*100+'vw';el.style.animationDuration=(2+Math.random()*2.5)+'s';el.style.animationDelay=(Math.random()*1.8)+'s';el.style.fontSize=(.85+Math.random()*1.3)+'em';c.appendChild(el);}
+  setTimeout(()=>{c.innerHTML='';},5500);
+}
+</script>
+</body>
+</html>

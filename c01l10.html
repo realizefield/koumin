@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L10 人権の歴史・大日本帝国憲法 | GAMBA公民</title>
+<style>
+:root{
+  --primary:#1d4ed8;--primary-light:#dbeafe;--primary-mid:#3b82f6;
+  --accent:#f59e0b;--accent-light:#fef3c7;
+  --success:#16a34a;--success-light:#dcfce7;
+  --danger:#dc2626;--danger-light:#fee2e2;
+  --bg:#f0f4ff;--card:#fff;--border:#bfdbfe;
+  --text:#1e293b;--text-sub:#64748b;
+  --radius:12px;--shadow:0 2px 12px rgba(29,78,216,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+*::before,*::after{box-sizing:inherit;}
+body{font-family:'BIZ UDPGothic','BIZ UDP Gothic','Meiryo',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;font-size:15px;padding-bottom:80px;}
+.topnav{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.82em;font-weight:700;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(29,78,216,.3);}
+.topnav .sep{opacity:.4;}.topnav a{color:#bfdbfe;text-decoration:none;}.topnav a:hover{color:#fff;}
+.hero{background:linear-gradient(135deg,#1e1b4b 0%,#312e81 50%,#4338ca 100%);color:#fff;padding:24px 18px 20px;position:relative;overflow:hidden;}
+.hero::before{content:'📜';position:absolute;right:16px;top:12px;font-size:4.5em;opacity:.13;pointer-events:none;}
+.crumb{font-size:.75em;opacity:.75;margin-bottom:6px;}
+.hero h1{font-size:clamp(1.25em,5vw,1.7em);font-weight:700;margin-bottom:6px;}
+.hero .sub{font-size:.83em;opacity:.88;line-height:1.6;}
+.hero .badges{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;}
+.hero .badge{display:inline-block;padding:3px 10px;border-radius:50px;font-size:.72em;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);}
+.wrap{max-width:720px;margin:0 auto;padding:0 12px;}
+.unit{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);margin:16px 0;box-shadow:var(--shadow);}
+.unit-title{background:linear-gradient(135deg,#1e1b4b,#312e81);color:#fff;padding:10px 16px;font-size:.9em;font-weight:700;display:flex;align-items:center;gap:8px;border-radius:var(--radius) var(--radius) 0 0;}
+.unit-title .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.25);font-size:.85em;font-weight:700;flex-shrink:0;}
+.stage{padding:16px 16px 4px;}
+
+/* 本文ブロック */
+.read-box{background:#f8faff;border:1px solid #c7d7fd;border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:.92em;line-height:1.9;}
+.read-box p{margin-bottom:.85em;}.read-box p:last-child{margin-bottom:0;}
+
+/* ポップアップ語句 */
+.kw{color:var(--primary);font-weight:700;border-bottom:2px solid var(--primary-mid);cursor:pointer;position:relative;white-space:nowrap;}
+.kw[data-tip]:hover::after,.kw[data-tip]:focus::after{
+  content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);
+  transform:translateX(-50%);background:#1e1b4b;color:#fff;
+  font-size:.76em;font-weight:400;line-height:1.55;padding:7px 11px;border-radius:8px;
+  width:max-content;max-width:260px;white-space:normal;
+  box-shadow:0 4px 16px rgba(30,27,75,.3);z-index:300;pointer-events:none;
+  animation:fadeUp .15s ease;
+}
+.kw[data-tip]:hover::before,.kw[data-tip]:focus::before{
+  content:'';position:absolute;left:50%;bottom:calc(100% + 1px);
+  transform:translateX(-50%);border:5px solid transparent;
+  border-top-color:#1e1b4b;z-index:301;pointer-events:none;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateX(-50%) translateY(4px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+
+/* 思想家テーブル */
+.thinker-table{width:100%;border-collapse:collapse;font-size:.85em;margin-bottom:14px;}
+.thinker-table th{background:linear-gradient(135deg,#1e1b4b,#312e81);color:#fff;padding:8px 10px;text-align:center;font-size:.84em;}
+.thinker-table td{padding:8px 10px;border:1px solid #ddd6fe;vertical-align:middle;line-height:1.65;}
+.thinker-table tr:nth-child(even) td{background:#f5f3ff;}
+.thinker-table .name{font-weight:700;color:#312e81;text-align:center;}
+.thinker-table .book{color:#4338ca;font-weight:700;text-align:center;}
+.thinker-table .key{font-weight:700;color:#1e1b4b;}
+
+/* 年表 */
+.timeline{margin-bottom:14px;}
+.tl-row{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px;font-size:.87em;line-height:1.7;}
+.tl-year{flex-shrink:0;width:44px;background:#312e81;color:#fff;text-align:center;padding:3px 0;border-radius:6px;font-weight:700;font-size:.84em;margin-top:2px;}
+.tl-body strong{color:#1e1b4b;}
+.tl-note{font-size:.8em;color:var(--text-sub);}
+
+/* 比較表 */
+.compare-table{width:100%;border-collapse:collapse;font-size:.84em;margin-bottom:14px;}
+.compare-table th{padding:8px 10px;text-align:center;color:#fff;font-size:.84em;}
+.compare-table th.item{background:#475569;}
+.compare-table th.old{background:#7f1d1d;}
+.compare-table th.new{background:#14532d;}
+.compare-table td{padding:8px 10px;border:1px solid #e2e8f0;vertical-align:middle;line-height:1.6;}
+.compare-table tr:nth-child(even) td{background:#f8faff;}
+.compare-table .row-label{font-weight:700;background:#f1f5f9;text-align:center;}
+.compare-table .bad{color:#dc2626;font-weight:700;}
+.compare-table .good{color:#16a34a;font-weight:700;}
+
+/* ポイントボックス */
+.point-box{background:linear-gradient(135deg,#f5f3ff,#fef9c3);border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin-bottom:14px;}
+.point-box .label{font-size:.8em;font-weight:700;color:#92400e;display:block;margin-bottom:6px;}
+.point-box ul{padding-left:0;list-style:none;}
+.point-box li{font-size:.88em;line-height:1.7;color:var(--text);padding:2px 0 2px 16px;position:relative;}
+.point-box li::before{content:'✦';position:absolute;left:0;color:var(--accent);font-size:.75em;top:5px;}
+
+/* ミニテスト */
+.minitest-block{border-top:1.5px solid var(--border);padding:14px 16px;background:#fafbff;}
+.mt-block-title{font-size:.82em;font-weight:700;color:var(--primary);margin-bottom:10px;}
+.minitest{background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.mt-stem{font-size:.88em;line-height:1.75;margin-bottom:10px;}
+.mt-num{font-weight:700;color:var(--primary);background:var(--primary-light);padding:1px 7px;border-radius:5px;margin-right:6px;font-size:.85em;}
+.mt-choices{display:flex;flex-direction:column;gap:6px;}
+.mt-c{font-family:inherit;width:100%;text-align:left;padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);background:#fff;font-size:.87em;color:var(--text);cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;display:flex;align-items:flex-start;gap:8px;line-height:1.6;}
+.mt-c:hover:not(:disabled){border-color:var(--primary-mid);background:var(--primary-light);transform:translateX(2px);}
+.mt-c .cl{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#e0e7ff;color:#312e81;font-size:.78em;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.mt-c .ct{flex:1;}
+.mt-c.correct{background:var(--success-light);border-color:var(--success);color:var(--success);}
+.mt-c.correct .cl{background:var(--success);color:#fff;}
+.mt-c.wrong{background:var(--danger-light);border-color:var(--danger);color:var(--danger);}
+.mt-c.wrong .cl{background:var(--danger);color:#fff;}
+.mt-c:disabled{cursor:not-allowed;transform:none;}
+.mt-exp{display:none;margin-top:8px;padding:9px 13px;border-radius:8px;font-size:.85em;line-height:1.7;}
+.mt-exp.show{display:block;animation:fadeIn .2s ease;}
+.mt-exp.ok{background:var(--success-light);border-left:3px solid var(--success);}
+.mt-exp.ng{background:var(--danger-light);border-left:3px solid var(--danger);}
+.mt-block-result{text-align:center;font-size:.9em;font-weight:700;padding:8px;color:var(--text-sub);min-height:28px;}
+.mt-block-reset{font-family:inherit;background:#f1f5f9;border:1.5px solid #cbd5e1;color:#64748b;padding:5px 16px;border-radius:50px;cursor:pointer;font-size:.78em;margin-top:4px;}
+.mt-block-reset:hover{background:#e2e8f0;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+
+.lesson-end{background:var(--card);border:2px solid var(--accent);border-radius:var(--radius);padding:16px;margin:16px 0;text-align:center;}
+.lesson-end .end-title{font-size:.92em;font-weight:700;color:#92400e;margin-bottom:12px;}
+.lesson-end .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.lesson-end .links a{text-decoration:none;padding:8px 16px;border-radius:8px;font-size:.82em;font-weight:700;transition:.15s;border:1.5px solid;}
+.lesson-end .links a.main-link{background:var(--primary);color:#fff;border-color:var(--primary);}
+.lesson-end .links a.sub-link{background:#fff;color:var(--primary);border-color:var(--primary-mid);}
+.pagenav{display:flex;gap:8px;padding:16px 12px 0;max-width:720px;margin:0 auto;}
+.pagenav a{flex:1;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:12px 14px;text-decoration:none;color:var(--text);transition:all .15s;display:block;}
+.pagenav a:hover{border-color:var(--primary-mid);box-shadow:var(--shadow);}
+.pagenav a.next{text-align:right;border-color:var(--primary);background:var(--primary-light);}
+.pagenav a .label{display:block;font-size:.72em;color:var(--text-sub);margin-bottom:2px;}
+.pagenav a .title{display:block;font-size:.88em;font-weight:700;color:var(--primary);}
+.hanafubuki-overlay{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;}
+.petal{position:absolute;top:-20px;animation:fall linear forwards;opacity:.9;}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);}80%{opacity:.9;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+.pass-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s;}
+.pass-overlay.show{opacity:1;pointer-events:all;}
+.pass-dialog{background:#fff;border-radius:20px;padding:32px 28px;text-align:center;max-width:320px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,.25);transform:scale(.85);transition:transform .3s;}
+.pass-overlay.show .pass-dialog{transform:scale(1);}
+.pass-emoji{font-size:3em;margin-bottom:8px;}
+.pass-dialog h2{font-size:1.6em;font-weight:700;color:var(--success);margin-bottom:6px;}
+.pass-dialog p{font-size:.9em;color:var(--text-sub);margin-bottom:14px;}
+.pass-dialog .btn{font-family:inherit;padding:10px 24px;border-radius:50px;font-size:.88em;font-weight:700;cursor:pointer;border:2px solid var(--primary);background:var(--primary);color:#fff;}
+@media(max-width:480px){.stage{padding:12px 12px 4px;}.thinker-table,.compare-table{font-size:.76em;}.mt-c{font-size:.84em;}}
+
+/* 花火 */
+.fireworks-overlay{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden;}
+.fw-particle{position:absolute;border-radius:50%;animation:fw-fly linear forwards;}
+@keyframes fw-fly{
+  0%{transform:translate(0,0) scale(1);opacity:1;}
+  100%{transform:translate(var(--fx),var(--fy)) scale(0);opacity:0;}
+}
+
+.stage-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.stage-label{font-size:.78em;font-weight:700;padding:3px 10px;border-radius:50px;background:var(--primary-light);color:var(--primary);}
+.stage-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.ch-btn{font-family:inherit;padding:5px 12px;border-radius:50px;font-size:.78em;font-weight:700;cursor:pointer;transition:all .15s;border:1.5px solid;}
+.ch-btn.start{background:#eff6ff;border-color:var(--primary);color:var(--primary);}
+.ch-btn.start:hover{background:var(--primary);color:#fff;}
+.ch-btn.judge{background:#dcfce7;border-color:var(--success);color:var(--success);}
+.ch-btn.judge:hover{background:var(--success);color:#fff;}
+.ch-btn.example{background:#fef3c7;border-color:var(--accent);color:#92400e;}
+.ch-btn.reset{background:#f1f5f9;border-color:#94a3b8;color:#64748b;}
+.ch-btn.cancel{background:#fee2e2;border-color:var(--danger);color:var(--danger);}
+.challenge-timer{font-size:.82em;font-weight:700;color:var(--danger);min-width:48px;text-align:center;}
+.word-bank-inline{display:none;background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px solid var(--accent);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.challenge-active .word-bank-inline{display:block;animation:fadeIn .2s ease;}
+.wb-title{font-size:.8em;font-weight:700;color:#92400e;margin-bottom:10px;}
+.wb-words{display:flex;gap:8px;flex-wrap:wrap;}
+.wb-word{font-family:inherit;padding:6px 16px;border-radius:50px;border:2px solid var(--accent);background:#fff;font-size:.88em;font-weight:700;color:#92400e;cursor:pointer;transition:all .15s;}
+.wb-word:hover{background:var(--accent);color:#fff;transform:translateY(-1px);}
+.wb-word.used{opacity:.3;pointer-events:none;text-decoration:line-through;}
+.wb-word.selected-word{background:var(--accent);color:#fff;box-shadow:0 0 0 3px #fbbf24;transform:translateY(-1px);}
+.kw-blank{display:inline-block;min-width:4em;padding:1px 6px;border-radius:4px;border-bottom:2px solid var(--primary-mid);color:var(--primary);font-weight:700;cursor:default;transition:background .2s;}
+.challenge-active .kw-blank{background:#e0e7ff;color:transparent;border:2px dashed var(--primary-mid);border-radius:6px;cursor:pointer;min-width:5em;text-align:center;display:inline-block;padding:1px 6px;}
+.challenge-active .kw-blank:hover{background:#c7d2fe;}
+.challenge-active .kw-blank.selected{background:#fef9c3;color:var(--text);border-color:var(--accent);}
+.challenge-active .kw-blank.correct-blink{background:#dcfce7;color:var(--success);border-color:var(--success);}
+.challenge-active .kw-blank.wrong-blink{background:#fee2e2;color:var(--danger);border-color:var(--danger);}
+.ranking{padding:8px 16px 12px;border-top:1px solid var(--border);}
+.ranking h3{font-size:.82em;font-weight:700;color:var(--primary);margin-bottom:6px;}
+.ranking-list{list-style:none;font-size:.8em;color:var(--text-sub);}
+.ranking-list li{padding:2px 0;}
+.fail-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#dc2626;color:#fff;padding:10px 20px;border-radius:50px;font-size:.84em;font-weight:700;opacity:0;pointer-events:none;transition:all .3s;z-index:500;white-space:nowrap;}
+.fail-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.pass-time{font-size:1.4em;font-weight:700;color:var(--primary);margin-bottom:8px;}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <span class="brand">🏛️ GAMBA 公民</span><span class="sep">|</span>
+  <a href="civics_index.html">📋 単元表</a>
+  <a href="c01l09.html">◀ L9へ</a>
+</nav>
+<header class="hero">
+  <div class="wrap">
+    <div class="crumb">人権と日本国憲法 / L10【第3章】</div>
+    <h1>人権の歴史・大日本帝国憲法 <span style="font-size:.65em;opacity:.8;">★★☆</span></h1>
+    <p class="sub">人権思想の流れと、大日本帝国憲法の特徴を学びます。</p>
+    <div class="badges">
+      <span class="badge">⏱ 約7分</span>
+      <span class="badge">📖 3ユニット</span>
+      <span class="badge">✏️ ミニテスト各4問</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><main>
+
+<!-- ユニット1 -->
+<div class="unit">
+  <div class="unit-title"><span class="num">1</span>啓蒙思想と市民革命</div>
+  <div class="stage challenge" data-ch-id="u1" data-target="#c01l10-u1">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― タップして選び、空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+
+
+    <div class="read-box" id="c01l10-u1">
+      <p>16〜17世紀のヨーロッパでは、国王が軍隊をもとに独裁的な政治を行っていました。このしくみを<span class="kw" data-tip="国王が議会や法律に縛られず、強大な権力で独裁的に国を支配した政治体制のこと。" data-a="絶対王政">絶対王政</span>といいます。</p>
+      <p>18世紀になると、「人間には生まれながらの権利があるはずだ」という<span class="kw" data-tip="人間の理性・自由・平等を重視し、絶対王政を批判した思想。ロック・ルソー・モンテスキューが代表的な思想家。" data-a="啓蒙思想">啓蒙思想</span>が生まれました。この思想が、のちの市民革命や人権宣言につながっていきます。</p>
+    </div>
+
+    <table class="thinker-table">
+      <tr><th>思想家</th><th>著書</th><th>主な主張</th></tr>
+      <tr>
+        <td class="name">ロック<br><small>（イギリス）</small></td>
+        <td class="book">「統治二論」</td>
+        <td>政府が国民の意思に反する政治を行う場合、国民は政府を倒してよいという<span class="kw" data-tip="政府が国民の権利を侵害した場合、国民が政府に抵抗する権利のこと。ロックが「統治二論」で主張した。">抵抗権</span>を主張しました。</td>
+      </tr>
+      <tr>
+        <td class="name">ルソー<br><small>（フランス）</small></td>
+        <td class="book">「社会契約論」</td>
+        <td>国民と政府は契約関係にあるという<span class="kw" data-tip="国民は政府に税を納め、政府は国民を守る「契約」が成り立っているという考え方。ルソーが主張した。">社会契約論</span>を唱え、国家の主権は国民にあるという<span class="kw" data-tip="国の主権（最終決定権）は国民にあるという考え方。ルソーが主張し、フランス革命に影響を与えた。">人民主権</span>を主張しました。</td>
+      </tr>
+      <tr>
+        <td class="name">モンテスキュー<br><small>（フランス）</small></td>
+        <td class="book">「法の精神」</td>
+        <td>権力の集中を防ぐために、立法・行政・司法の<span class="kw" data-tip="国家権力を立法（法律を作る）・行政（法律を実行する）・司法（裁く）の3つに分け、互いに監視し合うしくみ。">三権分立</span>が必要だと説きました。</td>
+      </tr>
+    </table>
+
+    <div class="timeline">
+      <div class="tl-row"><div class="tl-year">1688</div><div class="tl-body"><strong>権利の章典</strong>（イギリス）<span class="tl-note"> ─ <span class="kw" data-tip="1688年イギリスの名誉革命後に制定。国王は議会の承認なしに法律や課税を決められないと定めた文書。">権利の章典</span>で国王の権限を制限しました。</span></div></div>
+      <div class="tl-row"><div class="tl-year">1776</div><div class="tl-body"><strong>アメリカ独立宣言</strong><span class="tl-note"> ─ 自由・平等・幸福の追求を人間の権利と宣言しました。</span></div></div>
+      <div class="tl-row"><div class="tl-year">1789</div><div class="tl-body"><strong>フランス人権宣言</strong><span class="tl-note"> ─ <span class="kw" data-tip="1789年のフランス革命で発表。「人は生まれながら自由で平等な権利をもつ」と宣言した。">フランス人権宣言</span>で平等・自由・人民主権を宣言しました。</span></div></div>
+      <div class="tl-row"><div class="tl-year">1919</div><div class="tl-body"><strong>ワイマール憲法</strong>（ドイツ）<span class="tl-note"> ─ 世界で初めて<span class="kw" data-tip="教育を受ける権利・生存権など、国が国民の最低限の生活を保障する権利のこと。1919年ワイマール憲法で初めて規定された。">社会権</span>を規定しました。</span></div></div>
+      <div class="tl-row"><div class="tl-year">1948</div><div class="tl-body"><strong>世界人権宣言</strong>（国連）<span class="tl-note"> ─ すべての人に基本的人権が認められると宣言しました。</span></div></div>
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ ポイント</span>
+      <ul>
+        <li>ロック →「統治二論」→ <strong>抵抗権</strong></li>
+        <li>ルソー →「社会契約論」→ <strong>社会契約論・人民主権</strong></li>
+        <li>モンテスキュー →「法の精神」→ <strong>三権分立</strong></li>
+        <li><strong>ワイマール憲法</strong>（1919年・ドイツ）…世界初の<strong>社会権</strong>を規定</li>
+        <li>年代順：独立宣言（1776）→人権宣言（1789）→ワイマール憲法（1919）→世界人権宣言（1948）</li>
+      </ul>
+    </div>
+  </div>
+
+      <div class="ranking"><h3>🏆 ベストタイム</h3><ul id="ranking-u1" class="ranking-list"></ul></div>
+<div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト①（全4問）</div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問1</span>「法の精神」を著し、三権分立を唱えたフランスの思想家はだれですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">ロック</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">ルソー</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">モンテスキュー</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">マルクス</span></button>
+      </div>
+      <div class="mt-exp">正解はウのモンテスキューです。ロックは「統治二論」で抵抗権、ルソーは「社会契約論」で人民主権を唱えました。著書とセットで覚えましょう。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問2</span>世界で初めて社会権（生存権・教育を受ける権利）を憲法に規定したのはどれですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">フランス人権宣言</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">イ</span><span class="ct">ワイマール憲法（1919年・ドイツ）</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">アメリカ独立宣言</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">権利の章典</span></button>
+      </div>
+      <div class="mt-exp">正解はイです。1919年ドイツのワイマール憲法が、世界で初めて社会権（「人間らしく生きる権利」）を憲法に規定しました。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問3</span>次のできごとを年代の古い順に正しく並べたものはどれですか。<br>ア：フランス人権宣言　イ：アメリカ独立宣言　ウ：ワイマール憲法　エ：世界人権宣言</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">ア→イ→ウ→エ</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">イ</span><span class="ct">イ→ア→ウ→エ</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">ウ→イ→ア→エ</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">ア→ウ→イ→エ</span></button>
+      </div>
+      <div class="mt-exp">正解はイです。アメリカ独立宣言（1776）→フランス人権宣言（1789）→ワイマール憲法（1919）→世界人権宣言（1948）の順です。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問4</span>ルソーが「社会契約論」で主張した、国の主権は国民にあるという考えを何といいますか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">三権分立</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">抵抗権</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">基本的人権</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">エ</span><span class="ct">人民主権</span></button>
+      </div>
+      <div class="mt-exp">正解はエの人民主権です。「国の最終決定権（主権）は人民（国民）にある」という考えで、フランス革命に大きな影響を与えました。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-1"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<!-- ユニット2 -->
+<div class="unit">
+  <div class="unit-title"><span class="num">2</span>大日本帝国憲法</div>
+  <div class="stage">
+
+    <div class="read-box">
+      <p>明治維新後、「国民が選んだ議員による政治を」と求める<span class="kw" data-tip="1874年に板垣退助らが中心となり、国民が選んだ代表者による議会政治（国会開設）を求めた運動。">自由民権運動</span>が起こりました。</p>
+      <p>1889年、君主権の強い<span class="kw" data-tip="現在のドイツの前身となる国。大日本帝国憲法はこの国の憲法を手本にして作られた。">プロイセン</span>（現在のドイツ）の憲法を手本に、<span class="kw" data-tip="1889年（明治22年）に発布された日本初の憲法。天皇が主権者で、国民は「臣民」と呼ばれた。">大日本帝国憲法</span>が制定されました。</p>
+      <p>この憲法は天皇が定めて国民に与えた<span class="kw" data-tip="君主（天皇・王）が定めて国民に与えた憲法のこと。対義語は民定憲法（国民が定めた憲法）。">欽定憲法</span>です。国民は「<span class="kw" data-tip="天皇に仕える国民のこと。大日本帝国憲法下では国民をこう呼んだ。権利は「法律の範囲内」でしか認められなかった。">臣民</span>」と呼ばれ、権利は「<strong>法律の範囲内</strong>」でのみ認められていました。</p>
+      <p>また天皇には<span class="kw" data-tip="軍隊を指揮命令する最高権限のこと。大日本帝国憲法では天皇がこの権限をもち、内閣や議会が軍の行動を止めることができなかった。">統帥権</span>（軍隊の指揮命令権）があり、内閣や議会が軍の行動を止めることができませんでした。</p>
+    </div>
+
+    <table class="compare-table">
+      <tr>
+        <th class="item"></th>
+        <th class="old">大日本帝国憲法</th>
+        <th class="new">日本国憲法</th>
+      </tr>
+      <tr>
+        <td class="row-label">成立</td>
+        <td>1889年発布</td>
+        <td>1946年公布・1947年施行</td>
+      </tr>
+      <tr>
+        <td class="row-label">主権者</td>
+        <td class="bad">天皇</td>
+        <td class="good">国民</td>
+      </tr>
+      <tr>
+        <td class="row-label">性格</td>
+        <td><strong>欽定憲法</strong>（天皇が制定）</td>
+        <td><strong>民定憲法</strong>（国民が制定）</td>
+      </tr>
+      <tr>
+        <td class="row-label">人権</td>
+        <td class="bad">臣民の権利<br><small>法律の範囲内＝法律で制限できる</small></td>
+        <td class="good">永久の権利<br><small>法律でも制限できない</small></td>
+      </tr>
+    </table>
+
+    <div class="point-box">
+      <span class="label">★ ポイント</span>
+      <ul>
+        <li>大日本帝国憲法の主権者は<strong>天皇</strong>。国民は「<strong>臣民</strong>」</li>
+        <li>人権は「<strong>法律の範囲内</strong>」でのみ認められた（法律で制限できた）</li>
+        <li>天皇が定めた<strong>欽定憲法</strong>。日本国憲法は国民が定めた<strong>民定憲法</strong></li>
+        <li>天皇は<strong>統帥権</strong>（軍の最高指揮権）をもっていた</li>
+      </ul>
+    </div>
+  </div>
+
+      <div class="ranking"><h3>🏆 ベストタイム</h3><ul id="ranking-u2" class="ranking-list"></ul></div>
+<div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト②（全4問）</div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問5</span>大日本帝国憲法が手本にした国はどこですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">イギリス</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">フランス</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">プロイセン（現在のドイツ）</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">アメリカ</span></button>
+      </div>
+      <div class="mt-exp">正解はウです。君主権の強いプロイセン（現在のドイツ）の憲法を手本にして作られました。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問6</span>大日本帝国憲法における国民の権利について、正しいものはどれですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">おかすことのできない永久の権利として保障された</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">国際条約によって保障された</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">「臣民の権利」として法律の範囲内でのみ認められた</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">裁判所が認めた場合のみ保障された</span></button>
+      </div>
+      <div class="mt-exp">正解はウです。「法律の範囲内」ということは、法律を変えれば人権を制限できました。日本国憲法では「永久の権利」として法律でも制限できません。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問7</span>天皇が定めて国民に与えた憲法を何といいますか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">民定憲法</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">イ</span><span class="ct">欽定憲法</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">硬性憲法</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">軟性憲法</span></button>
+      </div>
+      <div class="mt-exp">正解はイの欽定憲法です。天皇が定めた憲法が欽定憲法、国民が定めた憲法が民定憲法です。日本国憲法は民定憲法です。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問8</span>大日本帝国憲法で天皇がもっていた、軍隊を指揮命令する権限を何といいますか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">国事行為権</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">立法権</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">交戦権</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">エ</span><span class="ct">統帥権</span></button>
+      </div>
+      <div class="mt-exp">正解はエの統帥権です。天皇が軍の最高指揮権をもっており、内閣や議会が軍を止めることができませんでした。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-2"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<!-- ユニット3 -->
+<div class="unit">
+  <div class="unit-title"><span class="num">3</span>日本国憲法の成立</div>
+  <div class="stage challenge" data-ch-id="u2" data-target="#c01l10-u2">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― タップして選び、空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+
+
+    <div class="read-box" id="c01l10-u2">
+      <p>1945年、日本は第二次世界大戦に敗れ、<span class="kw" data-tip="1945年7月に連合国が日本に示した降伏条件。軍国主義の排除・民主主義の強化・基本的人権の確立などが求められた。">ポツダム宣言</span>を受け入れて降伏しました。</p>
+      <p><span class="kw" data-tip="General Headquarters（連合国軍最高司令官総司令部）の略。占領下の日本を統治し、民主化・非軍事化を進めた。">GHQ</span>の指示のもとで大日本帝国憲法が全面的に改正され、1946年<strong>11月3日</strong>に<span class="kw" data-tip="法律・憲法を正式に国民に公示すること。">公布</span>、1947年<strong>5月3日</strong>から<span class="kw" data-tip="法律・憲法が実際に効力をもつこと。現在5月3日は憲法記念日。">施行</span>されました。</p>
+      <p>日本国憲法は、国民が定めた<span class="kw" data-tip="国民自身が制定した憲法のこと。<span class="kw-blank" data-a="大日本帝国憲法">大日本帝国憲法</span>（<span class="kw-blank" data-a="欽定憲法">欽定憲法</span>）との違いをおさえましょう。">民定憲法</span>であり、すべての法律の上に立つ<span class="kw" data-tip="他のどんな法律も憲法に反することはできないという、憲法が法律の中で最も上位にある性格のこと。">最高法規</span>です。</p>
+      <p>三大原則は①<span class="kw" data-tip="国の政治のあり方を最終的に決める権利は国民にあるという原則。">国民主権</span>、②<span class="kw" data-tip="人が人として生きるために生まれながらにもつ権利（基本的人権）を尊重するという原則。">基本的人権の尊重</span>、③<span class="kw" data-tip="戦争を放棄し、戦力をもたないという原則。憲法第9条に定められている。">平和主義</span>です。</p>
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ ポイント（必ず覚えよう）</span>
+      <ul>
+        <li>公布：<strong>1946年11月3日</strong>　施行：<strong>1947年5月3日</strong></li>
+        <li>三大原則：<strong>国民主権・基本的人権の尊重・平和主義</strong></li>
+        <li>性格：<strong>民定憲法</strong>かつ<strong>最高法規</strong></li>
+        <li>大日本帝国憲法との最大の違い：主権者が<strong>天皇→国民</strong>に変わった</li>
+      </ul>
+    </div>
+  </div>
+
+      <div class="ranking"><h3>🏆 ベストタイム</h3><ul id="ranking-u3" class="ranking-list"></ul></div>
+<div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト③（全4問）</div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問9</span>日本国憲法が公布された日はいつですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">1945年8月15日</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">1947年5月3日</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">1946年11月3日</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">1889年2月11日</span></button>
+      </div>
+      <div class="mt-exp">正解はウの1946年11月3日（現在の文化の日）です。施行は翌1947年5月3日（憲法記念日）です。公布と施行、両方の日付を覚えましょう。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問10</span>日本国憲法の三大原則の正しい組み合わせはどれですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">国民主権・三権分立・基本的人権の尊重</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">イ</span><span class="ct">国民主権・基本的人権の尊重・平和主義</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">天皇主権・基本的人権の尊重・平和主義</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">国民主権・社会権・平和主義</span></button>
+      </div>
+      <div class="mt-exp">正解はイです。三大原則は「国民主権・基本的人権の尊重・平和主義」です。三権分立は大切な原則ですが、三大原則には含まれません。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問11</span>日本国憲法において、すべての法律の上に立つという性格を何といいますか。</div>
+      <div class="mt-choices">
+        <button class="mt-c" data-correct="true"><span class="cl">ア</span><span class="ct">最高法規</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">基本法規</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">欽定法規</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">硬性法規</span></button>
+      </div>
+      <div class="mt-exp">正解はアの最高法規です。どんな法律も憲法に違反することはできません。これを憲法の最高法規性といいます。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問12</span>大日本帝国憲法と日本国憲法の比較として、正しいものはどれですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">大日本帝国憲法の主権者は国民で、日本国憲法の主権者は天皇である</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">どちらも民定憲法である</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">どちらも人権を「永久の権利」として保障している</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">エ</span><span class="ct">大日本帝国憲法は欽定憲法で主権者は天皇、日本国憲法は民定憲法で主権者は国民である</span></button>
+      </div>
+      <div class="mt-exp">正解はエです。大日本帝国憲法＝欽定憲法・天皇主権、日本国憲法＝民定憲法・国民主権という対比は入試でよく問われます。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-3"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<div class="lesson-end">
+  <div class="end-title">🎉 L10 完了！次に進もう</div>
+  <div class="links">
+    <a href="c01l10_practice.html" class="main-link">📝 練習問題へ</a>
+    <a href="c01l11.html" class="sub-link">▶ L11へ</a>
+    <a href="civics_index.html" class="sub-link">📋 単元表へ</a>
+  </div>
+</div>
+<nav class="pagenav">
+  <a href="c01l09.html"><span class="label">◀ L9</span><span class="title">L9</span></a>
+  <a href="c01l10_practice.html" class="next"><span class="label">NEXT ▶</span><span class="title">練習問題</span></a>
+</nav>
+</main></div>
+
+<div class="hanafubuki-overlay" id="hanafubuki"></div>
+<div class="pass-overlay" id="pass-overlay">
+  <div class="pass-dialog">
+    <div class="pass-emoji">🌸</div><h2>合　格！</h2>
+    <div class="pass-time" id="pass-time-display"></div>
+    <p id="pass-msg">全問正解！すばらしい！</p>
+    <button class="btn" onclick="closePass()">つぎへ進む</button>
+  </div>
+</div>
+
+<script>
+
+const RANKING_MAX=5;
+document.querySelectorAll('.stage.challenge').forEach(stage=>{
+  let sel=null,timer=null,t0=0;
+  const cid=stage.dataset.chId,tsel=stage.dataset.target;
+  const wb=stage.querySelector('.wb-words'),tel=stage.querySelector('.challenge-timer');
+  const bS=stage.querySelector('.ch-btn.start'),bJ=stage.querySelector('.ch-btn.judge');
+  const bE=stage.querySelector('.ch-btn.example'),bR=stage.querySelector('.ch-btn.reset'),bC=stage.querySelector('.ch-btn.cancel');
+  const rb=document.querySelector(tsel)||stage.querySelector('.read-box');
+  if(!rb)return;
+  const blanks=()=>rb.querySelectorAll('.kw-blank');
+  const getAnswers=()=>Array.from(blanks()).map(b=>b.dataset.a);
+  function stopT(){if(timer){clearInterval(timer);timer=null;}}
+  function pickWord(btn){stage.querySelectorAll('.wb-word').forEach(w=>w.classList.remove('selected-word'));if(sel===btn){sel=null;return;}btn.classList.add('selected-word');sel=btn;}
+  function fillB(b){
+    if(!sel)return;
+    const prev=b.dataset.filled;
+    if(prev){stage.querySelectorAll('.wb-word').forEach(w=>{if(w.textContent===prev&&w.classList.contains('used'))w.classList.remove('used');});}
+    b.textContent=sel.textContent;b.dataset.filled=sel.textContent;
+    b.classList.add('selected');b.classList.remove('correct-blink','wrong-blink');
+    sel.classList.add('used');sel.classList.remove('selected-word');sel=null;
+  }
+  function end(ok){
+    stopT();stage.classList.remove('challenge-active');
+    bS.style.display='';bJ.style.display='none';bE.style.display='none';bR.style.display='none';bC.style.display='none';tel.style.display='none';
+    if(!ok){const ans=getAnswers();blanks().forEach((b,i)=>{b.textContent=ans[i];});}
+  }
+  bS&&bS.addEventListener('click',()=>{
+    sel=null;stage.classList.add('challenge-active');
+    const ans=getAnswers();
+    blanks().forEach(b=>{b.textContent='　　';b.classList.remove('selected','correct-blink','wrong-blink');b.dataset.filled='';});
+    const ws=shuffle([...new Set(ans)]);wb.innerHTML='';
+    ws.forEach(w=>{const btn=document.createElement('button');btn.className='wb-word';btn.textContent=w;btn.addEventListener('click',()=>pickWord(btn));wb.appendChild(btn);});
+    bS.style.display='none';bJ.style.display='';bE.style.display='';bR.style.display='';bC.style.display='';tel.style.display='';
+    t0=Date.now();stopT();timer=setInterval(()=>{tel.textContent=fmtT(Date.now()-t0);},100);
+    blanks().forEach(b=>{const f=b.cloneNode(true);b.parentNode.replaceChild(f,b);f.textContent='　　';f.dataset.filled='';f.classList.remove('selected','correct-blink','wrong-blink');f.addEventListener('click',()=>fillB(f));});
+  });
+  bJ&&bJ.addEventListener('click',()=>{
+    const ans=getAnswers();let ok=true;
+    blanks().forEach((b,i)=>{
+      if(b.dataset.filled===ans[i]){b.classList.add('correct-blink');b.classList.remove('wrong-blink','selected');}
+      else{b.classList.add('wrong-blink');b.classList.remove('correct-blink','selected');ok=false;
+        const w=b.dataset.filled;
+        if(w){stage.querySelectorAll('.wb-word').forEach(bw=>{if(bw.textContent===w&&bw.classList.contains('used'))bw.classList.remove('used','selected-word');});b.textContent='　　';b.dataset.filled='';}
+      }
+    });
+    if(ok){stopT();const ms=Date.now()-t0;saveR(cid,ms);showR(cid);end(true);showPassC(fmtT(ms));}
+    else{showFT('まだ間違いがあります！');}
+  });
+  bE&&bE.addEventListener('click',()=>{stopT();const ans=getAnswers();blanks().forEach((b,i)=>{b.textContent=ans[i];b.dataset.filled=ans[i];b.classList.remove('selected','wrong-blink');b.classList.add('correct-blink');});stage.querySelectorAll('.wb-word').forEach(w=>w.classList.add('used'));});
+  bR&&bR.addEventListener('click',()=>{stopT();end(false);setTimeout(()=>bS&&bS.click(),80);});
+  bC&&bC.addEventListener('click',()=>{end(false);});
+});
+function saveR(id,ms){const k='gcr_'+id+'_'+location.pathname.replace(/\D/g,'');let a=JSON.parse(localStorage.getItem(k)||'[]');a.push(ms);a.sort((x,y)=>x-y);a=a.slice(0,5);localStorage.setItem(k,JSON.stringify(a));}
+function showR(id){const k='gcr_'+id+'_'+location.pathname.replace(/\D/g,'');const a=JSON.parse(localStorage.getItem(k)||'[]');const ul=document.getElementById('ranking-'+id);if(ul)ul.innerHTML=a.map((ms,i)=>`<li>${i+1}位：${fmtT(ms)}</li>`).join('')||'<li>まだ記録がありません</li>';}
+function fmtT(ms){const s=Math.floor(ms/1000),d=Math.floor((ms%1000)/100);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}.${d}`;}
+function showPassC(t){const el=document.getElementById('pass-time-display');if(el)el.textContent='⏱ '+t;showPass('チャレンジ完了！');}
+function showFT(msg){const t=document.getElementById('fail-toast');if(t){t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}}
+
+document.querySelectorAll('.minitest').forEach(mt=>{
+  const exp=mt.querySelector('.mt-exp');
+  const btns=mt.querySelectorAll('.mt-c');
+  btns.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(btn.disabled)return;
+      btns.forEach(b=>b.disabled=true);
+      const ok=btn.dataset.correct==='true';
+      if(ok){
+        btn.classList.add('correct');
+        if(exp){exp.classList.add('show','ok');}
+      } else {
+        btn.classList.add('wrong');
+        if(exp){exp.classList.add('show','ng');}
+        btns.forEach(b=>{if(b.dataset.correct==='true')b.classList.add('correct');});
+      }
+      checkBlockResult(mt.closest('.minitest-block'));
+    });
+  });
+});
+
+function checkBlockResult(block){
+  const tests=block.querySelectorAll('.minitest');
+  const resultEl=block.querySelector('.mt-block-result');
+  let correct=0,answered=0;
+  tests.forEach(t=>{
+    const c=t.querySelector('.mt-c.correct,.mt-c.wrong');
+    if(!c)return;answered++;
+    if(c.classList.contains('correct'))correct++;
+  });
+  if(answered<tests.length)return;
+  if(correct===tests.length){
+    resultEl.innerHTML='🎉 全問正解！';resultEl.style.color='var(--success)';
+    checkAllDone();
+  } else {
+    resultEl.innerHTML=`${correct}/${tests.length}問 正解。`;
+    resultEl.style.color='var(--danger)';
+  }
+}
+
+function checkAllDone(){
+  const blocks=document.querySelectorAll('.minitest-block');
+  let allDone=true;
+  blocks.forEach(b=>{
+    const res=b.querySelector('.mt-block-result');
+    if(!res||!res.textContent.includes('全問正解'))allDone=false;
+  });
+  if(allDone){launchFireworks();setTimeout(()=>showPass('全ミニテスト完了！'),600);}
+}
+
+function resetBlock(btn){
+  const block=btn.closest('.minitest-block');
+  block.querySelectorAll('.mt-c').forEach(b=>{b.classList.remove('correct','wrong');b.disabled=false;});
+  block.querySelectorAll('.mt-exp').forEach(e=>e.classList.remove('show','ok','ng'));
+  const r=block.querySelector('.mt-block-result');if(r){r.innerHTML='';r.style.color='';}
+}
+
+
+function launchFireworks(){
+  let fwEl=document.getElementById('fireworks-overlay');
+  if(!fwEl){fwEl=document.createElement('div');fwEl.id='fireworks-overlay';fwEl.className='fireworks-overlay';document.body.appendChild(fwEl);}
+  fwEl.innerHTML='';
+  const colors=['#f59e0b','#ef4444','#3b82f6','#10b981','#8b5cf6','#f97316','#ec4899','#facc15','#fff'];
+  const bursts=12;
+  for(let b=0;b<bursts;b++){
+    setTimeout(()=>{
+      const cx=15+Math.random()*70;
+      const cy=10+Math.random()*60;
+      const count=22+Math.floor(Math.random()*18);
+      const color=colors[Math.floor(Math.random()*colors.length)];
+      const color2=colors[Math.floor(Math.random()*colors.length)];
+      for(let i=0;i<count;i++){
+        const angle=(360/count)*i+Math.random()*10;
+        const dist=60+Math.random()*90;
+        const rad=angle*Math.PI/180;
+        const fx=(Math.cos(rad)*dist)+'px';
+        const fy=(Math.sin(rad)*dist)+'px';
+        const size=3+Math.random()*5;
+        const dur=0.6+Math.random()*0.7;
+        const p=document.createElement('div');
+        p.className='fw-particle';
+        p.style.cssText=`left:${cx}vw;top:${cy}vh;width:${size}px;height:${size}px;background:${i%2===0?color:color2};--fx:${fx};--fy:${fy};animation-duration:${dur}s;animation-delay:0s;`;
+        fwEl.appendChild(p);
+      }
+    },b*180);
+  }
+  setTimeout(()=>{if(fwEl)fwEl.innerHTML='';},4500);
+}
+
+function miniHanafubuki(){
+  const c=document.getElementById('hanafubuki');
+  const p=['🌸','⭐','✨','🎉','💮','🎊','🌷','🏆'];
+  for(let i=0;i<28;i++){
+    const el=document.createElement('div');el.className='petal';
+    el.textContent=p[Math.floor(Math.random()*p.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(1.2+Math.random()*1.5)+'s';
+    el.style.animationDelay=(Math.random()*0.6)+'s';
+    el.style.fontSize=(.8+Math.random()*1.0)+'em';
+    c.appendChild(el);
+  }
+  setTimeout(()=>{
+    Array.from(c.children).slice(0,28).forEach(el=>el.remove());
+  },3000);
+}
+function showPass(msg){
+  launchHanafubuki();
+  document.getElementById('pass-msg').textContent=msg;
+  document.getElementById('pass-overlay').classList.add('show');
+}
+function closePass(){document.getElementById('pass-overlay').classList.remove('show');}
+
+function launchHanafubuki(){
+  const c=document.getElementById('hanafubuki');c.innerHTML='';
+  const p=['🌸','📜','⚖️','✨','⭐','🎊','🎉','💮','🌷','🎀','🏆','📖'];
+  for(let i=0;i<65;i++){
+    const el=document.createElement('div');el.className='petal';
+    el.textContent=p[Math.floor(Math.random()*p.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(2+Math.random()*2.5)+'s';
+    el.style.animationDelay=(Math.random()*1.5)+'s';
+    el.style.fontSize=(.9+Math.random()*1.2)+'em';
+    c.appendChild(el);
+  }
+  setTimeout(()=>{c.innerHTML='';},5500);
+}
+
+document.querySelectorAll('.kw[data-tip]').forEach(kw=>{
+  kw.setAttribute('tabindex','0');
+  kw.addEventListener('touchstart',e=>{e.preventDefault();kw.focus();},{passive:false});
+});
+showR('u1');
+showR('u2');
+showR('u3');
+</script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2 確認問題 グローバル化② | GAMBA公民</title>
+<style>
+:root{
+  --primary:#1d4ed8;--primary-light:#dbeafe;--primary-mid:#3b82f6;
+  --accent:#f59e0b;--accent-light:#fef3c7;
+  --success:#16a34a;--success-light:#dcfce7;
+  --danger:#dc2626;--danger-light:#fee2e2;
+  --purple:#7c3aed;--purple-light:#ede9fe;
+  --bg:#f0f4ff;--card:#fff;--border:#bfdbfe;
+  --text:#1e293b;--text-sub:#64748b;
+  --radius:12px;--shadow:0 2px 12px rgba(29,78,216,.10);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'BIZ UDPGothic','BIZ UDP Gothic','Meiryo',sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:15px;padding-bottom:80px;}
+.topnav{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.82em;font-weight:700;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(29,78,216,.3);}
+.topnav .brand{opacity:.95;}.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;transition:.15s;}.topnav a:hover{color:#fff;}
+.hero{background:linear-gradient(135deg,#4c1d95 0%,#7c3aed 55%,#1d4ed8 100%);color:#fff;padding:22px 18px 18px;position:relative;overflow:hidden;}
+.hero::before{content:'📋';position:absolute;right:16px;top:14px;font-size:4em;opacity:.12;pointer-events:none;}
+.crumb{font-size:.75em;opacity:.75;margin-bottom:5px;}
+.hero h1{font-size:clamp(1.15em,4.5vw,1.5em);font-weight:700;margin-bottom:5px;}
+.hero .sub{font-size:.82em;opacity:.88;line-height:1.6;}
+.hero .badges{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;}
+.hero .badge{display:inline-block;padding:3px 10px;border-radius:50px;font-size:.72em;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);}
+.wrap{max-width:720px;margin:0 auto;padding:0 12px;}
+.progress-wrap{background:var(--card);border-bottom:1.5px solid var(--border);padding:10px 16px;position:sticky;top:42px;z-index:90;}
+.progress-inner{max-width:720px;margin:0 auto;}
+.progress-label{display:flex;justify-content:space-between;font-size:.76em;font-weight:700;color:var(--text-sub);margin-bottom:5px;}
+.progress-label span{color:var(--primary);}
+.progress-bar{background:#e2e8f0;border-radius:8px;height:8px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--primary));border-radius:8px;transition:width .4s ease;width:0%;}
+.info-box{background:var(--purple-light);border:1.5px solid #c4b5fd;border-radius:var(--radius);padding:12px 16px;margin:14px 0;font-size:.82em;line-height:1.7;color:#4c1d95;}
+.info-box strong{color:#6d28d9;}
+.q-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);margin:14px 0;box-shadow:var(--shadow);overflow:hidden;transition:border-color .2s;}
+.q-card.answered-correct{border-color:var(--success);}
+.q-card.answered-wrong{border-color:var(--danger);}
+.q-header{background:linear-gradient(135deg,#f5f3ff,#ede9fe);padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #ddd6fe;}
+.q-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--purple);color:#fff;font-size:.82em;font-weight:700;flex-shrink:0;}
+.q-type{font-size:.72em;font-weight:700;padding:2px 8px;border-radius:50px;background:#ede9fe;color:#6d28d9;border:1px solid #c4b5fd;}
+.q-diff{font-size:.72em;font-weight:700;padding:2px 8px;border-radius:50px;}
+.diff-1{background:#dcfce7;color:#14532d;border:1px solid #86efac;}
+.diff-2{background:#fef3c7;color:#78350f;border:1px solid #fcd34d;}
+.diff-3{background:#fee2e2;color:#7f1d1d;border:1px solid #fca5a5;}
+.q-pref{font-size:.7em;color:var(--text-sub);margin-left:auto;}
+.q-body{padding:14px 14px 10px;}
+.q-stem{font-size:.92em;line-height:1.8;margin-bottom:12px;font-weight:600;}
+.q-choices{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.q-c{font-family:inherit;width:100%;text-align:left;padding:9px 14px;border-radius:8px;border:1.5px solid var(--border);background:#fff;font-size:.86em;line-height:1.55;color:var(--text);cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;display:flex;align-items:flex-start;gap:8px;}
+.q-c:hover:not(:disabled){border-color:#a78bfa;background:var(--purple-light);transform:translateX(2px);}
+.q-c .choice-label{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#ede9fe;color:#6d28d9;font-size:.78em;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.q-c .choice-text{flex:1;}
+.q-c.correct{background:var(--success-light);border-color:var(--success);color:var(--success);}
+.q-c.correct .choice-label{background:var(--success);color:#fff;}
+.q-c.wrong{background:var(--danger-light);border-color:var(--danger);color:var(--danger);}
+.q-c.wrong .choice-label{background:var(--danger);color:#fff;}
+.q-c:disabled{cursor:not-allowed;transform:none;}
+.q-exp{display:none;margin:8px 0 4px;padding:10px 14px;border-radius:8px;font-size:.84em;line-height:1.75;}
+.q-exp.show{display:block;animation:fadeIn .25s ease;}
+.q-exp.exp-correct{background:var(--success-light);border-left:3px solid var(--success);}
+.q-exp.exp-wrong{background:var(--danger-light);border-left:3px solid var(--danger);}
+.q-exp .key{font-weight:700;color:#14532d;}.q-exp .ng{font-weight:700;color:var(--danger);}
+.q-source{font-size:.7em;color:var(--text-sub);text-align:right;padding:0 14px 10px;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-5px);}to{opacity:1;transform:translateY(0);}}
+#score-panel{display:none;background:var(--card);border:2px solid var(--purple);border-radius:var(--radius);margin:16px 0;padding:22px;text-align:center;box-shadow:0 4px 20px rgba(124,58,237,.15);}
+.score-title{font-size:.9em;font-weight:700;color:var(--purple);margin-bottom:8px;}
+.score-main{font-size:2.2em;font-weight:700;color:var(--primary);margin:6px 0;}
+.score-stars{font-size:1.8em;margin:6px 0;}
+.score-msg{font-size:.9em;color:var(--text-sub);margin-bottom:14px;line-height:1.65;}
+.score-breakdown{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;}
+.score-chip{padding:4px 14px;border-radius:50px;font-size:.78em;font-weight:700;}
+.chip-ok{background:var(--success-light);color:var(--success);border:1px solid #86efac;}
+.chip-ng{background:var(--danger-light);color:var(--danger);border:1px solid #fca5a5;}
+.retry-btn{font-family:inherit;padding:9px 22px;border-radius:50px;background:var(--purple);color:#fff;border:none;font-size:.86em;font-weight:700;cursor:pointer;transition:.15s;margin:4px;}
+.retry-btn:hover{background:#6d28d9;}
+.retry-btn.outline{background:#fff;color:var(--purple);border:2px solid var(--purple);}
+.pagenav{display:flex;gap:8px;padding:16px 12px 0;max-width:720px;margin:0 auto;}
+.pagenav a{flex:1;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:12px 14px;text-decoration:none;color:var(--text);transition:all .15s;display:block;}
+.pagenav a:hover{border-color:var(--primary-mid);box-shadow:var(--shadow);}
+.pagenav a.next{text-align:right;border-color:var(--primary);background:var(--primary-light);}
+.pagenav a .label{display:block;font-size:.72em;color:var(--text-sub);margin-bottom:2px;}
+.pagenav a .title{display:block;font-size:.88em;font-weight:700;color:var(--primary);}
+.hanafubuki-overlay{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;}
+.petal{position:absolute;top:-20px;animation:fall linear forwards;opacity:.9;}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);}80%{opacity:.9;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+.pass-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s;}
+.pass-overlay.show{opacity:1;pointer-events:all;}
+.pass-dialog{background:#fff;border-radius:20px;padding:32px 28px;text-align:center;max-width:340px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,.25);transform:scale(.85);transition:transform .3s;}
+.pass-overlay.show .pass-dialog{transform:scale(1);}
+.pass-emoji{font-size:3.2em;margin-bottom:8px;}
+.pass-dialog h2{font-size:1.7em;font-weight:700;color:var(--success);margin-bottom:4px;}
+.pass-score{font-size:1.5em;font-weight:700;color:var(--primary);margin:8px 0 6px;}
+.pass-stars{font-size:1.6em;margin-bottom:10px;}
+.pass-dialog p{font-size:.88em;color:var(--text-sub);margin-bottom:14px;line-height:1.65;}
+.pass-dialog .btn{font-family:inherit;padding:10px 22px;border-radius:50px;font-size:.88em;font-weight:700;cursor:pointer;border:2px solid var(--primary);background:var(--primary);color:#fff;transition:.15s;margin:4px;}
+.pass-dialog .btn.outline{background:#fff;color:var(--primary);}
+@media(max-width:480px){.q-body{padding:12px 12px 8px;}.q-c{padding:8px 10px;font-size:.83em;}}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <span class="brand">🏛️ GAMBA 公民</span>
+  <span class="sep">|</span>
+  <a href="civics_index.html">📋 単元表</a>
+  <a href="c01l02.html">📖 レッスンへ戻る</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumb">L2 グローバル化② / 確認問題</div>
+    <h1>確認問題 <span style="font-size:.65em;opacity:.8;">全8問</span></h1>
+    <p class="sub">練習問題より一歩進んだ、入試に近いレベルの問題です。じっくり考えて選んでください。</p>
+    <div class="badges">
+      <span class="badge">📋 全8問</span>
+      <span class="badge" style="background:rgba(255,255,255,.28);">🔴 難問あり</span>
+      <span class="badge">過去問改題</span>
+    </div>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-label">
+      <span id="prog-text">0 / 8 問 回答済み</span>
+      <span id="prog-score">正解 0問</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+  </div>
+</div>
+
+<div class="wrap"><main>
+
+<div class="info-box"><strong>💡 取り組み方：</strong>6つの選択肢からひとつ選んでください。解説をよく読んで、まちがえた問題はレッスンに戻って確認しましょう。<strong>6問以上正解で合格</strong>です！</div>
+
+<!-- 問1 -->
+<div class="q-card"><div class="q-header"><span class="q-num">1</span><span class="q-type">用語選択</span><span class="q-diff diff-1">★☆☆ 基本</span><span class="q-pref">大分県改題</span></div>
+<div class="q-body">
+  <div class="q-stem">自国で生産する食料が、自国の国民の消費量に占める割合を何というか。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">食の国際化</span></button>
+    <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">食料安全保障</span></button>
+    <button class="q-c" data-v="c" data-correct="true"><span class="choice-label">ウ</span><span class="choice-text">食料自給率</span></button>
+    <button class="q-c" data-v="d"><span class="choice-label">エ</span><span class="choice-text">農業生産率</span></button>
+    <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">輸入依存率</span></button>
+    <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">国際分業率</span></button>
+  </div>
+  <div class="q-exp"><span class="key">ウ：食料自給率</span>が正解です。「自国産でまかなえる割合」です。日本はカロリーベースで約38%と低く、多くを輸入に依存しています。</div>
+</div><div class="q-source">出典：大分県改題</div></div>
+
+<!-- 問2 -->
+<div class="q-card"><div class="q-header"><span class="q-num">2</span><span class="q-type">グラフ読取</span><span class="q-diff diff-2">★★☆ 標準</span><span class="q-pref">福井県改題</span></div>
+<div class="q-body">
+  <div class="q-stem">日本の食料品目の自給率について、正しいものはどれか。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">米・小麦ともに自給率は90%以上である</span></button>
+    <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">大豆の自給率は小麦より高い</span></button>
+    <button class="q-c" data-v="c" data-correct="true"><span class="choice-label">ウ</span><span class="choice-text">米の自給率はほぼ100%だが、小麦・大豆の自給率は非常に低い</span></button>
+    <button class="q-c" data-v="d"><span class="choice-label">エ</span><span class="choice-text">果実の自給率は米より高い</span></button>
+    <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">野菜の自給率は約20%以下である</span></button>
+    <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">日本はほぼすべての食料を自給できている</span></button>
+  </div>
+  <div class="q-exp"><span class="key">ウ</span>が正解です。米：約98%、小麦：約16%、大豆：約6%。「米だけは自給できているが、それ以外の多くは輸入に頼っている」という対比が入試のポイントです。</div>
+</div><div class="q-source">出典：福井県改題</div></div>
+
+<!-- 問3 -->
+<div class="q-card"><div class="q-header"><span class="q-num">3</span><span class="q-type">数値選択</span><span class="q-diff diff-1">★☆☆ 基本</span><span class="q-pref">福井県改題</span></div>
+<div class="q-body">
+  <div class="q-stem">日本の食料自給率（カロリーベース）として正しいものを選べ。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">約10%</span></button>
+    <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">約20%</span></button>
+    <button class="q-c" data-v="c"><span class="choice-label">ウ</span><span class="choice-text">約50%</span></button>
+    <button class="q-c" data-v="d" data-correct="true"><span class="choice-label">エ</span><span class="choice-text">約40%（約38%）</span></button>
+    <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">約70%</span></button>
+    <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">約90%</span></button>
+  </div>
+  <div class="q-exp"><span class="key">エ：約40%（約38%）</span>が正解です。入試では「約38%」「約40%」のどちらも正解とされます。この数値は必ず覚えましょう！</div>
+</div><div class="q-source">出典：福井県改題</div></div>
+
+<!-- 問4 -->
+<div class="q-card"><div class="q-header"><span class="q-num">4</span><span class="q-type">説明選択</span><span class="q-diff diff-2">★★☆ 標準</span><span class="q-pref">補充問題（オリジナル）</span></div>
+<div class="q-body">
+  <div class="q-stem">「食の国際化」の説明として最も正しいものはどれか。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">日本の伝統的な食文化を世界に発信すること</span></button>
+    <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">いつでも必要な食料を安定して確保できる状態を守ること</span></button>
+    <button class="q-c" data-v="c" data-correct="true"><span class="choice-label">ウ</span><span class="choice-text">世界各国の食文化や食品が国境をこえて広がり、様々な食べものが楽しめるようになること</span></button>
+    <button class="q-c" data-v="d"><span class="choice-label">エ</span><span class="choice-text">食料の自給率を上げるために農業を強化すること</span></button>
+    <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">国際連合が各国の食料問題を解決すること</span></button>
+    <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">各国が食料の貿易をやめて自給自足すること</span></button>
+  </div>
+  <div class="q-exp"><span class="key">ウ</span>が正解です。「食の国際化」はグローバル化が食の分野で起きていること。<span class="ng">イ</span>は「食料安全保障」の説明です。この2つを混同しないよう注意！</div>
+</div><div class="q-source">出典：補充問題（オリジナル）</div></div>
+
+<!-- 問5 -->
+<div class="q-card"><div class="q-header"><span class="q-num">5</span><span class="q-type">用語選択</span><span class="q-diff diff-2">★★☆ 標準</span><span class="q-pref">補充問題（オリジナル）</span></div>
+<div class="q-body">
+  <div class="q-stem">輸入に頼りすぎず、いつでも必要な食料を安定して確保できる状態を守ることを何というか。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">食の国際化</span></button>
+    <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">食料自給率</span></button>
+    <button class="q-c" data-v="c" data-correct="true"><span class="choice-label">ウ</span><span class="choice-text">食料安全保障</span></button>
+    <button class="q-c" data-v="d"><span class="choice-label">エ</span><span class="choice-text">農業安全保障</span></button>
+    <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">輸入規制</span></button>
+    <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">国際分業</span></button>
+  </div>
+  <div class="q-exp"><span class="key">ウ：食料安全保障</span>が正解です。「安全保障」は「安全を保障・守ること」。食料の場合は「どんな状況でも食料を確保できる状態を守る」という意味です。</div>
+</div><div class="q-source">出典：補充問題（オリジナル）</div></div>
+
+<!-- 問6 -->
+<div class="q-card"><div class="q-header"><span class="q-num">6</span><span class="q-type">影響選択</span><span class="q-diff diff-3">★★★ 発展</span><span class="q-pref">高知県改題</span></div>
+<div class="q-body">
+  <div class="q-stem">食料を外国から輸入することの問題点として、当てはまらないものはどれか。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">外国で不作が起きたとき、食料が手に入りにくくなる</span></button>
+    <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">遠い国から食料を運ぶためにたくさんのエネルギーを使い、CO₂が排出される</span></button>
+    <button class="q-c" data-v="c" data-correct="true"><span class="choice-label">ウ</span><span class="choice-text">国内の消費者が様々な国の食品を安く買えるようになる</span></button>
+    <button class="q-c" data-v="d"><span class="choice-label">エ</span><span class="choice-text">輸出国で紛争が起きると、食料の輸入が止まるおそれがある</span></button>
+    <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">国内の農業が衰退し、農業技術が失われるおそれがある</span></button>
+    <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">食料自給率がさらに低下し、輸入依存が深まる</span></button>
+  </div>
+  <div class="q-exp"><span class="key">ウ</span>が正解（問題点に当てはまらないもの）です。ウは「食の国際化のメリット（光の部分）」です。ア・イ・エ・オ・カはすべて輸入依存の問題点（影の部分）です。「当てはまらないものを選ぶ」問題は注意して読みましょう！</div>
+</div><div class="q-source">出典：高知県改題</div></div>
+
+<!-- 問7 -->
+<div class="q-card"><div class="q-header"><span class="q-num">7</span><span class="q-type">穴埋め選択</span><span class="q-diff diff-2">★★☆ 標準</span><span class="q-pref">補充問題（オリジナル）</span></div>
+<div class="q-body">
+  <div class="q-stem">次の文の（ A ）・（ B ）に入る語句の組み合わせとして正しいものはどれか。<br><br>
+  日本では食料の多くを輸入に頼っているため、（ A ）が約38%と低い。輸入に頼りすぎると（ B ）のリスクが高まるため、自給率を上げることが課題である。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">A：食の国際化　　B：食料安全保障</span></button>
+    <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">A：国際分業　　　B：グローバル化</span></button>
+    <button class="q-c" data-v="c" data-correct="true"><span class="choice-label">ウ</span><span class="choice-text">A：食料自給率　　B：食料安全保障</span></button>
+    <button class="q-c" data-v="d"><span class="choice-label">エ</span><span class="choice-text">A：食料安全保障　B：食の国際化</span></button>
+    <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">A：食料自給率　　B：食の国際化</span></button>
+    <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">A：輸入依存率　　B：食料自給率</span></button>
+  </div>
+  <div class="q-exp"><span class="key">ウ：A＝食料自給率・B＝食料安全保障</span>が正解です。「約38%」という数値が出たらすぐ「食料自給率」と結びつきましょう。そして自給率が低い→輸入依存→「食料安全保障のリスク」という流れを押さえましょう。</div>
+</div><div class="q-source">出典：補充問題（オリジナル）</div></div>
+
+<!-- 問8 -->
+<div class="q-card"><div class="q-header"><span class="q-num">8</span><span class="q-type">総合判断</span><span class="q-diff diff-3">★★★ 発展</span><span class="q-pref">千葉県改題</span></div>
+<div class="q-body">
+  <div class="q-stem">食料自給率・食の国際化・食料安全保障の3つの語句の関係について、最も正しく説明しているものはどれか。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">食の国際化が進むと食料自給率が上がり、食料安全保障も高まる</span></button>
+    <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">3つの語句はすべて同じ意味であり、区別する必要はない</span></button>
+    <button class="q-c" data-v="c"><span class="choice-label">ウ</span><span class="choice-text">食料安全保障とは食料自給率を100%にすることである</span></button>
+    <button class="q-c" data-v="d" data-correct="true"><span class="choice-label">エ</span><span class="choice-text">食の国際化が進むと輸入が増えて食料自給率が低下し、食料安全保障のリスクが高まる</span></button>
+    <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">食料自給率が低いほど食料安全保障は高まる</span></button>
+    <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">食の国際化と食料安全保障は無関係である</span></button>
+  </div>
+  <div class="q-exp"><span class="key">エ</span>が正解です。3つの流れを整理しましょう。<br><strong>食の国際化</strong>（輸入が増える）→ <strong>食料自給率が低下</strong>（約38%）→ <strong>食料安全保障のリスクが高まる</strong>（外国の状況に左右される）。この因果関係の流れが記述問題でも問われます！</div>
+</div><div class="q-source">出典：千葉県改題</div></div>
+
+<div id="score-panel">
+  <div class="score-title">📋 確認問題 結果発表</div>
+  <div class="score-main" id="score-main">0 / 8</div>
+  <div class="score-stars" id="score-stars"></div>
+  <div class="score-msg" id="score-msg"></div>
+  <div class="score-breakdown">
+    <span class="score-chip chip-ok" id="chip-ok">✅ 正解 0問</span>
+    <span class="score-chip chip-ng" id="chip-ng">❌ 不正解 0問</span>
+  </div>
+  <button class="retry-btn" onclick="location.reload()">🔄 もう一度挑戦する</button>
+  <button class="retry-btn outline" onclick="location.href='c01l02.html'">📖 レッスンに戻る</button>
+</div>
+
+<nav class="pagenav">
+  <a href="c01l02_practice.html"><span class="label">◀ 練習問題</span><span class="title">L2 練習問題</span></a>
+  <a href="c01l03.html" class="next"><span class="label">NEXT ▶</span><span class="title">L3 情報化①</span></a>
+</nav>
+</main></div>
+
+<div class="hanafubuki-overlay" id="hanafubuki"></div>
+<div class="pass-overlay" id="pass-overlay">
+  <div class="pass-dialog">
+    <div class="pass-emoji">🌸</div>
+    <h2>合　格！</h2>
+    <div class="pass-score" id="pass-score-text"></div>
+    <div class="pass-stars" id="pass-stars-text"></div>
+    <p id="pass-msg"></p>
+    <button class="btn" onclick="location.href='c01l03.html'">▶ L3へ進む</button>
+    <button class="btn outline" onclick="closePass()">閉じる</button>
+  </div>
+</div>
+
+<script>
+const TOTAL=8, PASS=6; let answered=0, correct=0;
+document.querySelectorAll('.q-card').forEach(card=>{
+  const btns=card.querySelectorAll('.q-c'), exp=card.querySelector('.q-exp');
+  btns.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(btn.disabled) return;
+      btns.forEach(b=>b.disabled=true);
+      const ok=btn.dataset.correct==='true';
+      if(ok){ btn.classList.add('correct'); exp.classList.add('show','exp-correct'); card.classList.add('answered-correct'); correct++; }
+      else { btn.classList.add('wrong'); exp.classList.add('show','exp-wrong'); card.classList.add('answered-wrong'); btns.forEach(b=>{ if(b.dataset.correct==='true') b.classList.add('correct'); }); }
+      answered++; updateProgress();
+      if(answered===TOTAL) setTimeout(showResult,700);
+    });
+  });
+});
+function updateProgress(){
+  document.getElementById('prog-text').textContent=`${answered} / ${TOTAL} 問 回答済み`;
+  document.getElementById('prog-score').textContent=`正解 ${correct}問`;
+  document.getElementById('prog-fill').style.width=(answered/TOTAL*100)+'%';
+}
+function getStars(c){ if(c===TOTAL) return '⭐⭐⭐'; if(c>=PASS) return '⭐⭐'; if(c>=PASS-2) return '⭐'; return ''; }
+function getMsg(c){
+  if(c===TOTAL) return '🎉 パーフェクト！全問正解です！';
+  if(c>=7) return 'すばらしい！あと1問で満点です。';
+  if(c>=PASS) return '合格！基礎はしっかり身についています。';
+  if(c>=PASS-2) return 'もう少し！まちがえた問題をレッスンで確認しよう。';
+  return 'もう一度レッスンをよく読んでから挑戦しよう！';
+}
+function showResult(){
+  const panel=document.getElementById('score-panel');
+  document.getElementById('score-main').textContent=`${correct} / ${TOTAL} 問正解`;
+  document.getElementById('score-stars').textContent=getStars(correct);
+  document.getElementById('score-msg').textContent=getMsg(correct);
+  document.getElementById('chip-ok').textContent=`✅ 正解 ${correct}問`;
+  document.getElementById('chip-ng').textContent=`❌ 不正解 ${TOTAL-correct}問`;
+  panel.style.display='block';
+  panel.scrollIntoView({behavior:'smooth',block:'center'});
+  if(correct>=PASS) setTimeout(showPass,500);
+}
+function showPass(){
+  launchHanafubuki();
+  document.getElementById('pass-score-text').textContent=`${correct} / ${TOTAL} 問正解`;
+  document.getElementById('pass-stars-text').textContent=getStars(correct);
+  document.getElementById('pass-msg').textContent=getMsg(correct);
+  document.getElementById('pass-overlay').classList.add('show');
+}
+function closePass(){ document.getElementById('pass-overlay').classList.remove('show'); }
+function launchHanafubuki(){
+  const c=document.getElementById('hanafubuki'); c.innerHTML='';
+  const p=['🌸','🌾','🌽','🍚','✨','⭐','🎊','🎉','💮','🌷','🎀','🏆'];
+  for(let i=0;i<75;i++){
+    const el=document.createElement('div'); el.className='petal';
+    el.textContent=p[Math.floor(Math.random()*p.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(2+Math.random()*3)+'s';
+    el.style.animationDelay=(Math.random()*2)+'s';
+    el.style.fontSize=(.8+Math.random()*1.4)+'em';
+    c.appendChild(el);
+  }
+  setTimeout(()=>{ c.innerHTML=''; },6000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L17 財政・税金 | GAMBA公民</title>
+<style>
+:root{
+  --primary:#1d4ed8;--primary-light:#dbeafe;--primary-mid:#3b82f6;
+  --accent:#f59e0b;--accent-light:#fef3c7;
+  --success:#16a34a;--success-light:#dcfce7;
+  --danger:#dc2626;--danger-light:#fee2e2;
+  --bg:#f0f4ff;--card:#fff;--border:#bfdbfe;
+  --text:#1e293b;--text-sub:#64748b;
+  --radius:12px;--shadow:0 2px 12px rgba(29,78,216,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+*::before,*::after{box-sizing:inherit;}
+body{font-family:'BIZ UDPGothic','BIZ UDP Gothic','Meiryo',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;font-size:15px;padding-bottom:80px;}
+.topnav{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.82em;font-weight:700;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(29,78,216,.3);}
+.topnav .sep{opacity:.4;}.topnav a{color:#bfdbfe;text-decoration:none;}.topnav a:hover{color:#fff;}
+.hero{background:linear-gradient(135deg,#78350f 0%,#b45309 50%,#d97706 100%);color:#fff;padding:24px 18px 20px;position:relative;overflow:hidden;}
+.hero::before{content:'💰';position:absolute;right:16px;top:12px;font-size:4.5em;opacity:.13;pointer-events:none;}
+.crumb{font-size:.75em;opacity:.75;margin-bottom:6px;}
+.hero h1{font-size:clamp(1.2em,4.5vw,1.6em);font-weight:700;margin-bottom:6px;}
+.hero .sub{font-size:.83em;opacity:.88;line-height:1.6;}
+.hero .badges{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;}
+.hero .badge{display:inline-block;padding:3px 10px;border-radius:50px;font-size:.72em;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);}
+.wrap{max-width:720px;margin:0 auto;padding:0 12px;}
+.unit{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);margin:16px 0;box-shadow:var(--shadow);}
+.unit-title{background:linear-gradient(135deg,#78350f,#b45309);color:#fff;padding:10px 16px;font-size:.9em;font-weight:700;display:flex;align-items:center;gap:8px;border-radius:var(--radius) var(--radius) 0 0;}
+.unit-title .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.25);font-size:.85em;font-weight:700;flex-shrink:0;}
+.stage{padding:16px 16px 4px;}
+.read-box{background:#f8faff;border:1px solid #c7d7fd;border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:.92em;line-height:1.85;}
+.read-box p{margin-bottom:.85em;}.read-box p:last-child{margin-bottom:0;}
+
+/* ポップアップ */
+.kw{color:var(--primary);font-weight:700;border-bottom:2px solid var(--primary-mid);cursor:pointer;position:relative;white-space:nowrap;}
+.kw[data-tip]:hover::after,.kw[data-tip]:focus::after{
+  content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);
+  transform:translateX(-50%);background:#78350f;color:#fff;
+  font-size:.76em;font-weight:400;line-height:1.6;padding:8px 12px;border-radius:8px;
+  width:max-content;max-width:280px;white-space:normal;
+  box-shadow:0 4px 16px rgba(120,53,15,.4);z-index:300;pointer-events:none;
+  animation:fadeUp .15s ease;
+}
+.kw[data-tip]:hover::before,.kw[data-tip]:focus::before{
+  content:'';position:absolute;left:50%;bottom:calc(100% + 1px);
+  transform:translateX(-50%);border:5px solid transparent;
+  border-top-color:#78350f;z-index:301;pointer-events:none;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateX(-50%) translateY(4px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+
+/* 財政のしくみ */
+.zaisei-box{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px solid #fcd34d;border-radius:12px;padding:14px 16px;margin-bottom:14px;}
+.zb-title{font-size:.84em;font-weight:700;color:#78350f;margin-bottom:10px;}
+.zb-row{display:flex;gap:8px;margin-bottom:8px;align-items:stretch;flex-wrap:wrap;}
+.zb-box{flex:1;min-width:120px;border-radius:9px;padding:10px 12px;font-size:.84em;line-height:1.65;}
+.zb-in{background:#dcfce7;border:1.5px solid #86efac;}.zb-in .zbt{font-weight:700;color:#15803d;display:block;margin-bottom:4px;}
+.zb-out{background:#dbeafe;border:1.5px solid #93c5fd;}.zb-out .zbt{font-weight:700;color:#1e40af;display:block;margin-bottom:4px;}
+.zb-arrow{display:flex;align-items:center;justify-content:center;font-size:1.4em;color:#b45309;flex-shrink:0;}
+
+/* 税の分類表 */
+.tax-table{width:100%;border-collapse:collapse;font-size:.84em;margin-bottom:14px;}
+.tax-table th{padding:8px 10px;text-align:center;color:#fff;font-size:.84em;background:#b45309;}
+.tax-table td{padding:8px 10px;border:1px solid #fde68a;vertical-align:top;line-height:1.65;}
+.tax-table tr:nth-child(even) td{background:#fffbeb;}
+.tax-table .row-label{font-weight:700;background:#fef3c7;color:#78350f;text-align:center;}
+.tax-table .ex{font-size:.82em;color:var(--text-sub);}
+
+/* 直接税・間接税カード */
+.tax-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+.tc-card{border-radius:10px;padding:10px 14px;border:1.5px solid;font-size:.87em;line-height:1.7;}
+.tc-card .tc-title{font-weight:700;display:block;margin-bottom:4px;}
+.tc-choku{background:#fef9c3;border-color:#fcd34d;}.tc-choku .tc-title{color:#78350f;}
+.tc-kan{background:#fff7ed;border-color:#fed7aa;}.tc-kan .tc-title{color:#c2410c;}
+@media(max-width:480px){.tax-cards{grid-template-columns:1fr;}}
+
+/* 公債のしくみ */
+.kouai-box{background:#fef2f2;border:1.5px solid #fca5a5;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:.87em;line-height:1.75;}
+.kouai-box .kb-title{font-weight:700;color:#dc2626;margin-bottom:6px;display:block;}
+
+/* 財政の役割 */
+.yakuwari-list{display:flex;flex-direction:column;gap:7px;margin-bottom:14px;}
+.yw-item{display:flex;gap:10px;align-items:flex-start;background:#fffbeb;border:1.5px solid #fcd34d;border-radius:9px;padding:9px 12px;font-size:.87em;line-height:1.65;}
+.yw-num{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#b45309;color:#fff;font-size:.8em;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+
+/* ポイントボックス */
+.point-box{background:linear-gradient(135deg,#fffbeb,#fef9c3);border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin-bottom:14px;}
+.point-box .label{font-size:.8em;font-weight:700;color:#92400e;display:block;margin-bottom:6px;}
+.point-box ul{padding-left:0;list-style:none;}
+.point-box li{font-size:.88em;line-height:1.7;color:var(--text);padding:2px 0 2px 16px;position:relative;}
+.point-box li::before{content:'✦';position:absolute;left:0;color:var(--accent);font-size:.75em;top:5px;}
+
+/* ミニテスト */
+.minitest-block{border-top:1.5px solid var(--border);padding:14px 16px;background:#fafbff;}
+.mt-block-title{font-size:.82em;font-weight:700;color:var(--primary);margin-bottom:10px;}
+.minitest{background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.mt-stem{font-size:.88em;line-height:1.75;margin-bottom:10px;}
+.mt-num{font-weight:700;color:var(--primary);background:var(--primary-light);padding:1px 7px;border-radius:5px;margin-right:6px;font-size:.85em;}
+.mt-choices{display:flex;flex-direction:column;gap:6px;}
+.mt-c{font-family:inherit;width:100%;text-align:left;padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);background:#fff;font-size:.87em;color:var(--text);cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;display:flex;align-items:flex-start;gap:8px;line-height:1.6;}
+.mt-c:hover:not(:disabled){border-color:var(--primary-mid);background:var(--primary-light);transform:translateX(2px);}
+.mt-c .cl{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#fef3c7;color:#b45309;font-size:.78em;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.mt-c .ct{flex:1;}
+.mt-c.correct{background:var(--success-light);border-color:var(--success);color:var(--success);}
+.mt-c.correct .cl{background:var(--success);color:#fff;}
+.mt-c.wrong{background:var(--danger-light);border-color:var(--danger);color:var(--danger);}
+.mt-c.wrong .cl{background:var(--danger);color:#fff;}
+.mt-c:disabled{cursor:not-allowed;transform:none;}
+.mt-exp{display:none;margin-top:8px;padding:9px 13px;border-radius:8px;font-size:.85em;line-height:1.7;}
+.mt-exp.show{display:block;animation:fadeIn .2s ease;}
+.mt-exp.ok{background:var(--success-light);border-left:3px solid var(--success);}
+.mt-exp.ng{background:var(--danger-light);border-left:3px solid var(--danger);}
+.mt-block-result{text-align:center;font-size:.9em;font-weight:700;padding:8px;color:var(--text-sub);min-height:28px;}
+.mt-block-reset{font-family:inherit;background:#f1f5f9;border:1.5px solid #cbd5e1;color:#64748b;padding:5px 16px;border-radius:50px;cursor:pointer;font-size:.78em;margin-top:4px;}
+.mt-block-reset:hover{background:#e2e8f0;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+.fireworks-overlay{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden;}
+.fw-particle{position:absolute;border-radius:50%;animation:fw-fly linear forwards;}
+@keyframes fw-fly{0%{transform:translate(0,0) scale(1);opacity:1;}100%{transform:translate(var(--fx),var(--fy)) scale(0);opacity:0;}}
+.lesson-end{background:var(--card);border:2px solid var(--accent);border-radius:var(--radius);padding:16px;margin:16px 0;text-align:center;}
+.lesson-end .end-title{font-size:.92em;font-weight:700;color:#92400e;margin-bottom:12px;}
+.lesson-end .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.lesson-end .links a{text-decoration:none;padding:8px 16px;border-radius:8px;font-size:.82em;font-weight:700;transition:.15s;border:1.5px solid;}
+.lesson-end .links a.main-link{background:var(--primary);color:#fff;border-color:var(--primary);}
+.lesson-end .links a.sub-link{background:#fff;color:var(--primary);border-color:var(--primary-mid);}
+.pagenav{display:flex;gap:8px;padding:16px 12px 0;max-width:720px;margin:0 auto;}
+.pagenav a{flex:1;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:12px 14px;text-decoration:none;color:var(--text);transition:all .15s;display:block;}
+.pagenav a:hover{border-color:var(--primary-mid);box-shadow:var(--shadow);}
+.pagenav a.next{text-align:right;border-color:var(--primary);background:var(--primary-light);}
+.pagenav a .label{display:block;font-size:.72em;color:var(--text-sub);margin-bottom:2px;}
+.pagenav a .title{display:block;font-size:.88em;font-weight:700;color:var(--primary);}
+.hanafubuki-overlay{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;}
+.petal{position:absolute;top:-20px;animation:fall linear forwards;opacity:.9;}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);}80%{opacity:.9;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+.pass-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s;}
+.pass-overlay.show{opacity:1;pointer-events:all;}
+.pass-dialog{background:#fff;border-radius:20px;padding:32px 28px;text-align:center;max-width:320px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,.25);transform:scale(.85);transition:transform .3s;}
+.pass-overlay.show .pass-dialog{transform:scale(1);}
+.pass-emoji{font-size:3em;margin-bottom:8px;}
+.pass-dialog h2{font-size:1.6em;font-weight:700;color:var(--success);margin-bottom:6px;}
+.pass-dialog p{font-size:.9em;color:var(--text-sub);margin-bottom:14px;}
+.pass-dialog .btn{font-family:inherit;padding:10px 24px;border-radius:50px;font-size:.88em;font-weight:700;cursor:pointer;border:2px solid var(--primary);background:var(--primary);color:#fff;}
+@media(max-width:480px){.stage{padding:12px 12px 4px;}.tax-table{font-size:.77em;}.mt-c{font-size:.84em;}}
+
+.stage-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.stage-label{font-size:.78em;font-weight:700;padding:3px 10px;border-radius:50px;background:var(--primary-light);color:var(--primary);}
+.stage-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.ch-btn{font-family:inherit;padding:5px 12px;border-radius:50px;font-size:.78em;font-weight:700;cursor:pointer;transition:all .15s;border:1.5px solid;}
+.ch-btn.start{background:#eff6ff;border-color:var(--primary);color:var(--primary);}
+.ch-btn.start:hover{background:var(--primary);color:#fff;}
+.ch-btn.judge{background:#dcfce7;border-color:var(--success);color:var(--success);}
+.ch-btn.judge:hover{background:var(--success);color:#fff;}
+.ch-btn.example{background:#fef3c7;border-color:var(--accent);color:#92400e;}
+.ch-btn.reset{background:#f1f5f9;border-color:#94a3b8;color:#64748b;}
+.ch-btn.cancel{background:#fee2e2;border-color:var(--danger);color:var(--danger);}
+.challenge-timer{font-size:.82em;font-weight:700;color:var(--danger);min-width:48px;text-align:center;}
+.word-bank-inline{display:none;background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px solid var(--accent);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.challenge-active .word-bank-inline{display:block;animation:fadeIn .2s ease;}
+.wb-title{font-size:.8em;font-weight:700;color:#92400e;margin-bottom:10px;}
+.wb-words{display:flex;gap:8px;flex-wrap:wrap;}
+.wb-word{font-family:inherit;padding:6px 16px;border-radius:50px;border:2px solid var(--accent);background:#fff;font-size:.88em;font-weight:700;color:#92400e;cursor:pointer;transition:all .15s;}
+.wb-word:hover{background:var(--accent);color:#fff;transform:translateY(-1px);}
+.wb-word.used{opacity:.3;pointer-events:none;text-decoration:line-through;}
+.wb-word.selected-word{background:var(--accent);color:#fff;box-shadow:0 0 0 3px #fbbf24;transform:translateY(-1px);}
+.kw-blank{display:inline-block;min-width:4em;padding:1px 6px;border-radius:4px;border-bottom:2px solid var(--primary-mid);color:var(--primary);font-weight:700;cursor:default;transition:background .2s;}
+.challenge-active .kw-blank{background:#e0e7ff;color:transparent;border:2px dashed var(--primary-mid);border-radius:6px;cursor:pointer;min-width:5em;text-align:center;display:inline-block;padding:1px 6px;}
+.challenge-active .kw-blank:hover{background:#c7d2fe;}
+.challenge-active .kw-blank.selected{background:#fef9c3;color:var(--text);border-color:var(--accent);}
+.challenge-active .kw-blank.correct-blink{background:#dcfce7;color:var(--success);border-color:var(--success);}
+.challenge-active .kw-blank.wrong-blink{background:#fee2e2;color:var(--danger);border-color:var(--danger);}
+.ranking{padding:8px 16px 12px;border-top:1px solid var(--border);}
+.ranking h3{font-size:.82em;font-weight:700;color:var(--primary);margin-bottom:6px;}
+.ranking-list{list-style:none;font-size:.8em;color:var(--text-sub);}
+.ranking-list li{padding:2px 0;}
+.fail-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#dc2626;color:#fff;padding:10px 20px;border-radius:50px;font-size:.84em;font-weight:700;opacity:0;pointer-events:none;transition:all .3s;z-index:500;white-space:nowrap;}
+.fail-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.pass-time{font-size:1.4em;font-weight:700;color:var(--primary);margin-bottom:8px;}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <span class="brand">🏛️ GAMBA 公民</span><span class="sep">|</span>
+  <a href="civics_index.html">📋 単元表</a>
+  <a href="c01l16.html">◀ L16へ</a>
+</nav>
+<header class="hero">
+  <div class="wrap">
+    <div class="crumb">財政・経済 / L17【第6章】</div>
+    <h1>財政・税金</h1>
+    <p class="sub">国の収入と支出のしくみ・税金の種類・財政の役割を学びます。</p>
+    <div class="badges">
+      <span class="badge">⏱ 約7分</span>
+      <span class="badge">📖 3ユニット</span>
+      <span class="badge">✏️ ミニテスト各4問</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><main>
+
+<!-- ユニット1：財政とは -->
+<div class="unit">
+  <div class="unit-title"><span class="num">1</span>財政とは・国の収入と支出</div>
+  <div class="stage challenge" data-ch-id="u1" data-target="#c01l17-u1">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― タップして選び、空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+
+    <div class="read-box" id="c01l17-u1">
+      <p>国や地方公共団体がお金を集め、それを使って国民の生活を支えるしくみを<span class="kw" data-tip="国や地方公共団体が税金などを集め、公共サービス（教育・社会保障・公共事業など）に使うお金の流れのしくみ全体のこと。" data-a="財政">財政</span>といいます。</p>
+      <p>わたしたちが毎年4月から始まる1年間の国のお金の計画を<span class="kw" data-tip="国の1年間の収入と支出の計画のこと。毎年国会で審議・議決される。会計年度は4月1日から翌年3月31日まで。" data-a="予算">予算</span>といいます。予算は内閣が作成し、国会が議決します。</p>
+    </div>
+
+    <div class="zaisei-box">
+      <div class="zb-title">💰 国の収入と支出のイメージ</div>
+      <div class="zb-row">
+        <div class="zb-box zb-in">
+          <span class="zbt">📥 収入（歳入）</span>
+          <strong>税収</strong>（所得税・消費税・法人税など）が中心。<br>
+          足りない分は<span class="kw" data-tip="国が発行する借金の証書（債券）のこと。財源が不足するときに発行し、将来返済しなければならない。残高が積み上がると財政赤字の原因になる。">国債</span>（国の借金）で補う。
+        </div>
+        <div class="zb-arrow">→</div>
+        <div class="zb-box zb-out">
+          <span class="zbt">📤 支出（歳出）</span>
+          <strong>社会保障費</strong>（最大）・公共事業費・教育費・<span class="kw" data-tip="過去に発行した国債の返済や利息の支払いのこと。国債残高が多くなるほど国債費の割合も大きくなる。">国債費</span>など
+        </div>
+      </div>
+    </div>
+
+    <div class="kouai-box">
+      <span class="kb-title">⚠️ 財政赤字と国債について</span>
+      <p>税収だけでは支出をまかなえない場合、国は<span class="kw" data-tip="国が財源不足を補うために発行する債券（借金）のこと。将来の世代が返済しなければならないため、発行しすぎると問題になる。">国債</span>を発行してお金を借ります。国債残高が増え続けることを<span class="kw" data-tip="国の支出が収入を上回り、借金が増え続けている状態。日本は長年の財政赤字で国債残高が増加している。">財政赤字</span>といいます。日本は現在、財政赤字が深刻な課題となっています。</p>
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ ポイント</span>
+      <ul>
+        <li><strong>財政</strong>＝国や地方が税を集めて公共サービスに使うしくみ</li>
+        <li><strong>予算</strong>＝内閣が作成・国会が議決（会計年度：4月〜翌年3月）</li>
+        <li>歳入の中心は<strong>税収</strong>。不足分は<strong>国債</strong>で補う</li>
+        <li>歳出で最大は<strong>社会保障費</strong></li>
+        <li><strong>財政赤字</strong>＝支出が収入を上回り国債残高が増えること</li>
+      </ul>
+    </div>
+  </div>
+
+      <div class="ranking"><h3>🏆 ベストタイム</h3><ul id="ranking-u1" class="ranking-list"></ul></div>
+<div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト①（全4問）</div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問1</span>国の1年間の収入と支出の計画を何といいますか。また、それを議決するのはどの機関ですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">財政・内閣が議決する</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">イ</span><span class="ct">予算・国会が議決する</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">予算・内閣が議決する</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">財政・国会が議決する</span></button>
+      </div>
+      <div class="mt-exp">正解はイです。国の収支計画を「予算」といい、内閣が作成して国会が議決します。予算は衆議院が先に審議します（予算の先議権）。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問2</span>国の支出（歳出）で最も大きな割合を占めるものはどれですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">教育費</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">公共事業費</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">社会保障費</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">防衛費</span></button>
+      </div>
+      <div class="mt-exp">正解はウの社会保障費です。少子高齢化が進むにつれて、医療・年金・介護などの社会保障費が増大しており、歳出の中で最大の割合を占めています。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問3</span>国が財源不足を補うために発行する借金の証書を何といいますか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">地方債</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">株式</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">国債</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">社債</span></button>
+      </div>
+      <div class="mt-exp">正解はウの国債です。国の借金の証書が国債、地方公共団体の借金の証書が地方債です。国債を発行しすぎると財政赤字が深刻化します。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問4</span>国の会計年度（予算の1年間）は何月から何月までですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">1月1日から12月31日まで</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">イ</span><span class="ct">4月1日から翌年3月31日まで</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">7月1日から翌年6月30日まで</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">10月1日から翌年9月30日まで</span></button>
+      </div>
+      <div class="mt-exp">正解はイです。日本の会計年度は4月1日から翌年3月31日までの1年間です。通常国会が1月に召集され、この予算を審議します。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-1"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<!-- ユニット2：税金の種類 -->
+<div class="unit">
+  <div class="unit-title"><span class="num">2</span>税金の種類</div>
+  <div class="stage">
+    <div class="read-box">
+      <p>税金には「<strong>直接税</strong>」と「<strong>間接税</strong>」の2種類があります。また「<strong>国税</strong>」と「<strong>地方税</strong>」に分けることもできます。</p>
+      <p><span class="kw" data-tip="税金を負担する人と、実際に国や地方に納める人が同じ税のこと。所得税・法人税・相続税などが代表例。">直接税</span>は税を負担する人と納める人が同じ、<span class="kw" data-tip="税金を負担する人（消費者など）と、実際に国や地方に納める人（事業者など）が異なる税のこと。消費税・酒税・たばこ税などが代表例。">間接税</span>は税を負担する人と納める人が異なる税です。</p>
+      <p>たとえばコンビニでお菓子を買うとき、消費税を負担するのは買い物をするわたしたちですが、国に納めるのはコンビニ（お店）です。だから消費税は<strong>間接税</strong>です。</p>
+    </div>
+
+    <div class="tax-cards">
+      <div class="tc-card tc-choku">
+        <span class="tc-title">📌 直接税</span>
+        <strong>負担する人＝納める人</strong><br>
+        <span class="kw" data-tip="個人の収入（給料・事業収入など）に課される税。収入が多いほど税率が高くなる「累進課税」が採用されている。">所得税</span>・<span class="kw" data-tip="会社（法人）の利益に課される税。">法人税</span>・<span class="kw" data-tip="亡くなった人から財産を引き継いだとき（相続したとき）に課される税。">相続税</span>・住民税・固定資産税 など
+      </div>
+      <div class="tc-card tc-kan">
+        <span class="tc-title">📌 間接税</span>
+        <strong>負担する人≠納める人</strong><br>
+        <span class="kw" data-tip="商品やサービスを購入するときに課される税。現在の税率は10%（食料品などは8%の軽減税率）。負担するのは消費者、納めるのは事業者。">消費税</span>・<span class="kw" data-tip="お酒に課される税。間接税の一例。">酒税</span>・たばこ税・関税 など
+      </div>
+    </div>
+
+    <table class="tax-table">
+      <tr>
+        <th></th>
+        <th>直接税の例</th>
+        <th>間接税の例</th>
+      </tr>
+      <tr>
+        <td class="row-label">国税</td>
+        <td>所得税・法人税・相続税</td>
+        <td>消費税・酒税・たばこ税・関税</td>
+      </tr>
+      <tr>
+        <td class="row-label">地方税</td>
+        <td>住民税・固定資産税・事業税</td>
+        <td>地方消費税・ゴルフ場利用税</td>
+      </tr>
+    </table>
+
+    <div class="read-box" id="c01l17-u2">
+      <p>所得税には、収入が多い人ほど税率が高くなる<span class="kw" data-tip="所得が多くなるにつれて税率が段階的に高くなるしくみ。所得の低い人の負担を軽くし、所得の高い人から多く集めることで格差を縮める効果がある。" data-a="累進課税">累進課税</span>（累進税率）が採用されています。これは所得格差を縮める効果があります。</p>
+      <p>消費税は低所得者ほど収入に対する税負担が重くなる傾向があります。これを<span class="kw" data-tip="所得の低い人のほうが、収入に対する税の割合が高くなる状態のこと。消費税はすべての人が同じ税率なので、収入の少ない人ほど相対的な負担が重くなる。" data-a="逆進性">逆進性</span>といいます。</p>
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ ポイント</span>
+      <ul>
+        <li><strong>直接税</strong>：負担する人＝納める人（所得税・法人税・住民税など）</li>
+        <li><strong>間接税</strong>：負担する人≠納める人（消費税・酒税・たばこ税など）</li>
+        <li>消費税は<strong>間接税</strong>かつ<strong>国税</strong>（地方消費税は地方税）</li>
+        <li>住民税・固定資産税は<strong>直接税</strong>かつ<strong>地方税</strong></li>
+        <li>所得税：<strong>累進課税</strong>（収入が多い→税率が高い）</li>
+        <li>消費税：<strong>逆進性</strong>がある（低所得者ほど負担割合が重い）</li>
+      </ul>
+    </div>
+  </div>
+
+      <div class="ranking"><h3>🏆 ベストタイム</h3><ul id="ranking-u2" class="ranking-list"></ul></div>
+<div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト②（全4問）</div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問5</span>消費税は直接税・間接税のどちらですか。またその理由として正しいものはどれですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">直接税。消費者が直接国に納めるから</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">イ</span><span class="ct">間接税。税を負担するのは消費者だが、実際に国に納めるのは事業者（お店）だから</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">直接税。収入に応じて税率が変わるから</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">間接税。地方公共団体に納める税だから</span></button>
+      </div>
+      <div class="mt-exp">正解はイです。消費税は買い物をした消費者が負担しますが、実際に国に納めるのはお店（事業者）です。負担者と納税者が異なるため間接税です。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問6</span>収入が多いほど税率が高くなるしくみを何といいますか。どの税に採用されていますか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">逆進課税・消費税</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">比例課税・法人税</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">累進課税・所得税</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">均等課税・住民税</span></button>
+      </div>
+      <div class="mt-exp">正解はウです。累進課税は収入が多いほど税率が高くなるしくみで、所得税に採用されています。所得格差を縮める効果があります。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問7</span>直接税の例として正しいものはどれですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">消費税・酒税</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">消費税・住民税</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">所得税・法人税・住民税</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">たばこ税・関税</span></button>
+      </div>
+      <div class="mt-exp">正解はウです。所得税・法人税・住民税・固定資産税・相続税などが直接税です。消費税・酒税・たばこ税・関税は間接税です。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問8</span>消費税に「逆進性がある」とはどういう意味ですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">収入の多い人ほど税負担の割合が重くなること</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">イ</span><span class="ct">収入の少ない人ほど、収入に対する税負担の割合が重くなること</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">税率が毎年下がっていくこと</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">税を負担する人と納める人が逆になること</span></button>
+      </div>
+      <div class="mt-exp">正解はイです。消費税はすべての人が同じ税率ですが、収入の少ない人のほうが「収入に対する税負担の割合」が高くなります。これを逆進性といいます。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-2"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<!-- ユニット3：財政の役割 -->
+<div class="unit">
+  <div class="unit-title"><span class="num">3</span>財政の役割</div>
+  <div class="stage challenge" data-ch-id="u2" data-target="#c01l17-u2">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― タップして選び、空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+
+    <div class="read-box">
+      <p>財政には、社会全体をよりよくするための3つの大きな役割があります。</p>
+    </div>
+
+    <div class="yakuwari-list">
+      <div class="yw-item">
+        <div class="yw-num">1</div>
+        <div>
+          <strong>公共財・公共サービスの供給</strong><br>
+          道路・橋・学校・病院・警察・消防など、市場（民間企業）だけでは供給が難しいものを国や地方が提供します。これらを<span class="kw" data-tip="道路・公園・警察・消防など、みんなで共同して使うものやサービスのこと。民間企業だけでは採算がとれず供給されにくいため、国や地方公共団体が提供する。">公共財</span>といいます。
+        </div>
+      </div>
+      <div class="yw-item">
+        <div class="yw-num">2</div>
+        <div>
+          <strong>所得の再分配</strong><br>
+          収入の多い人から多く税を取り（累進課税）、社会保障（年金・生活保護など）によって収入の少ない人を支援します。これにより<span class="kw" data-tip="収入の多い人と少ない人の差を縮めること。累進課税と社会保障の組み合わせで実現される。">所得格差</span>を縮める役割があります。
+        </div>
+      </div>
+      <div class="yw-item">
+        <div class="yw-num">3</div>
+        <div>
+          <strong>景気の安定化（フィスカルポリシー）</strong><br>
+          景気が悪いときは公共事業を増やしてお金を市場に流す（<span class="kw" data-tip="不景気のときに、国が公共事業や社会保障支出を増やして経済を活性化させる政策のこと。">積極財政</span>）。景気が過熱しているときは支出を減らして抑制します。財政を使って景気を調整することを<span class="kw" data-tip="財政政策とも呼ばれる。政府が歳出・歳入を調整することで景気の安定化を図ること。">財政政策</span>といいます。
+        </div>
+      </div>
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ ポイント</span>
+      <ul>
+        <li>財政の役割①：<strong>公共財・公共サービスの供給</strong>（道路・学校・警察など）</li>
+        <li>財政の役割②：<strong>所得の再分配</strong>（累進課税＋社会保障で格差を縮める）</li>
+        <li>財政の役割③：<strong>景気の安定化</strong>（不景気→公共事業増・好景気→支出抑制）</li>
+        <li>財政を使って景気を調整することを<strong>財政政策</strong>という</li>
+      </ul>
+    </div>
+  </div>
+
+      <div class="ranking"><h3>🏆 ベストタイム</h3><ul id="ranking-u3" class="ranking-list"></ul></div>
+<div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト③（全4問）</div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問9</span>財政の役割のひとつである「所得の再分配」について正しいものはどれですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">すべての国民に同額のお金を配ること</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">イ</span><span class="ct">累進課税で収入の多い人から多く集め、社会保障で収入の少ない人を支援すること</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">企業の利益を国民に分配すること</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">国債を発行して財源を確保すること</span></button>
+      </div>
+      <div class="mt-exp">正解はイです。所得の再分配とは、累進課税（収入の多い人から多く徴税）と社会保障（収入の少ない人を支援）の組み合わせで所得格差を縮めることです。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問10</span>不景気のときに国が行う財政政策として正しいものはどれですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">増税して国の収入を増やす</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">公共事業を減らして支出を抑える</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">公共事業を増やしてお金を市場に流す</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">国債を償還（返済）して借金を減らす</span></button>
+      </div>
+      <div class="mt-exp">正解はウです。不景気のときは、国が公共事業を増やして市場にお金を流し、経済活動を活発化させます。好景気で物価が上がりすぎているときは逆に支出を減らします。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問11</span>道路・公園・消防・警察のように、国や地方公共団体が提供する、みんなで使う財やサービスを何といいますか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">私的財</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">社会資本</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">公共財</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">国有財産</span></button>
+      </div>
+      <div class="mt-exp">正解はウの公共財です。道路・公園・警察・消防など、民間企業だけでは採算がとれず供給されにくいものを、国や地方公共団体が提供します。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問12</span>財政を使って景気の安定化を図ることを何といいますか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">金融政策</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">社会保障政策</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">財政政策</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">産業政策</span></button>
+      </div>
+      <div class="mt-exp">正解はウの財政政策です。政府が歳出・歳入を調整することで景気の安定化を図ります。一方、日本銀行が金利・通貨量を調整するのは金融政策です（L18で学びます）。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-3"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<div class="lesson-end">
+  <div class="end-title">🎉 L17 完了！次は市場経済・価格を学びましょう</div>
+  <div class="links">
+    <a href="c01l18.html" class="main-link">▶ L18へ</a>
+    <a href="civics_index.html" class="sub-link">📋 単元表へ</a>
+  </div>
+</div>
+<nav class="pagenav">
+  <a href="c01l16.html"><span class="label">◀ L16</span><span class="title">地方自治</span></a>
+  <a href="c01l18.html" class="next"><span class="label">NEXT ▶</span><span class="title">L18 市場経済・価格</span></a>
+</nav>
+</main></div>
+
+<div class="hanafubuki-overlay" id="hanafubuki"></div>
+<div class="pass-overlay" id="pass-overlay">
+  <div class="pass-dialog">
+    <div class="pass-emoji">🌸</div><h2>合　格！</h2>
+    <div class="pass-time" id="pass-time-display"></div>
+    <p id="pass-msg">全問正解！すばらしい！</p>
+    <button class="btn" onclick="closePass()">つぎへ進む</button>
+  </div>
+</div>
+
+<script>
+
+const RANKING_MAX=5;
+document.querySelectorAll('.stage.challenge').forEach(stage=>{
+  let sel=null,timer=null,t0=0;
+  const cid=stage.dataset.chId,tsel=stage.dataset.target;
+  const wb=stage.querySelector('.wb-words'),tel=stage.querySelector('.challenge-timer');
+  const bS=stage.querySelector('.ch-btn.start'),bJ=stage.querySelector('.ch-btn.judge');
+  const bE=stage.querySelector('.ch-btn.example'),bR=stage.querySelector('.ch-btn.reset'),bC=stage.querySelector('.ch-btn.cancel');
+  const rb=document.querySelector(tsel)||stage.querySelector('.read-box');
+  if(!rb)return;
+  const blanks=()=>rb.querySelectorAll('.kw-blank');
+  const getAnswers=()=>Array.from(blanks()).map(b=>b.dataset.a);
+  function stopT(){if(timer){clearInterval(timer);timer=null;}}
+  function pickWord(btn){stage.querySelectorAll('.wb-word').forEach(w=>w.classList.remove('selected-word'));if(sel===btn){sel=null;return;}btn.classList.add('selected-word');sel=btn;}
+  function fillB(b){
+    if(!sel)return;
+    const prev=b.dataset.filled;
+    if(prev){stage.querySelectorAll('.wb-word').forEach(w=>{if(w.textContent===prev&&w.classList.contains('used'))w.classList.remove('used');});}
+    b.textContent=sel.textContent;b.dataset.filled=sel.textContent;
+    b.classList.add('selected');b.classList.remove('correct-blink','wrong-blink');
+    sel.classList.add('used');sel.classList.remove('selected-word');sel=null;
+  }
+  function end(ok){
+    stopT();stage.classList.remove('challenge-active');
+    bS.style.display='';bJ.style.display='none';bE.style.display='none';bR.style.display='none';bC.style.display='none';tel.style.display='none';
+    if(!ok){const ans=getAnswers();blanks().forEach((b,i)=>{b.textContent=ans[i];});}
+  }
+  bS&&bS.addEventListener('click',()=>{
+    sel=null;stage.classList.add('challenge-active');
+    const ans=getAnswers();
+    blanks().forEach(b=>{b.textContent='　　';b.classList.remove('selected','correct-blink','wrong-blink');b.dataset.filled='';});
+    const ws=shuffle([...new Set(ans)]);wb.innerHTML='';
+    ws.forEach(w=>{const btn=document.createElement('button');btn.className='wb-word';btn.textContent=w;btn.addEventListener('click',()=>pickWord(btn));wb.appendChild(btn);});
+    bS.style.display='none';bJ.style.display='';bE.style.display='';bR.style.display='';bC.style.display='';tel.style.display='';
+    t0=Date.now();stopT();timer=setInterval(()=>{tel.textContent=fmtT(Date.now()-t0);},100);
+    blanks().forEach(b=>{const f=b.cloneNode(true);b.parentNode.replaceChild(f,b);f.textContent='　　';f.dataset.filled='';f.classList.remove('selected','correct-blink','wrong-blink');f.addEventListener('click',()=>fillB(f));});
+  });
+  bJ&&bJ.addEventListener('click',()=>{
+    const ans=getAnswers();let ok=true;
+    blanks().forEach((b,i)=>{
+      if(b.dataset.filled===ans[i]){b.classList.add('correct-blink');b.classList.remove('wrong-blink','selected');}
+      else{b.classList.add('wrong-blink');b.classList.remove('correct-blink','selected');ok=false;
+        const w=b.dataset.filled;
+        if(w){stage.querySelectorAll('.wb-word').forEach(bw=>{if(bw.textContent===w&&bw.classList.contains('used'))bw.classList.remove('used','selected-word');});b.textContent='　　';b.dataset.filled='';}
+      }
+    });
+    if(ok){stopT();const ms=Date.now()-t0;saveR(cid,ms);showR(cid);end(true);showPassC(fmtT(ms));}
+    else{showFT('まだ間違いがあります！');}
+  });
+  bE&&bE.addEventListener('click',()=>{stopT();const ans=getAnswers();blanks().forEach((b,i)=>{b.textContent=ans[i];b.dataset.filled=ans[i];b.classList.remove('selected','wrong-blink');b.classList.add('correct-blink');});stage.querySelectorAll('.wb-word').forEach(w=>w.classList.add('used'));});
+  bR&&bR.addEventListener('click',()=>{stopT();end(false);setTimeout(()=>bS&&bS.click(),80);});
+  bC&&bC.addEventListener('click',()=>{end(false);});
+});
+function saveR(id,ms){const k='gcr_'+id+'_'+location.pathname.replace(/\D/g,'');let a=JSON.parse(localStorage.getItem(k)||'[]');a.push(ms);a.sort((x,y)=>x-y);a=a.slice(0,5);localStorage.setItem(k,JSON.stringify(a));}
+function showR(id){const k='gcr_'+id+'_'+location.pathname.replace(/\D/g,'');const a=JSON.parse(localStorage.getItem(k)||'[]');const ul=document.getElementById('ranking-'+id);if(ul)ul.innerHTML=a.map((ms,i)=>`<li>${i+1}位：${fmtT(ms)}</li>`).join('')||'<li>まだ記録がありません</li>';}
+function fmtT(ms){const s=Math.floor(ms/1000),d=Math.floor((ms%1000)/100);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}.${d}`;}
+function showPassC(t){const el=document.getElementById('pass-time-display');if(el)el.textContent='⏱ '+t;showPass('チャレンジ完了！');}
+function showFT(msg){const t=document.getElementById('fail-toast');if(t){t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}}
+
+document.querySelectorAll('.minitest').forEach(mt=>{
+  const exp=mt.querySelector('.mt-exp');
+  const btns=mt.querySelectorAll('.mt-c');
+  btns.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(btn.disabled)return;
+      btns.forEach(b=>b.disabled=true);
+      const ok=btn.dataset.correct==='true';
+      if(ok){btn.classList.add('correct');if(exp){exp.classList.add('show','ok');}miniHanafubuki();}
+      else{btn.classList.add('wrong');if(exp){exp.classList.add('show','ng');}btns.forEach(b=>{if(b.dataset.correct==='true')b.classList.add('correct');});}
+      checkBlockResult(mt.closest('.minitest-block'));
+    });
+  });
+});
+function checkBlockResult(block){
+  const tests=block.querySelectorAll('.minitest');
+  const resultEl=block.querySelector('.mt-block-result');
+  let correct=0,answered=0;
+  tests.forEach(t=>{const c=t.querySelector('.mt-c.correct,.mt-c.wrong');if(!c)return;answered++;if(c.classList.contains('correct'))correct++;});
+  if(answered<tests.length)return;
+  if(correct===tests.length){resultEl.innerHTML='🎉 全問正解！';resultEl.style.color='var(--success)';checkAllDone();}
+  else{resultEl.innerHTML=`${correct}/${tests.length}問 正解。`;resultEl.style.color='var(--danger)';}
+}
+function checkAllDone(){
+  const blocks=document.querySelectorAll('.minitest-block');let allDone=true;
+  blocks.forEach(b=>{const res=b.querySelector('.mt-block-result');if(!res||!res.textContent.includes('全問正解'))allDone=false;});
+  if(allDone){launchFireworks();setTimeout(()=>showPass('全ミニテスト完了！'),600);}
+}
+function resetBlock(btn){
+  const block=btn.closest('.minitest-block');
+  block.querySelectorAll('.mt-c').forEach(b=>{b.classList.remove('correct','wrong');b.disabled=false;});
+  block.querySelectorAll('.mt-exp').forEach(e=>e.classList.remove('show','ok','ng'));
+  const r=block.querySelector('.mt-block-result');if(r){r.innerHTML='';r.style.color='';}
+}
+function launchFireworks(){
+  let fwEl=document.getElementById('fireworks-overlay');
+  if(!fwEl){fwEl=document.createElement('div');fwEl.id='fireworks-overlay';fwEl.className='fireworks-overlay';document.body.appendChild(fwEl);}
+  fwEl.innerHTML='';
+  const colors=['#f59e0b','#ef4444','#3b82f6','#10b981','#8b5cf6','#f97316','#ec4899','#facc15','#fff'];
+  for(let b=0;b<12;b++){
+    setTimeout(()=>{
+      const cx=15+Math.random()*70,cy=10+Math.random()*60;
+      const cnt=22+Math.floor(Math.random()*18);
+      const c1=colors[Math.floor(Math.random()*colors.length)];
+      const c2=colors[Math.floor(Math.random()*colors.length)];
+      for(let i=0;i<cnt;i++){
+        const angle=(360/cnt)*i+Math.random()*10;
+        const dist=60+Math.random()*90;
+        const rad=angle*Math.PI/180;
+        const p=document.createElement('div');p.className='fw-particle';
+        p.style.cssText=`left:${cx}vw;top:${cy}vh;width:${3+Math.random()*5}px;height:${3+Math.random()*5}px;background:${i%2===0?c1:c2};--fx:${Math.cos(rad)*dist}px;--fy:${Math.sin(rad)*dist}px;animation-duration:${0.6+Math.random()*0.7}s;`;
+        fwEl.appendChild(p);
+      }
+    },b*180);
+  }
+  setTimeout(()=>{if(fwEl)fwEl.innerHTML='';},4500);
+}
+function miniHanafubuki(){
+  const c=document.getElementById('hanafubuki');
+  const p=['🌸','⭐','✨','🎉','💮','🎊','🌷','🏆'];
+  for(let i=0;i<28;i++){
+    const el=document.createElement('div');el.className='petal';
+    el.textContent=p[Math.floor(Math.random()*p.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(1.2+Math.random()*1.5)+'s';
+    el.style.animationDelay=(Math.random()*0.6)+'s';
+    el.style.fontSize=(.8+Math.random()*1.0)+'em';
+    c.appendChild(el);
+  }
+  setTimeout(()=>{Array.from(c.children).slice(0,28).forEach(el=>el.remove());},3000);
+}
+function showPass(msg){
+  launchHanafubuki();
+  document.getElementById('pass-msg').textContent=msg;
+  document.getElementById('pass-overlay').classList.add('show');
+}
+function closePass(){document.getElementById('pass-overlay').classList.remove('show');}
+function launchHanafubuki(){
+  const c=document.getElementById('hanafubuki');c.innerHTML='';
+  const p=['🌸','💰','⚖️','✨','⭐','🎊','🎉','💮','🌷','🎀','🏆','📋'];
+  for(let i=0;i<65;i++){
+    const el=document.createElement('div');el.className='petal';
+    el.textContent=p[Math.floor(Math.random()*p.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(2+Math.random()*2.5)+'s';
+    el.style.animationDelay=(Math.random()*1.5)+'s';
+    el.style.fontSize=(.9+Math.random()*1.2)+'em';
+    c.appendChild(el);
+  }
+  setTimeout(()=>{c.innerHTML='';},5500);
+}
+document.querySelectorAll('.kw[data-tip]').forEach(kw=>{
+  kw.setAttribute('tabindex','0');
+  kw.addEventListener('touchstart',e=>{e.preventDefault();kw.focus();},{passive:false});
+});
+showR('u1');
+showR('u2');
+showR('u3');
+</script>
+</body>
+</html>

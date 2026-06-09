@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L6 少子化とは | GAMBA公民</title>
+<style>
+:root{
+  --primary:#1d4ed8;--primary-light:#dbeafe;--primary-mid:#3b82f6;
+  --accent:#f59e0b;--accent-light:#fef3c7;
+  --success:#16a34a;--success-light:#dcfce7;
+  --danger:#dc2626;--danger-light:#fee2e2;
+  --bg:#f0f4ff;--card:#fff;--border:#bfdbfe;
+  --text:#1e293b;--text-sub:#64748b;
+  --radius:12px;--shadow:0 2px 12px rgba(29,78,216,.10);
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+*::before,*::after{ box-sizing:inherit; }
+body{font-family:'BIZ UDPGothic','BIZ UDP Gothic','Meiryo',sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:15px;padding-bottom:80px;}
+
+.topnav{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.82em;font-weight:700;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(29,78,216,.3);}
+.topnav .brand{opacity:.95;}.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;transition:.15s;}.topnav a:hover{color:#fff;}
+
+.hero{background:linear-gradient(135deg,#831843 0%,#be185d 50%,#db2777 100%);color:#fff;padding:24px 18px 20px;position:relative;overflow:hidden;}
+.hero::before{content:'👶';position:absolute;right:16px;top:12px;font-size:4.5em;opacity:.13;line-height:1;transform:rotate(-8deg);pointer-events:none;}
+.crumb{font-size:.75em;opacity:.75;margin-bottom:6px;}
+.hero h1{font-size:clamp(1.25em,5vw,1.7em);font-weight:700;margin-bottom:6px;}
+.hero .sub{font-size:.83em;opacity:.88;line-height:1.6;}
+.hero .badges{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;}
+.hero .badge{display:inline-block;padding:3px 10px;border-radius:50px;font-size:.72em;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);}
+
+.wrap{max-width:720px;margin:0 auto;padding:0 12px;}
+
+.unit{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);margin:16px 0;box-shadow:var(--shadow);}
+.unit-title{background:linear-gradient(135deg,#831843,#be185d);color:#fff;padding:10px 16px;font-size:.9em;font-weight:700;display:flex;align-items:center;gap:8px;border-radius:var(--radius) var(--radius) 0 0;}
+.unit-title .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.25);font-size:.85em;font-weight:700;flex-shrink:0;}
+
+.stage{padding:16px 16px 4px;}
+.stage-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.stage-label{font-size:.78em;font-weight:700;padding:3px 10px;border-radius:50px;background:var(--primary-light);color:var(--primary);}
+.stage-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+
+.audio-btn{font-family:inherit;background:var(--accent-light);border:1.5px solid var(--accent);color:#92400e;padding:5px 12px;border-radius:50px;font-size:.78em;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all .15s;}
+.audio-btn:hover{background:#fde68a;}.audio-btn.playing{background:#fcd34d;}
+
+.ch-btn{font-family:inherit;padding:5px 12px;border-radius:50px;font-size:.78em;font-weight:700;cursor:pointer;transition:all .15s;border:1.5px solid;}
+.ch-btn.start{background:#eff6ff;border-color:var(--primary);color:var(--primary);}
+.ch-btn.start:hover{background:var(--primary);color:#fff;}
+.ch-btn.judge{background:#dcfce7;border-color:var(--success);color:var(--success);}
+.ch-btn.judge:hover{background:var(--success);color:#fff;}
+.ch-btn.example{background:#fef3c7;border-color:var(--accent);color:#92400e;}
+.ch-btn.reset{background:#f1f5f9;border-color:#94a3b8;color:#64748b;}
+.ch-btn.cancel{background:#fee2e2;border-color:var(--danger);color:var(--danger);}
+.challenge-timer{font-size:.82em;font-weight:700;color:var(--danger);min-width:48px;text-align:center;}
+
+.word-bank-inline{display:none;background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px solid var(--accent);border-radius:10px;padding:12px 14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(245,158,11,.2);}
+.challenge-active .word-bank-inline{display:block;animation:fadeIn .2s ease;}
+.wb-title{font-size:.8em;font-weight:700;color:#92400e;margin-bottom:10px;}
+.wb-words{display:flex;gap:8px;flex-wrap:wrap;}
+.wb-word{font-family:inherit;padding:6px 16px;border-radius:50px;border:2px solid var(--accent);background:#fff;font-size:.88em;font-weight:700;color:#92400e;cursor:pointer;transition:all .15s;}
+.wb-word:hover{background:var(--accent);color:#fff;transform:translateY(-1px);}
+.wb-word.used{opacity:.3;pointer-events:none;text-decoration:line-through;}
+.wb-word.selected-word{background:var(--accent);color:#fff;box-shadow:0 0 0 3px #fbbf24;transform:translateY(-1px);}
+
+.read-box{background:#f8faff;border:1px solid #c7d7fd;border-radius:10px;padding:14px 16px;margin-bottom:12px;font-size:.92em;line-height:1.85;}
+.read-box p{margin-bottom:.9em;}.read-box p:last-child{margin-bottom:0;}
+
+.kw{color:var(--primary);font-weight:700;border-bottom:2px solid var(--primary-mid);cursor:pointer;position:relative;white-space:nowrap;}
+.kw[data-tip]:hover::after,.kw[data-tip]:focus::after,
+.challenge-active .kw[data-tip]:hover::after,.challenge-active .kw[data-tip]:focus::after{
+  content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);
+  transform:translateX(-50%);background:#831843;color:#fff;
+  font-size:.76em;font-weight:400;line-height:1.5;padding:6px 10px;border-radius:8px;
+  width:max-content;max-width:240px;white-space:normal;
+  box-shadow:0 4px 16px rgba(131,24,67,.3);z-index:300;pointer-events:none;
+  animation:fadeUp .15s ease;
+}
+.kw[data-tip]:hover::before,.kw[data-tip]:focus::before,
+.challenge-active .kw[data-tip]:hover::before,.challenge-active .kw[data-tip]:focus::before{
+  content:'';position:absolute;left:50%;bottom:calc(100% + 1px);
+  transform:translateX(-50%);border:5px solid transparent;
+  border-top-color:#831843;z-index:301;pointer-events:none;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateX(-50%) translateY(4px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+
+.kw-blank{display:inline-block;min-width:4em;padding:1px 6px;border-radius:4px;border-bottom:2px solid var(--primary-mid);color:var(--primary);font-weight:700;cursor:default;transition:background .2s;}
+.challenge-active .kw-blank,
+.challenge-active .kw[data-a]{background:#e0e7ff;color:transparent;border:2px dashed var(--primary-mid);border-radius:6px;cursor:pointer;min-width:5em;text-align:center;display:inline-block;padding:1px 6px;}
+.challenge-active .kw-blank:hover,.challenge-active .kw[data-a]:hover{background:#c7d2fe;}
+.challenge-active .kw-blank.selected,.challenge-active .kw[data-a].selected{background:#fef9c3;color:var(--text);border-color:var(--accent);}
+.challenge-active .kw-blank.correct-blink,.challenge-active .kw[data-a].correct-blink{background:#dcfce7;color:var(--success);border-color:var(--success);}
+.challenge-active .kw-blank.wrong-blink,.challenge-active .kw[data-a].wrong-blink{background:#fee2e2;color:var(--danger);border-color:var(--danger);}
+.challenge-active .kw[data-a]{border-bottom:none;}
+
+/* 出生率グラフ風 */
+.rate-box{background:#fff0f6;border:1.5px solid #f9a8d4;border-radius:10px;padding:13px 16px;margin-bottom:12px;}
+.rate-title{font-size:.82em;font-weight:700;color:#831843;margin-bottom:10px;}
+.rate-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:.84em;}
+.rate-label{min-width:80px;font-weight:700;color:var(--text);flex-shrink:0;}
+.rate-bar-wrap{flex:1;background:#fce7f3;border-radius:50px;height:22px;overflow:hidden;}
+.rate-bar{height:100%;border-radius:50px;display:flex;align-items:center;padding-left:10px;font-size:.76em;font-weight:700;color:#fff;transition:width 1s ease;}
+.bar-danger{background:linear-gradient(90deg,#be185d,#db2777);}
+.bar-warn{background:linear-gradient(90deg,#d97706,#f59e0b);}
+.bar-safe{background:linear-gradient(90deg,#16a34a,#22c55e);}
+.rate-val{font-size:.82em;font-weight:700;min-width:36px;color:var(--text);}
+.rate-note{font-size:.76em;color:var(--text-sub);margin-top:6px;line-height:1.5;}
+
+/* 理由カード */
+.reason-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
+.reason-card{background:#fff0f6;border:1.5px solid #f9a8d4;border-radius:10px;padding:10px 14px;display:flex;gap:10px;align-items:flex-start;font-size:.86em;line-height:1.65;}
+.reason-num{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:#be185d;color:#fff;font-size:.8em;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px;}
+.reason-body strong{color:#831843;}
+
+.point-box{background:linear-gradient(135deg,#fff0f6,#fef9c3);border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin-bottom:14px;}
+.point-box .label{font-size:.8em;font-weight:700;color:#92400e;display:block;margin-bottom:6px;}
+.point-box ul{padding-left:0;list-style:none;}
+.point-box li{font-size:.88em;line-height:1.65;color:var(--text);padding:3px 0 3px 18px;position:relative;}
+.point-box li::before{content:'✦';position:absolute;left:0;color:var(--accent);font-size:.75em;top:5px;}
+
+.ranking{padding:8px 16px 12px;border-top:1px solid var(--border);}
+.ranking h3{font-size:.82em;font-weight:700;color:var(--primary);margin-bottom:6px;}
+.ranking-list{list-style:none;font-size:.8em;color:var(--text-sub);}
+.ranking-list li{padding:2px 0;}
+
+.minitest-block{border-top:1.5px solid var(--border);padding:14px 16px;background:#fafbff;}
+.mt-block-title{font-size:.82em;font-weight:700;color:var(--primary);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.minitest{background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.mt-stem{font-size:.88em;line-height:1.7;margin-bottom:8px;}
+.mt-num{font-weight:700;color:var(--primary);background:var(--primary-light);padding:1px 7px;border-radius:5px;margin-right:6px;font-size:.85em;}
+.mt-choices{display:flex;gap:6px;flex-wrap:wrap;}
+.mt-c{font-family:inherit;padding:6px 18px;border-radius:8px;border:2px solid var(--border);background:#fff;font-size:.88em;font-weight:700;color:var(--text-sub);cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;}
+.mt-c:hover{border-color:var(--primary-mid);color:var(--primary);}
+.mt-c.correct{background:var(--success-light);border-color:var(--success);color:var(--success);}
+.mt-c.wrong{background:var(--danger-light);border-color:var(--danger);color:var(--danger);}
+.mt-c:disabled{cursor:not-allowed;}
+.mt-exp{display:none;margin-top:8px;padding:8px 12px;background:#f0fdf4;border-left:3px solid var(--success);border-radius:0 8px 8px 0;font-size:.84em;line-height:1.65;}
+.mt-exp.show{display:block;animation:fadeIn .2s ease;}
+.mt-exp.wrong-exp{background:var(--danger-light);border-left-color:var(--danger);}
+.mt-block-result{text-align:center;font-size:.9em;font-weight:700;padding:8px;color:var(--text-sub);min-height:28px;}
+.mt-block-reset{font-family:inherit;background:#f1f5f9;border:1.5px solid #cbd5e1;color:#64748b;padding:5px 16px;border-radius:50px;cursor:pointer;font-size:.78em;margin-top:4px;}
+.mt-block-reset:hover{background:#e2e8f0;}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+
+.pagenav{display:flex;gap:8px;padding:16px 12px 0;max-width:720px;margin:0 auto;}
+.pagenav a{flex:1;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:12px 14px;text-decoration:none;color:var(--text);transition:all .15s;display:block;}
+.pagenav a:hover{border-color:var(--primary-mid);box-shadow:var(--shadow);}
+.pagenav a.next{text-align:right;border-color:var(--primary);background:var(--primary-light);}
+.pagenav a .label{display:block;font-size:.72em;color:var(--text-sub);margin-bottom:2px;}
+.pagenav a .title{display:block;font-size:.88em;font-weight:700;color:var(--primary);}
+
+.lesson-end{background:var(--card);border:2px solid var(--accent);border-radius:var(--radius);padding:16px;margin:16px 0;text-align:center;}
+.lesson-end .end-title{font-size:.92em;font-weight:700;color:#92400e;margin-bottom:12px;}
+.lesson-end .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.lesson-end .links a{text-decoration:none;padding:8px 16px;border-radius:8px;font-size:.82em;font-weight:700;transition:.15s;border:1.5px solid;}
+.lesson-end .links a.main-link{background:var(--primary);color:#fff;border-color:var(--primary);}
+.lesson-end .links a.main-link:hover{background:#1e40af;}
+.lesson-end .links a.sub-link{background:#fff;color:var(--primary);border-color:var(--primary-mid);}
+.lesson-end .links a.sub-link:hover{background:var(--primary-light);}
+
+.hanafubuki-overlay{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;}
+.petal{position:absolute;top:-20px;animation:fall linear forwards;opacity:.9;}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);}80%{opacity:.9;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+
+.pass-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s;}
+.pass-overlay.show{opacity:1;pointer-events:all;}
+.pass-dialog{background:#fff;border-radius:20px;padding:32px 28px;text-align:center;max-width:320px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,.25);transform:scale(.85);transition:transform .3s;}
+.pass-overlay.show .pass-dialog{transform:scale(1);}
+.pass-emoji{font-size:3em;margin-bottom:8px;}
+.pass-dialog h2{font-size:1.6em;font-weight:700;color:var(--success);margin-bottom:6px;}
+.pass-dialog p{font-size:.9em;color:var(--text-sub);margin-bottom:14px;}
+.pass-time{font-size:1.4em;font-weight:700;color:var(--primary);margin-bottom:8px;}
+.pass-dialog .btn{font-family:inherit;padding:10px 24px;border-radius:50px;font-size:.88em;font-weight:700;cursor:pointer;border:2px solid var(--primary);background:var(--primary);color:#fff;transition:.15s;}
+.pass-dialog .btn:hover{background:#1e40af;}
+
+.fail-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#dc2626;color:#fff;padding:10px 20px;border-radius:50px;font-size:.84em;font-weight:700;opacity:0;pointer-events:none;transition:all .3s;z-index:500;white-space:nowrap;}
+.fail-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@media(max-width:480px){.stage{padding:12px 12px 4px;}.read-box{padding:12px;}.mt-c{padding:5px 14px;font-size:.84em;}}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <span class="brand">🏛️ GAMBA 公民</span>
+  <span class="sep">|</span>
+  <a href="civics_index.html">📋 単元表</a>
+  <a href="c01l05.html">◀ L5へ</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumb">現代社会と私たちの生活 / L6【第2章】</div>
+    <h1>少子化とは <span style="font-size:.65em;opacity:.8;">★★☆</span></h1>
+    <p class="sub">子どもの数が減り続けている日本。少子化の意味・数値・原因を学びましょう。</p>
+    <div class="badges">
+      <span class="badge">⏱ 約5分</span>
+      <span class="badge">📖 2ユニット</span>
+      <span class="badge">✏️ ミニテスト4問</span>
+      <span class="badge" style="background:rgba(255,255,255,.28);">📊 入試頻出数値あり</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><main>
+
+<!-- ユニット1 -->
+<div class="unit">
+  <div class="unit-title"><span class="num">1</span>少子化ってどういうこと？</div>
+  <div class="stage challenge" data-ch-id="u1" data-target="#u1-readbox">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <button class="audio-btn" onclick="playAudio('l06_u1',this)"><span>▶</span> 音声で聞く</button>
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― 語句をタップして選び、説明文の空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+
+    <div class="read-box" id="u1-readbox">
+      <p>日本では、生まれる子どもの数がどんどん減っています。このように、<span class="kw" data-a="出生率" data-tip="人口1000人あたりの1年間に生まれた子どもの数の割合のこと。">出生率</span>が低下して子どもの数が減っていく現象を「<span class="kw-blank" data-a="少子化">少子化</span>」といいます。</p>
+      <p>少子化をはかる代表的な指標が「<span class="kw-blank" data-a="合計特殊出生率">合計特殊出生率</span>」です。これは、15歳から49歳までの女性が、一生のあいだに産むと予想される子どもの数の平均を表したものです。</p>
+      <p>人口を維持するためには、合計特殊出生率が約<span class="kw-blank" data-a="2.07">2.07</span>以上必要だといわれています。これを「<span class="kw-blank" data-a="人口置換水準">人口置換水準</span>」といいます。</p>
+      <p>しかし日本の合計特殊出生率は年々低下し、<span class="kw" data-a="2022年" data-tip="2022年の合計特殊出生率は約1.26で、過去最低水準となった。">2022年</span>には約<span class="kw-blank" data-a="1.26">1.26</span>となっており、人口置換水準を大きく下回っています。</p>
+    </div>
+
+    <!-- 出生率グラフ風 -->
+    <div class="rate-box">
+      <div class="rate-title">📊 合計特殊出生率の比較（概数）</div>
+      <div class="rate-row">
+        <div class="rate-label">人口置換水準</div>
+        <div class="rate-bar-wrap"><div class="rate-bar bar-safe" style="width:100%">2.07（維持に必要）</div></div>
+        <div class="rate-val">2.07</div>
+      </div>
+      <div class="rate-row">
+        <div class="rate-label">1970年代</div>
+        <div class="rate-bar-wrap"><div class="rate-bar bar-warn" style="width:90%">約2.0前後</div></div>
+        <div class="rate-val">約2.0</div>
+      </div>
+      <div class="rate-row">
+        <div class="rate-label">2005年</div>
+        <div class="rate-bar-wrap"><div class="rate-bar bar-danger" style="width:62%">過去最低（当時）</div></div>
+        <div class="rate-val">1.26</div>
+      </div>
+      <div class="rate-row">
+        <div class="rate-label">2022年</div>
+        <div class="rate-bar-wrap"><div class="rate-bar bar-danger" style="width:61%">過去最低水準</div></div>
+        <div class="rate-val">1.26</div>
+      </div>
+      <div class="rate-note">※グラフは概念的な表示です。資料：厚生労働省</div>
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ 覚えよう！</span>
+      <ul>
+        <li><span class="kw" data-tip="出生率が低下し、子どもの数が減っていく現象のこと。">少子化</span>……出生率が低下し、子どもの数が減ること</li>
+        <li><span class="kw" data-tip="15〜49歳の女性が一生のあいだに産むと予想される子どもの数の平均。少子化の代表的な指標。">合計特殊出生率</span>……15〜49歳の女性が一生に産む子どもの数の平均</li>
+        <li><span class="kw" data-tip="人口を維持するために必要な合計特殊出生率の水準。約2.07が目安とされる。">人口置換水準</span>……人口維持に必要な水準（約<strong>2.07</strong>）</li>
+        <li>日本の合計特殊出生率（2022年）……約<strong>1.26</strong>（入試頻出！）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ranking">
+    <h3>🏆 ベストタイム</h3>
+    <ul id="ranking-u1" class="ranking-list"></ul>
+  </div>
+
+  <div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト（全2問）</div>
+    <div class="minitest" data-correct="o">
+      <div class="mt-stem"><span class="mt-num">問1</span>合計特殊出生率とは、15〜49歳の女性が一生のあいだに産むと予想される子どもの数の平均のことである。</div>
+      <div class="mt-choices">
+        <button class="mt-c" data-v="o">○</button>
+        <button class="mt-c" data-v="x">×</button>
+      </div>
+      <div class="mt-exp">○ 正解！合計特殊出生率の定義はそのまま入試に出ます。「15〜49歳の女性」「一生のあいだ」「平均」の3点を覚えましょう。</div>
+    </div>
+    <div class="minitest" data-correct="x">
+      <div class="mt-stem"><span class="mt-num">問2</span>日本の人口を維持するために必要な合計特殊出生率（人口置換水準）は約1.26である。</div>
+      <div class="mt-choices">
+        <button class="mt-c" data-v="o">○</button>
+        <button class="mt-c" data-v="x">×</button>
+      </div>
+      <div class="mt-exp wrong-exp">× 人口置換水準は約<strong>2.07</strong>です。約1.26は2022年の日本の実際の合計特殊出生率で、人口置換水準を大きく下回っています。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-1"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetMinitest(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<!-- ユニット2 -->
+<div class="unit">
+  <div class="unit-title"><span class="num">2</span>少子化が進んだ理由</div>
+  <div class="stage challenge" data-ch-id="u2" data-target="#u2-readbox">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <button class="audio-btn" onclick="playAudio('l06_u2',this)"><span>▶</span> 音声で聞く</button>
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― 語句をタップして選び、説明文の空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+
+    <div class="read-box" id="u2-readbox">
+      <p>なぜ日本で少子化が進んでいるのでしょうか？ 主な理由を4つ見ていきましょう。</p>
+      <p>ひとつめは「<span class="kw-blank" data-a="晩婚化">晩婚化</span>・<span class="kw-blank" data-a="未婚化">未婚化</span>」です。結婚する人が減り、結婚する年齢も遅くなっています。</p>
+      <p>ふたつめは「子育てにかかる<span class="kw" data-a="負担" data-tip="費用・時間・労力などの重さのこと。子育ての経済的・時間的負担が少子化の大きな原因とされる。">負担</span>」です。子どもを育てるには多くのお金や時間がかかります。保育所への入所が難しかったり、教育費が高かったりすることが問題になっています。</p>
+      <p>みっつめは「女性の<span class="kw-blank" data-a="社会進出">社会進出</span>」です。仕事を持つ女性が増えたことで、仕事と子育ての<span class="kw" data-a="両立" data-tip="2つのことを同時に成り立たせること。仕事と育児の両立が難しいことが少子化の原因のひとつ。">両立</span>が難しくなっています。</p>
+      <p>よっつめは「<span class="kw-blank" data-a="核家族化">核家族化</span>」です。祖父母や親戚が近くに住んでいないため、子育てを手伝ってもらいにくい環境になっています。</p>
+      <p>これらの問題を解決するために、仕事と生活の調和「<span class="kw-blank" data-a="ワークライフバランス">ワークライフバランス</span>」を進めることが大切だといわれています。</p>
+    </div>
+
+    <!-- 理由カード -->
+    <div class="reason-list">
+      <div class="reason-card">
+        <div class="reason-num">1</div>
+        <div class="reason-body"><strong>晩婚化・未婚化</strong>……結婚する人が減り、結婚年齢が遅くなった</div>
+      </div>
+      <div class="reason-card">
+        <div class="reason-num">2</div>
+        <div class="reason-body"><strong>子育ての負担</strong>……保育所不足・教育費の高さ・時間的負担</div>
+      </div>
+      <div class="reason-card">
+        <div class="reason-num">3</div>
+        <div class="reason-body"><strong>女性の社会進出</strong>……仕事と子育ての両立が困難</div>
+      </div>
+      <div class="reason-card">
+        <div class="reason-num">4</div>
+        <div class="reason-body"><strong>核家族化</strong>……祖父母・親戚が近くにおらず、育児サポートが得にくい</div>
+      </div>
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ 覚えよう！</span>
+      <ul>
+        <li><span class="kw" data-tip="結婚する年齢が遅くなること。初婚年齢が上がり、子どもを産む期間が短くなる。">晩婚化</span>……結婚する年齢が遅くなること</li>
+        <li><span class="kw" data-tip="結婚しない人が増えること。晩婚化とあわせて少子化の原因となっている。">未婚化</span>……結婚しない人が増えること</li>
+        <li><span class="kw" data-tip="女性が仕事や社会活動に参加すること。仕事と育児の両立が少子化対策の課題。">女性の社会進出</span>……女性が仕事に参加すること（仕事と育児の両立が課題）</li>
+        <li><span class="kw" data-tip="親と子ども、または夫婦だけで構成される家族のこと。祖父母からの育児サポートが受けにくい。">核家族化</span>……親と子どものみの家族が増えること</li>
+        <li><span class="kw" data-tip="Work（仕事）とLife（生活）のBalance（バランス）。仕事と生活を調和させること。少子化対策として重要。">ワークライフバランス</span>……仕事と生活の調和（少子化対策として重要）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ranking">
+    <h3>🏆 ベストタイム</h3>
+    <ul id="ranking-u2" class="ranking-list"></ul>
+  </div>
+
+  <div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト（全2問）</div>
+    <div class="minitest" data-correct="x">
+      <div class="mt-stem"><span class="mt-num">問3</span>少子化が進んだ主な原因として、「晩婚化・未婚化」「子育て負担の増大」「女性の社会進出」「大家族化」の4つが挙げられる。</div>
+      <div class="mt-choices">
+        <button class="mt-c" data-v="o">○</button>
+        <button class="mt-c" data-v="x">×</button>
+      </div>
+      <div class="mt-exp wrong-exp">× 「大家族化」ではなく「<strong>核家族化</strong>」が正しいです。核家族化によって祖父母からの育児サポートが受けにくくなり、少子化に影響しています。</div>
+    </div>
+    <div class="minitest" data-correct="o">
+      <div class="mt-stem"><span class="mt-num">問4</span>ワークライフバランスとは、仕事と生活の調和のことであり、少子化対策のひとつとして重要である。</div>
+      <div class="mt-choices">
+        <button class="mt-c" data-v="o">○</button>
+        <button class="mt-c" data-v="x">×</button>
+      </div>
+      <div class="mt-exp">○ 正解！Work（仕事）＋Life（生活）＋Balance（調和）。育児と仕事を両立しやすい環境をつくることが、少子化の解決につながります。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-2"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetMinitest(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<div class="lesson-end">
+  <div class="end-title">🎉 L6 完了！次に進もう</div>
+  <div class="links">
+    <a href="c01l06_practice.html" class="main-link">📝 練習問題へ</a>
+    <a href="c01l07.html" class="sub-link">▶ L7へ</a>
+    <a href="civics_index.html" class="sub-link">📋 単元表へ</a>
+  </div>
+</div>
+
+<nav class="pagenav">
+  <a href="c01l05.html"><span class="label">◀ L5</span><span class="title">多文化社会</span></a>
+  <a href="c01l06_practice.html" class="next"><span class="label">NEXT ▶</span><span class="title">練習問題</span></a>
+</nav>
+
+</main></div>
+
+<div class="hanafubuki-overlay" id="hanafubuki"></div>
+<div class="pass-overlay" id="pass-overlay">
+  <div class="pass-dialog">
+    <div class="pass-emoji">🌸</div>
+    <h2>合　格！</h2>
+    <p id="pass-msg">よくできました！</p>
+    <div class="pass-time" id="pass-time-display"></div>
+    <button class="btn" onclick="closePass()">つぎへ進む</button>
+  </div>
+</div>
+<div class="fail-toast" id="fail-toast"></div>
+
+<script>
+const RANKING_MAX=5;
+document.querySelectorAll('.stage.challenge').forEach(stage=>{
+  let mySelectedWord=null,myTimer=null,myStart=0;
+  const chId=stage.dataset.chId,targetSel=stage.dataset.target;
+  const wbWords=stage.querySelector('.wb-words');
+  const timerEl=stage.querySelector('.challenge-timer');
+  const btnStart=stage.querySelector('.ch-btn.start');
+  const btnJudge=stage.querySelector('.ch-btn.judge');
+  const btnExample=stage.querySelector('.ch-btn.example');
+  const btnReset=stage.querySelector('.ch-btn.reset');
+  const btnCancel=stage.querySelector('.ch-btn.cancel');
+  const readBox=document.querySelector(targetSel)||stage.querySelector('.read-box');
+  const blanks=readBox.querySelectorAll('.kw-blank, .kw[data-a]');
+  const answers=Array.from(blanks).map(b=>b.dataset.a);
+
+  function stopMyTimer(){if(myTimer){clearInterval(myTimer);myTimer=null;}}
+  function selectWord(btn){
+    stage.querySelectorAll('.wb-word').forEach(w=>w.classList.remove('selected-word'));
+    if(mySelectedWord===btn){mySelectedWord=null;return;}
+    btn.classList.add('selected-word');mySelectedWord=btn;
+  }
+  function fillBlank(blank){
+    if(!mySelectedWord)return;
+    const prev=blank.dataset.filled;
+    if(prev){
+      stage.querySelectorAll('.wb-word').forEach(w=>{
+        if(w.textContent===prev&&w.classList.contains('used'))w.classList.remove('used');
+      });
+    }
+    blank.textContent=mySelectedWord.textContent;
+    blank.dataset.filled=mySelectedWord.textContent;
+    blank.classList.add('selected');
+    blank.classList.remove('correct-blink','wrong-blink');
+    mySelectedWord.classList.add('used');
+    mySelectedWord.classList.remove('selected-word');
+    mySelectedWord=null;
+  }
+  function endChallenge(success){
+    stopMyTimer();
+    stage.classList.remove('challenge-active');
+    btnStart.style.display='';btnJudge.style.display='none';
+    btnExample.style.display='none';btnReset.style.display='none';
+    btnCancel.style.display='none';timerEl.style.display='none';
+    if(!success){
+      const cb=readBox.querySelectorAll('.kw-blank, .kw[data-a]');
+      cb.forEach((b,i)=>{b.textContent=answers[i];});
+    }
+  }
+  btnStart.addEventListener('click',()=>{
+    mySelectedWord=null;
+    stage.classList.add('challenge-active');
+    const cb=readBox.querySelectorAll('.kw-blank, .kw[data-a]');
+    cb.forEach(b=>{b.textContent='　　　';b.classList.remove('selected','correct-blink','wrong-blink');b.dataset.filled='';});
+    const words=shuffle([...answers]);
+    wbWords.innerHTML='';
+    words.forEach(w=>{
+      const btn=document.createElement('button');
+      btn.className='wb-word';btn.textContent=w;
+      btn.addEventListener('click',()=>selectWord(btn));
+      wbWords.appendChild(btn);
+    });
+    btnStart.style.display='none';btnJudge.style.display='';
+    btnExample.style.display='';btnReset.style.display='';
+    btnCancel.style.display='';timerEl.style.display='';
+    myStart=Date.now();stopMyTimer();
+    myTimer=setInterval(()=>{timerEl.textContent=formatTime(Date.now()-myStart);},100);
+    const freshBlanks=readBox.querySelectorAll('.kw-blank, .kw[data-a]');
+    freshBlanks.forEach(blank=>{
+      const fresh=blank.cloneNode(true);
+      blank.parentNode.replaceChild(fresh,blank);
+      fresh.textContent='　　　';fresh.dataset.filled='';
+      fresh.classList.remove('selected','correct-blink','wrong-blink');
+      fresh.addEventListener('click',()=>fillBlank(fresh));
+    });
+  });
+  btnJudge.addEventListener('click',()=>{
+    const cb=readBox.querySelectorAll('.kw-blank, .kw[data-a]');
+    let allOk=true;
+    cb.forEach((b,i)=>{
+      if(b.dataset.filled===answers[i]){
+        b.classList.add('correct-blink');b.classList.remove('wrong-blink','selected');
+      } else {
+        b.classList.add('wrong-blink');b.classList.remove('correct-blink','selected');allOk=false;
+        const wrongWord=b.dataset.filled;
+        if(wrongWord){
+          stage.querySelectorAll('.wb-word').forEach(w=>{
+            if(w.textContent===wrongWord&&w.classList.contains('used'))w.classList.remove('used','selected-word');
+          });
+          b.textContent='　　　';b.dataset.filled='';
+        }
+      }
+    });
+    if(allOk){
+      stopMyTimer();const ms=Date.now()-myStart;
+      saveRanking(chId,ms);showRanking(chId);
+      endChallenge(true);showPassFromChallenge(formatTime(ms));
+    } else {showFailToast('まだ間違いがあります！語句を確認してね');}
+  });
+  btnExample.addEventListener('click',()=>{
+    stopMyTimer();
+    const cb=readBox.querySelectorAll('.kw-blank, .kw[data-a]');
+    cb.forEach((b,i)=>{b.textContent=answers[i];b.dataset.filled=answers[i];b.classList.remove('selected','wrong-blink');b.classList.add('correct-blink');});
+    stage.querySelectorAll('.wb-word').forEach(w=>w.classList.add('used'));
+  });
+  btnReset.addEventListener('click',()=>{stopMyTimer();endChallenge(false);setTimeout(()=>btnStart.click(),80);});
+  btnCancel.addEventListener('click',()=>{endChallenge(false);});
+});
+
+document.querySelectorAll('.minitest').forEach(mt=>{
+  const correct=mt.dataset.correct,exp=mt.querySelector('.mt-exp');
+  const btns=mt.querySelectorAll('.mt-c');
+  btns.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(btn.disabled)return;
+      btns.forEach(b=>b.disabled=true);
+      if(btn.dataset.v===correct){
+        btn.classList.add('correct');exp.classList.add('show');exp.classList.remove('wrong-exp');
+      } else {
+        btn.classList.add('wrong');exp.classList.add('show','wrong-exp');
+        btns.forEach(b=>{if(b.dataset.v===correct)b.classList.add('correct');});
+      }
+      checkBlockResult(mt.closest('.minitest-block'));
+    });
+  });
+});
+function checkBlockResult(block){
+  const tests=block.querySelectorAll('.minitest');
+  const resultEl=block.querySelector('.mt-block-result');
+  let correct=0,answered=0;
+  tests.forEach(t=>{const c=t.querySelector('.mt-c.correct,.mt-c.wrong');if(!c)return;answered++;if(c.classList.contains('correct'))correct++;});
+  if(answered<tests.length)return;
+  if(correct===tests.length){
+    resultEl.innerHTML='🎉 全問正解！すばらしい！';resultEl.style.color='var(--success)';checkAllMiniTests();
+  } else {
+    resultEl.innerHTML=`${correct}/${tests.length}問 正解。もう一度チャレンジしよう！`;resultEl.style.color='var(--danger)';
+  }
+}
+function checkAllMiniTests(){
+  const all=document.querySelectorAll('.minitest');let ok=true;
+  all.forEach(t=>{if(!t.querySelector('.mt-c.correct'))ok=false;});
+  if(ok)setTimeout(()=>showPass('ミニテスト全問正解！'),400);
+}
+function resetMinitest(btn){
+  const block=btn.closest('.minitest-block');
+  block.querySelectorAll('.mt-c').forEach(b=>{b.classList.remove('correct','wrong');b.disabled=false;});
+  block.querySelectorAll('.mt-exp').forEach(e=>e.classList.remove('show','wrong-exp'));
+  const r=block.querySelector('.mt-block-result');if(r){r.innerHTML='';r.style.color='';}
+}
+function showPassFromChallenge(time){document.getElementById('pass-time-display').textContent='⏱ '+time;showPass('チャレンジ完了！');}
+function showPass(msg){launchHanafubuki();document.getElementById('pass-msg').textContent=msg;document.getElementById('pass-overlay').classList.add('show');}
+function closePass(){document.getElementById('pass-overlay').classList.remove('show');}
+function launchHanafubuki(){
+  const c=document.getElementById('hanafubuki');c.innerHTML='';
+  const p=['🌸','👶','🍼','✨','⭐','🎊','🎉','💮','🌷','🎀','🏆','💕'];
+  for(let i=0;i<65;i++){
+    const el=document.createElement('div');el.className='petal';
+    el.textContent=p[Math.floor(Math.random()*p.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(2+Math.random()*2.5)+'s';
+    el.style.animationDelay=(Math.random()*1.5)+'s';
+    el.style.fontSize=(.9+Math.random()*1.2)+'em';
+    c.appendChild(el);
+  }
+  setTimeout(()=>{c.innerHTML='';},5500);
+}
+function showFailToast(msg){
+  const t=document.getElementById('fail-toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+function saveRanking(id,ms){
+  const key='gamba_civics_rank_'+id+'_l06';
+  let arr=JSON.parse(localStorage.getItem(key)||'[]');
+  arr.push(ms);arr.sort((a,b)=>a-b);arr=arr.slice(0,RANKING_MAX);
+  localStorage.setItem(key,JSON.stringify(arr));
+}
+function showRanking(id){
+  const key='gamba_civics_rank_'+id+'_l06';
+  const arr=JSON.parse(localStorage.getItem(key)||'[]');
+  const ul=document.getElementById('ranking-'+id);if(!ul)return;
+  ul.innerHTML=arr.map((ms,i)=>`<li>${i+1}位：${formatTime(ms)}</li>`).join('')||'<li>まだ記録がありません</li>';
+}
+function formatTime(ms){
+  const s=Math.floor(ms/1000),ds=Math.floor((ms%1000)/100);
+  return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}.${ds}`;
+}
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
+  return arr;
+}
+function playAudio(id,btn){
+  const audio=new Audio('audio/'+id+'.mp3');
+  audio.onerror=()=>{if(btn)btn.innerHTML='<span>▶</span> 音声で聞く';};
+  if(btn)btn.classList.add('playing');
+  audio.play();audio.onended=()=>{if(btn)btn.classList.remove('playing');};
+}
+document.querySelectorAll('.kw[data-tip]').forEach(kw=>{
+  kw.setAttribute('tabindex','0');
+  kw.addEventListener('touchstart',e=>{e.preventDefault();kw.focus();},{passive:false});
+});
+['u1','u2'].forEach(id=>showRanking(id));
+</script>
+</body>
+</html>

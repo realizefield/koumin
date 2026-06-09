@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L21 社会保障・環境 | GAMBA公民</title>
+<style>
+:root{--primary:#1d4ed8;--primary-light:#dbeafe;--primary-mid:#3b82f6;--accent:#f59e0b;--accent-light:#fef3c7;--success:#16a34a;--success-light:#dcfce7;--danger:#dc2626;--danger-light:#fee2e2;--bg:#f0f4ff;--card:#fff;--border:#bfdbfe;--text:#1e293b;--text-sub:#64748b;--radius:12px;--shadow:0 2px 12px rgba(29,78,216,.10);}
+*{box-sizing:border-box;margin:0;padding:0;}*::before,*::after{box-sizing:inherit;}
+body{font-family:'BIZ UDPGothic','BIZ UDP Gothic','Meiryo',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;font-size:15px;padding-bottom:80px;}
+.topnav{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.82em;font-weight:700;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(29,78,216,.3);}
+.topnav .sep{opacity:.4;}.topnav a{color:#bfdbfe;text-decoration:none;}.topnav a:hover{color:#fff;}
+.hero{background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 50%,#3b82f6 100%);color:#fff;padding:24px 18px 20px;position:relative;overflow:hidden;}
+.hero::before{content:'🏦';position:absolute;right:16px;top:12px;font-size:4.5em;opacity:.13;pointer-events:none;}
+.crumb{font-size:.75em;opacity:.75;margin-bottom:6px;}
+.hero h1{font-size:clamp(1.25em,5vw,1.7em);font-weight:700;margin-bottom:6px;}
+.hero .sub{font-size:.83em;opacity:.88;line-height:1.6;}
+.hero .badges{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;}
+.hero .badge{display:inline-block;padding:3px 10px;border-radius:50px;font-size:.72em;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);}
+.wrap{max-width:720px;margin:0 auto;padding:0 12px;}
+.unit{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);margin:16px 0;box-shadow:var(--shadow);}
+.unit-title{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:10px 16px;font-size:.9em;font-weight:700;display:flex;align-items:center;gap:8px;border-radius:var(--radius) var(--radius) 0 0;}
+.unit-title .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.25);font-size:.85em;font-weight:700;flex-shrink:0;}
+.stage{padding:16px 16px 4px;}
+.stage-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.stage-label{font-size:.78em;font-weight:700;padding:3px 10px;border-radius:50px;background:var(--primary-light);color:var(--primary);}
+.stage-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.ch-btn{font-family:inherit;padding:5px 12px;border-radius:50px;font-size:.78em;font-weight:700;cursor:pointer;transition:all .15s;border:1.5px solid;}
+.ch-btn.start{background:#eff6ff;border-color:var(--primary);color:var(--primary);}
+.ch-btn.start:hover{background:var(--primary);color:#fff;}
+.ch-btn.judge{background:#dcfce7;border-color:var(--success);color:var(--success);}
+.ch-btn.judge:hover{background:var(--success);color:#fff;}
+.ch-btn.example{background:#fef3c7;border-color:var(--accent);color:#92400e;}
+.ch-btn.reset{background:#f1f5f9;border-color:#94a3b8;color:#64748b;}
+.ch-btn.cancel{background:#fee2e2;border-color:var(--danger);color:var(--danger);}
+.challenge-timer{font-size:.82em;font-weight:700;color:var(--danger);min-width:48px;text-align:center;}
+.word-bank-inline{display:none;background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px solid var(--accent);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.challenge-active .word-bank-inline{display:block;animation:fadeIn .2s ease;}
+.wb-title{font-size:.8em;font-weight:700;color:#92400e;margin-bottom:10px;}
+.wb-words{display:flex;gap:8px;flex-wrap:wrap;}
+.wb-word{font-family:inherit;padding:6px 16px;border-radius:50px;border:2px solid var(--accent);background:#fff;font-size:.88em;font-weight:700;color:#92400e;cursor:pointer;transition:all .15s;}
+.wb-word:hover{background:var(--accent);color:#fff;transform:translateY(-1px);}
+.wb-word.used{opacity:.3;pointer-events:none;text-decoration:line-through;}
+.wb-word.selected-word{background:var(--accent);color:#fff;box-shadow:0 0 0 3px #fbbf24;transform:translateY(-1px);}
+.read-box{background:#f8faff;border:1px solid #c7d7fd;border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:.92em;line-height:1.85;}
+.read-box p{margin-bottom:.85em;}.read-box p:last-child{margin-bottom:0;}
+.kw{color:var(--primary);font-weight:700;border-bottom:2px solid var(--primary-mid);cursor:pointer;position:relative;white-space:nowrap;}
+.kw[data-tip]:hover::after,.kw[data-tip]:focus::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);background:#1e3a8a;color:#fff;font-size:.76em;font-weight:400;line-height:1.55;padding:7px 11px;border-radius:8px;width:max-content;max-width:260px;white-space:normal;box-shadow:0 4px 16px rgba(30,58,138,.3);z-index:300;pointer-events:none;animation:fadeUp .15s ease;}
+.kw[data-tip]:hover::before,.kw[data-tip]:focus::before{content:'';position:absolute;left:50%;bottom:calc(100% + 1px);transform:translateX(-50%);border:5px solid transparent;border-top-color:#1e3a8a;z-index:301;pointer-events:none;}
+@keyframes fadeUp{from{opacity:0;transform:translateX(-50%) translateY(4px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+.kw-blank{display:inline-block;min-width:4em;padding:1px 6px;border-radius:4px;border-bottom:2px solid var(--primary-mid);color:var(--primary);font-weight:700;cursor:default;}
+.challenge-active .kw-blank{background:#e0e7ff;color:transparent;border:2px dashed var(--primary-mid);border-radius:6px;cursor:pointer;min-width:5em;text-align:center;display:inline-block;padding:1px 6px;}
+.challenge-active .kw-blank:hover{background:#c7d2fe;}
+.challenge-active .kw-blank.selected{background:#fef9c3;color:var(--text);border-color:var(--accent);}
+.challenge-active .kw-blank.correct-blink{background:#dcfce7;color:var(--success);border-color:var(--success);}
+.challenge-active .kw-blank.wrong-blink{background:#fee2e2;color:var(--danger);border-color:var(--danger);}
+/* カード・表 */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+.ig-card{background:#fff;border:1.5px solid var(--border);border-radius:9px;padding:10px 12px;font-size:.86em;line-height:1.65;}
+.ig-card .ig-head{font-weight:700;color:var(--primary);display:block;margin-bottom:4px;}
+.role-table{width:100%;border-collapse:collapse;font-size:.85em;margin-bottom:14px;}
+.role-table th{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:8px 10px;text-align:left;font-size:.84em;}
+.role-table td{padding:8px 10px;border:1px solid #dbeafe;vertical-align:top;line-height:1.65;}
+.role-table tr:nth-child(even) td{background:#f8faff;}
+.role-table .row-label{font-weight:700;color:#1e3a8a;background:#dbeafe;text-align:center;width:90px;}
+.flow-box{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:2px solid #93c5fd;border-radius:12px;padding:14px 16px;margin-bottom:14px;}
+.flow-title{font-size:.84em;font-weight:700;color:#1e3a8a;margin-bottom:10px;}
+.flow-row{display:flex;align-items:stretch;font-size:.86em;margin-bottom:4px;}
+.flow-label{width:90px;background:#1d4ed8;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:.82em;border-radius:6px 0 0 6px;padding:6px 4px;flex-shrink:0;}
+.flow-body{flex:1;background:#fff;border:1.5px solid #93c5fd;border-left:none;border-radius:0 6px 6px 0;padding:7px 12px;line-height:1.65;}
+.flow-arrow{text-align:center;font-size:.8em;color:#1d4ed8;padding:2px 0;}
+.exchange-table{width:100%;border-collapse:collapse;font-size:.84em;margin-bottom:14px;}
+.exchange-table th{background:#1d4ed8;color:#fff;padding:7px 10px;text-align:center;font-size:.84em;}
+.exchange-table td{padding:7px 10px;border:1px solid #dbeafe;text-align:center;vertical-align:middle;}
+.exchange-table tr:nth-child(even) td{background:#f0f9ff;}
+.exchange-table .row-label{font-weight:700;background:#dbeafe;color:#1e3a8a;}
+.badge-ok{display:inline-block;background:#dcfce7;color:#15803d;font-size:.8em;font-weight:700;padding:1px 7px;border-radius:4px;}
+.badge-ng{display:inline-block;background:#fee2e2;color:#dc2626;font-size:.8em;font-weight:700;padding:1px 7px;border-radius:4px;}
+.note-box{background:#f0fdf4;border:1.5px dashed #86efac;border-radius:8px;padding:9px 12px;margin:8px 0;font-size:.84em;color:#065f46;}
+.point-box{background:linear-gradient(135deg,#eff6ff,#fef9c3);border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin-bottom:14px;}
+.point-box .label{font-size:.8em;font-weight:700;color:#92400e;display:block;margin-bottom:6px;}
+.point-box ul{padding-left:0;list-style:none;}
+.point-box li{font-size:.88em;line-height:1.7;color:var(--text);padding:2px 0 2px 16px;position:relative;}
+.point-box li::before{content:'✦';position:absolute;left:0;color:var(--accent);font-size:.75em;top:5px;}
+.ranking{padding:8px 16px 12px;border-top:1px solid var(--border);}
+.ranking h3{font-size:.82em;font-weight:700;color:var(--primary);margin-bottom:6px;}
+.ranking-list{list-style:none;font-size:.8em;color:var(--text-sub);}
+.ranking-list li{padding:2px 0;}
+.minitest-block{border-top:1.5px solid var(--border);padding:14px 16px;background:#fafbff;}
+.mt-block-title{font-size:.82em;font-weight:700;color:var(--primary);margin-bottom:10px;}
+.minitest{background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.mt-stem{font-size:.88em;line-height:1.75;margin-bottom:10px;}
+.mt-num{font-weight:700;color:var(--primary);background:var(--primary-light);padding:1px 7px;border-radius:5px;margin-right:6px;font-size:.85em;}
+.mt-choices{display:flex;flex-direction:column;gap:6px;}
+.mt-c{font-family:inherit;width:100%;text-align:left;padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);background:#fff;font-size:.87em;color:var(--text);cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;display:flex;align-items:flex-start;gap:8px;line-height:1.6;}
+.mt-c:hover:not(:disabled){border-color:var(--primary-mid);background:var(--primary-light);transform:translateX(2px);}
+.mt-c .cl{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#dbeafe;color:#1e3a8a;font-size:.78em;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.mt-c .ct{flex:1;}
+.mt-c.correct{background:var(--success-light);border-color:var(--success);color:var(--success);}
+.mt-c.correct .cl{background:var(--success);color:#fff;}
+.mt-c.wrong{background:var(--danger-light);border-color:var(--danger);color:var(--danger);}
+.mt-c.wrong .cl{background:var(--danger);color:#fff;}
+.mt-c:disabled{cursor:not-allowed;transform:none;}
+.mt-exp{display:none;margin-top:8px;padding:9px 13px;border-radius:8px;font-size:.85em;line-height:1.7;}
+.mt-exp.show{display:block;animation:fadeIn .2s ease;}
+.mt-exp.ok{background:var(--success-light);border-left:3px solid var(--success);}
+.mt-exp.ng{background:var(--danger-light);border-left:3px solid var(--danger);}
+.mt-block-result{text-align:center;font-size:.9em;font-weight:700;padding:8px;color:var(--text-sub);min-height:28px;}
+.mt-block-reset{font-family:inherit;background:#f1f5f9;border:1.5px solid #cbd5e1;color:#64748b;padding:5px 16px;border-radius:50px;cursor:pointer;font-size:.78em;margin-top:4px;}
+.mt-block-reset:hover{background:#e2e8f0;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+.fireworks-overlay{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden;}
+.fw-particle{position:absolute;border-radius:50%;animation:fw-fly linear forwards;}
+@keyframes fw-fly{0%{transform:translate(0,0) scale(1);opacity:1;}100%{transform:translate(var(--fx),var(--fy)) scale(0);opacity:0;}}
+.fail-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#dc2626;color:#fff;padding:10px 20px;border-radius:50px;font-size:.84em;font-weight:700;opacity:0;pointer-events:none;transition:all .3s;z-index:500;white-space:nowrap;}
+.fail-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.pass-time{font-size:1.4em;font-weight:700;color:var(--primary);margin-bottom:8px;}
+.lesson-end{background:var(--card);border:2px solid var(--accent);border-radius:var(--radius);padding:16px;margin:16px 0;text-align:center;}
+.lesson-end .end-title{font-size:.92em;font-weight:700;color:#92400e;margin-bottom:12px;}
+.lesson-end .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.lesson-end .links a{text-decoration:none;padding:8px 16px;border-radius:8px;font-size:.82em;font-weight:700;transition:.15s;border:1.5px solid;}
+.lesson-end .links a.main-link{background:var(--primary);color:#fff;border-color:var(--primary);}
+.lesson-end .links a.sub-link{background:#fff;color:var(--primary);border-color:var(--primary-mid);}
+.pagenav{display:flex;gap:8px;padding:16px 12px 0;max-width:720px;margin:0 auto;}
+.pagenav a{flex:1;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:12px 14px;text-decoration:none;color:var(--text);transition:all .15s;display:block;}
+.pagenav a:hover{border-color:var(--primary-mid);box-shadow:var(--shadow);}
+.pagenav a.next{text-align:right;border-color:var(--primary);background:var(--primary-light);}
+.pagenav a .label{display:block;font-size:.72em;color:var(--text-sub);margin-bottom:2px;}
+.pagenav a .title{display:block;font-size:.88em;font-weight:700;color:var(--primary);}
+.hanafubuki-overlay{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;}
+.petal{position:absolute;top:-20px;animation:fall linear forwards;opacity:.9;}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);}80%{opacity:.9;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+.pass-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s;}
+.pass-overlay.show{opacity:1;pointer-events:all;}
+.pass-dialog{background:#fff;border-radius:20px;padding:32px 28px;text-align:center;max-width:320px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,.25);transform:scale(.85);transition:transform .3s;}
+.pass-overlay.show .pass-dialog{transform:scale(1);}
+.pass-emoji{font-size:3em;margin-bottom:8px;}
+.pass-dialog h2{font-size:1.6em;font-weight:700;color:var(--success);margin-bottom:6px;}
+.pass-dialog p{font-size:.9em;color:var(--text-sub);margin-bottom:14px;}
+.pass-dialog .btn{font-family:inherit;padding:10px 24px;border-radius:50px;font-size:.88em;font-weight:700;cursor:pointer;border:2px solid var(--primary);background:var(--primary);color:#fff;}
+@media(max-width:480px){.stage{padding:12px 12px 4px;}.role-table,.exchange-table{font-size:.77em;}.info-grid{grid-template-columns:1fr;}.mt-c{font-size:.84em;}}
+
+/* L20追加スタイル */
+.kabushiki-flow{background:linear-gradient(135deg,#fefce8,#fef9c3);border:2px solid #fcd34d;border-radius:12px;padding:14px 16px;margin-bottom:14px;}
+.kf-title{font-size:.84em;font-weight:700;color:#78350f;margin-bottom:10px;}
+.kf-center{background:#fff;border:2px solid #f59e0b;border-radius:10px;padding:10px 14px;text-align:center;margin-bottom:8px;font-size:.86em;}
+.kf-center strong{color:#78350f;font-size:1.1em;}
+.kf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.kf-box{background:#fff;border:1.5px solid #fcd34d;border-radius:8px;padding:8px 10px;font-size:.82em;text-align:center;line-height:1.6;}
+.kf-box .kf-name{font-weight:700;color:#b45309;display:block;margin-bottom:2px;}
+.rodo-cards{display:flex;flex-direction:column;gap:7px;margin-bottom:14px;}
+.rc-item{display:flex;gap:10px;align-items:flex-start;background:#f0fdf4;border:1.5px solid #86efac;border-radius:9px;padding:9px 12px;font-size:.87em;line-height:1.65;}
+.rc-num{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#16a34a;color:#fff;font-size:.8em;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+@media(max-width:480px){.kf-grid{grid-template-columns:1fr 1fr;}}
+
+/* L21追加 */
+.hoken-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+.hoken-card{border-radius:10px;padding:10px 13px;border:1.5px solid;font-size:.86em;line-height:1.65;}
+.hoken-card .hc-head{font-weight:700;display:block;margin-bottom:4px;}
+.hk-ins{background:#eff6ff;border-color:#93c5fd;}.hk-ins .hc-head{color:#1e40af;}
+.hk-pub{background:#f0fdf4;border-color:#86efac;}.hk-pub .hc-head{color:#15803d;}
+.hk-wel{background:#fdf4ff;border-color:#e879f9;}.hk-wel .hc-head{color:#a21caf;}
+.hk-san{background:#fff7ed;border-color:#fed7aa;}.hk-san .hc-head{color:#b45309;}
+.kogai-table{width:100%;border-collapse:collapse;font-size:.83em;margin-bottom:14px;}
+.kogai-table th{background:linear-gradient(135deg,#7f1d1d,#b91c1c);color:#fff;padding:7px 10px;text-align:center;font-size:.83em;}
+.kogai-table td{padding:7px 10px;border:1px solid #fecaca;vertical-align:top;line-height:1.6;}
+.kogai-table tr:nth-child(even) td{background:#fff5f5;}
+.kogai-table .row-label{font-weight:700;color:#b91c1c;background:#fee2e2;text-align:center;}
+.jinkow-bar{background:linear-gradient(135deg,#f8faff,#eff6ff);border:2px solid #93c5fd;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:.85em;}
+.jb-title{font-weight:700;color:#1e3a8a;margin-bottom:8px;font-size:.86em;}
+.jb-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.jb-label{width:72px;font-size:.8em;font-weight:700;color:#1e40af;flex-shrink:0;}
+.jb-bar{height:18px;border-radius:4px;display:flex;align-items:center;padding:0 6px;font-size:.76em;font-weight:700;color:#fff;min-width:20px;}
+@media(max-width:480px){.hoken-grid{grid-template-columns:1fr;}.kogai-table{font-size:.76em;}}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <span class="brand">🏛️ GAMBA 公民</span><span class="sep">|</span>
+  <a href="civics_index.html">📋 単元表</a>
+  <a href="c01l20.html">◀ L20へ</a>
+</nav>
+<header class="hero" style="background:linear-gradient(135deg,#065f46 0%,#047857 50%,#059669 100%);">
+  <div class="wrap">
+    <div class="crumb">福祉・環境 / L21【第7章】</div>
+    <h1>社会保障・少子高齢化・環境</h1>
+    <p class="sub">社会保障の4つの柱・少子高齢化の課題・四大公害病・環境基本法・循環型社会を学びます。</p>
+    <div class="badges">
+      <span class="badge">⏱ 約8分</span>
+      <span class="badge">📖 3ユニット</span>
+      <span class="badge">✏️ ミニテスト各4問</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><main>
+
+<!-- ユニット1: 社会保障の4つの柱 -->
+<div class="unit">
+  <div class="unit-title"><span class="num">1</span>社会保障の4つの柱</div>
+  <div class="stage challenge" data-ch-id="u1" data-target="#l21-u1">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― タップして選び、空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+    <div class="read-box" id="l21-u1">
+      <p>憲法第25条（<span class="kw" data-tip="すべて国民は、健康で文化的な最低限度の生活を営む権利を有する。">生存権</span>）を実現するため、国が病気・老齢・失業などで生活が困難になった人を支えるしくみを<span class="kw-blank" data-a="社会保障">社会保障</span>といいます。</p>
+      <p>日本の社会保障制度は次の4つの柱で成り立っています。</p>
+      <p>①<span class="kw-blank" data-a="社会保険">社会保険</span>：かけ金を積み立て、必要なときに給付を受ける制度です。医療保険・年金保険・雇用保険・<span class="kw" data-tip="仕事中や通勤中のけがを補償する保険。">労災保険</span>・<span class="kw" data-tip="40歳以上が加入し、介護が必要になったときに給付を受ける保険。">介護保険</span>の5種類があります。</p>
+      <p>②<span class="kw-blank" data-a="公的扶助">公的扶助</span>：生活保護法にもとづき、生活に困っている人に最低限の生活を保障します。生活扶助・住宅扶助・教育扶助・医療扶助などがあります。</p>
+      <p>③<span class="kw-blank" data-a="社会福祉">社会福祉</span>：高齢者や障がい者・ひとり親家庭など、社会的に弱い立場にある人の生活を支援します。</p>
+      <p>④<span class="kw-blank" data-a="公衆衛生">公衆衛生</span>：感染症の予防や上下水道の整備・廃棄物処理・公害対策など、社会全体の健康を守るしくみです。</p>
+    </div>
+
+    <div class="hoken-grid">
+      <div class="hoken-card hk-ins">
+        <span class="hc-head">🏥 社会保険</span>
+        かけ金を積み立て給付を受ける<br>
+        <span style="font-size:.8em;">医療・年金・雇用・労災・<strong>介護保険</strong></span>
+      </div>
+      <div class="hoken-card hk-pub">
+        <span class="hc-head">🏠 公的扶助</span>
+        生活保護法による生活扶助<br>
+        <span style="font-size:.8em;">住宅・教育・医療扶助など</span>
+      </div>
+      <div class="hoken-card hk-wel">
+        <span class="hc-head">🤝 社会福祉</span>
+        高齢者・障がい者などを支援<br>
+        <span style="font-size:.8em;">高齢者・児童・母子父子福祉など</span>
+      </div>
+      <div class="hoken-card hk-san">
+        <span class="hc-head">💧 公衆衛生</span>
+        社会全体の健康を守る<br>
+        <span style="font-size:.8em;">感染症対策・上下水道・廃棄物処理</span>
+      </div>
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ ポイント</span>
+      <ul>
+        <li><strong>社会保障</strong>の根拠：憲法第25条（生存権）</li>
+        <li>4つの柱：<strong>社会保険・公的扶助・社会福祉・公衆衛生</strong></li>
+        <li><strong>社会保険</strong>の5種類：医療・年金・雇用・労災・<strong>介護保険</strong></li>
+        <li><strong>公的扶助</strong>：生活保護法にもとづく。最も困っている人への直接的な支援</li>
+        <li>社会保障給付費は歳出の最大項目（少子高齢化でさらに増加）</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ranking"><h3>🏆 ベストタイム</h3><ul id="ranking-u1" class="ranking-list"></ul></div>
+  <div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト①（全4問）</div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問1</span>社会保障制度の根拠となっている憲法の条文（第25条）が保障している権利を何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">教育を受ける権利</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">参政権</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">生存権</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">知る権利</span></button>
+      </div>
+      <div class="mt-exp">正解はウの生存権です。憲法第25条に「すべて国民は、健康で文化的な最低限度の生活を営む権利を有する」と定められています。社会保障制度はこの生存権を実現するためのしくみです。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問2</span>日本の社会保障制度の4つの柱として正しいものはどれか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">社会保険・公的扶助・社会福祉・環境保全</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">イ</span><span class="ct">社会保険・公的扶助・社会福祉・公衆衛生</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">医療保険・年金保険・社会福祉・公衆衛生</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">社会保険・生活保護・社会福祉・教育保障</span></button>
+      </div>
+      <div class="mt-exp">正解はイです。社会保障制度の4つの柱は「社会保険・公的扶助・社会福祉・公衆衛生」です。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問3</span>生活保護法にもとづき、生活に困っている人に最低限の生活を保障する制度を何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">社会保険</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">イ</span><span class="ct">公的扶助</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">社会福祉</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">公衆衛生</span></button>
+      </div>
+      <div class="mt-exp">正解はイの公的扶助です。生活保護法にもとづき、生活扶助・住宅扶助・教育扶助・医療扶助などの支援が行われます。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問4</span>社会保険の種類として正しいものはどれか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">医療保険・年金保険・生活保護・介護保険</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">医療保険・年金保険・雇用保険・労災保険</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">医療保険・年金保険・雇用保険・労災保険・介護保険</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">医療保険・年金保険・教育保険・介護保険</span></button>
+      </div>
+      <div class="mt-exp">正解はウです。社会保険は医療・年金・雇用・労災・介護保険の5種類です。生活保護は公的扶助に含まれます。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-1"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<!-- ユニット2: 少子高齢化 -->
+<div class="unit">
+  <div class="unit-title"><span class="num">2</span>少子高齢化とその課題</div>
+  <div class="stage challenge" data-ch-id="u2" data-target="#l21-u2">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― タップして選び、空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+    <div class="read-box" id="l21-u2">
+      <p>出生率の低下と平均寿命の伸びにより、子どもが少なく高齢者が多い<span class="kw-blank" data-a="少子高齢化">少子高齢化</span>が急速に進んでいます。</p>
+      <p>少子高齢化が進むと、<span class="kw-blank" data-a="生産年齢人口">生産年齢人口</span>（15〜64歳）が減少し、医療費・年金などの社会保障費が増大します。少ない現役世代が多くの高齢者を支えることになり、一人あたりの<span class="kw-blank" data-a="負担">負担</span>が増えます。</p>
+      <p>高齢化への対策として、40歳以上が加入する<span class="kw-blank" data-a="介護保険制度">介護保険制度</span>や、75歳以上を対象とした<span class="kw" data-tip="75歳以上の高齢者が加入する独立した医療保険制度。">後期高齢者医療制度</span>が設けられています。</p>
+      <p>1960年には高齢者1人を現役世代<strong>11.2人</strong>で支えていましたが、2020年には約<strong>2.1人</strong>、2050年には約<strong>1.4人</strong>で支えることになると予測されています。</p>
+    </div>
+
+    <div class="jinkow-bar">
+      <div class="jb-title">📊 高齢化の進行（高齢者1人に対する生産年齢人口）</div>
+      <div class="jb-row">
+        <div class="jb-label">1960年</div>
+        <div class="jb-bar" style="width:85%;background:#1d4ed8;">11.2人</div>
+      </div>
+      <div class="jb-row">
+        <div class="jb-label">1990年</div>
+        <div class="jb-bar" style="width:55%;background:#0369a1;">5.8人</div>
+      </div>
+      <div class="jb-row">
+        <div class="jb-label">2020年</div>
+        <div class="jb-bar" style="width:20%;background:#d97706;">2.1人</div>
+      </div>
+      <div class="jb-row">
+        <div class="jb-label">2050年<small>（予測）</small></div>
+        <div class="jb-bar" style="width:14%;background:#dc2626;">1.4人</div>
+      </div>
+      <div style="font-size:.78em;color:#64748b;margin-top:6px;">※少ない人数で多くの高齢者を支えることになり、一人あたりの負担が増大します。</div>
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ ポイント</span>
+      <ul>
+        <li><strong>少子高齢化</strong>：出生率の低下＋平均寿命の伸び</li>
+        <li>影響：<strong>生産年齢人口</strong>の減少・社会保障費の増大・現役世代の<strong>負担増</strong></li>
+        <li>対策：<strong>介護保険制度</strong>（40歳以上加入）・後期高齢者医療制度（75歳以上）</li>
+        <li>1960年：高齢者1人を<strong>11.2人</strong>で支える → 2050年：<strong>1.4人</strong>で支える（予測）</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ranking"><h3>🏆 ベストタイム</h3><ul id="ranking-u2" class="ranking-list"></ul></div>
+  <div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト②（全4問）</div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問5</span>出生率の低下と平均寿命の伸びにより進む、子どもが少なく高齢者が多い社会現象を何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">過疎化</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">都市化</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">少子高齢化</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">国際化</span></button>
+      </div>
+      <div class="mt-exp">正解はウの少子高齢化です。出生率の低下（少子化）と平均寿命の伸び（高齢化）が同時に進行しています。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問6</span>少子高齢化が進んだときの影響として正しいものはどれか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">社会保障費が減少し、財政が好転する</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">生産年齢人口が増加し、労働力が豊富になる</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">生産年齢人口が減少し、社会保障費が増大して現役世代の負担が増える</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">高齢者の数が減り、医療費が節約できる</span></button>
+      </div>
+      <div class="mt-exp">正解はウです。少子高齢化が進むと、働く世代（生産年齢人口）が減り、医療費・年金などの社会保障費が増大し、現役世代一人あたりの負担が重くなります。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問7</span>介護が必要な高齢者を社会全体で支えるために設けられた、40歳以上が加入する制度を何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">医療保険制度</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">後期高齢者医療制度</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">介護保険制度</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">年金保険制度</span></button>
+      </div>
+      <div class="mt-exp">正解はウの介護保険制度です。40歳以上が加入し、介護が必要になったときに給付を受けられます。後期高齢者医療制度は75歳以上を対象とした医療保険です。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問8</span>少子高齢化が進み、今後の社会保障費はどうなると考えられるか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">減少する</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">変わらない</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">増大し、保険料を支払う世代の負担が大きくなる</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">高齢者が増えるので自然に解決される</span></button>
+      </div>
+      <div class="mt-exp">正解はウです。高齢者が増えて医療費・年金が増大する一方、保険料を支払う現役世代は減るため、一人あたりの負担が大きくなります。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-2"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<!-- ユニット3: 公害・環境保全・循環型社会 -->
+<div class="unit">
+  <div class="unit-title"><span class="num">3</span>公害・環境保全・循環型社会</div>
+  <div class="stage challenge" data-ch-id="u3" data-target="#l21-u3">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― タップして選び、空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+    <div class="read-box" id="l21-u3">
+      <p>1950〜70年代の高度経済成長期、企業の生産活動により各地で<span class="kw-blank" data-a="公害">公害</span>が発生しました。特に被害が大きかった4つの公害病を<span class="kw-blank" data-a="四大公害病">四大公害病</span>といいます。</p>
+      <p>公害問題への対応として、1993年に<span class="kw-blank" data-a="環境基本法">環境基本法</span>が制定されました。また各地で住民が公害反対を訴える<span class="kw" data-tip="地域の住民が公害反対などのために行う社会運動。">住民運動</span>が展開されました。</p>
+      <p>大量生産・大量消費・大量廃棄の社会から、資源を繰り返し使う<span class="kw-blank" data-a="循環型社会">循環型社会</span>への転換が求められています。廃棄物を減らす「<span class="kw-blank" data-a="リデュース">リデュース</span>」・再使用する「<span class="kw" data-tip="使用済み製品をそのまま再び使うこと。リユース。">リユース</span>」・再生利用する「<span class="kw" data-tip="廃棄物を原材料として再生利用すること。リサイクル。">リサイクル</span>」の3R（スリーアール）が推進されています。</p>
+    </div>
+
+    <table class="kogai-table">
+      <tr><th>病名</th><th>被害地域</th><th>原因</th></tr>
+      <tr><td class="row-label">水俣病<br><small>（1969年提訴）</small></td><td>熊本県・鹿児島県<br>八代海沿岸</td><td>水質汚濁<br><small>（有機水銀）</small></td></tr>
+      <tr><td class="row-label">新潟水俣病<br><small>（1967年提訴）</small></td><td>新潟県<br>阿賀野川流域</td><td>水質汚濁<br><small>（有機水銀）</small></td></tr>
+      <tr><td class="row-label">イタイイタイ病<br><small>（1968年提訴）</small></td><td>富山県<br>神通川流域</td><td>水質汚濁<br><small>（カドミウム）</small></td></tr>
+      <tr><td class="row-label">四日市ぜんそく<br><small>（1967年提訴）</small></td><td>三重県<br>四日市市</td><td>大気汚染<br><small>（亜硫酸ガス）</small></td></tr>
+    </table>
+
+    <div class="note-box">
+      📌 <strong>3R（スリーアール）</strong><br>
+      <strong>リデュース</strong>（Reduce）：ごみの発生を抑制する<br>
+      <strong>リユース</strong>（Reuse）：使用済み製品をそのまま再び使う<br>
+      <strong>リサイクル</strong>（Recycle）：廃棄物を原材料として再生利用する
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ ポイント</span>
+      <ul>
+        <li><strong>四大公害病</strong>：水俣病（熊本）・新潟水俣病・イタイイタイ病（富山）・四日市ぜんそく（三重）</li>
+        <li>水俣病・新潟水俣病→<strong>水質汚濁（有機水銀）</strong>、イタイイタイ病→<strong>カドミウム</strong>、四日市→<strong>大気汚染</strong></li>
+        <li><strong>環境基本法</strong>（1993年）：環境保全の基本方針</li>
+        <li><strong>循環型社会</strong>：大量廃棄社会からの転換。<strong>3R</strong>（リデュース・リユース・リサイクル）を推進</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ranking"><h3>🏆 ベストタイム</h3><ul id="ranking-u3" class="ranking-list"></ul></div>
+  <div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト③（全4問）</div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問9</span>四大公害病の被害地域と原因の組み合わせとして正しいものはどれか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">水俣病：富山県・カドミウムによる水質汚濁</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">イタイイタイ病：三重県・大気汚染</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">水俣病：熊本県・有機水銀による水質汚濁</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">四日市ぜんそく：新潟県・水質汚濁</span></button>
+      </div>
+      <div class="mt-exp">正解はウです。水俣病は熊本県（八代海沿岸）で有機水銀による水質汚濁が原因です。イタイイタイ病は富山県・カドミウム、四日市ぜんそくは三重県・大気汚染です。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問10</span>1993年に制定された、環境保全の基本方針を定めた法律を何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">環境保護法</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">公害対策基本法</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">環境基本法</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">循環型社会形成推進基本法</span></button>
+      </div>
+      <div class="mt-exp">正解はウの環境基本法（1993年）です。騒音・ごみ問題など生活公害が深刻化する中で制定されました。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問11</span>大量生産・大量消費・大量廃棄の社会から資源を繰り返し使う社会への転換を何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">持続可能な社会</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">イ</span><span class="ct">循環型社会</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">低炭素社会</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">情報化社会</span></button>
+      </div>
+      <div class="mt-exp">正解はイの循環型社会です。廃棄物を出来る限り少なくし、資源を繰り返し利用する社会のことです。3R（リデュース・リユース・リサイクル）が推進されています。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問12</span>3R（スリーアール）のうち「ごみの発生量そのものを減らすこと」を何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">リサイクル</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">リユース</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">リデュース</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">リニューアル</span></button>
+      </div>
+      <div class="mt-exp">正解はウのリデュース（Reduce）です。リユースは「再使用」、リサイクルは「再生利用」です。3つをまとめて3R（スリーアール）といいます。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-3"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<div class="lesson-end">
+  <div class="end-title">🎉 L21 完了！次に進もう</div>
+  <div class="links">
+    <a href="c01l21_practice.html" class="main-link">📝 練習問題へ</a>
+    <a href="c01l22.html" class="sub-link">▶ L22へ</a>
+    <a href="civics_index.html" class="sub-link">📋 単元表へ</a>
+  </div>
+</div>
+<nav class="pagenav">
+  <a href="c01l20.html"><span class="label">◀ L20</span><span class="title">株式会社・労働</span></a>
+  <a href="c01l21_practice.html" class="next"><span class="label">NEXT ▶</span><span class="title">練習問題</span></a>
+</nav>
+</main></div>
+
+<div class="fail-toast" id="fail-toast"></div>
+<div class="hanafubuki-overlay" id="hanafubuki"></div>
+<div class="pass-overlay" id="pass-overlay">
+  <div class="pass-dialog">
+    <div class="pass-emoji">🌸</div><h2>合　格！</h2>
+    <div class="pass-time" id="pass-time-display"></div>
+    <p id="pass-msg">全問正解！すばらしい！</p>
+    <button class="btn" onclick="closePass()">つぎへ進む</button>
+  </div>
+</div>
+<script>
+const RANKING_MAX=5;
+document.querySelectorAll('.stage.challenge').forEach(function(stage){
+  var sel=null,tmr=null,t0=0;
+  var cid=stage.dataset.chId,tsel=stage.dataset.target;
+  var wbEl=stage.querySelector('.wb-words'),telEl=stage.querySelector('.challenge-timer');
+  var bS=stage.querySelector('.ch-btn.start'),bJ=stage.querySelector('.ch-btn.judge');
+  var bE=stage.querySelector('.ch-btn.example'),bR=stage.querySelector('.ch-btn.reset'),bC=stage.querySelector('.ch-btn.cancel');
+  var rb=document.querySelector(tsel);
+  if(!rb)return;
+  function getBlanks(){return rb.querySelectorAll('.kw-blank');}
+  function getAnss(){return Array.from(getBlanks()).map(function(b){return b.dataset.a;});}
+  function stopTmr(){if(tmr){clearInterval(tmr);tmr=null;}}
+  function pickW(btn){stage.querySelectorAll('.wb-word').forEach(function(w){w.classList.remove('selected-word');});if(sel===btn){sel=null;return;}btn.classList.add('selected-word');sel=btn;}
+  function fillB(b){
+    if(!sel)return;
+    var prev=b.dataset.filled;
+    if(prev){stage.querySelectorAll('.wb-word').forEach(function(w){if(w.textContent===prev&&w.classList.contains('used'))w.classList.remove('used');});}
+    b.textContent=sel.textContent;b.dataset.filled=sel.textContent;
+    b.classList.add('selected');b.classList.remove('correct-blink','wrong-blink');
+    sel.classList.add('used');sel.classList.remove('selected-word');sel=null;
+  }
+  function endCh(ok){
+    stopTmr();stage.classList.remove('challenge-active');
+    if(bS)bS.style.display='';if(bJ)bJ.style.display='none';if(bE)bE.style.display='none';if(bR)bR.style.display='none';if(bC)bC.style.display='none';if(telEl)telEl.style.display='none';
+    if(!ok){var ans=getAnss();getBlanks().forEach(function(b,i){b.textContent=ans[i];});}
+  }
+  if(bS)bS.addEventListener('click',function(){
+    sel=null;stage.classList.add('challenge-active');
+    var ans=getAnss();
+    getBlanks().forEach(function(b){b.textContent='　　';b.classList.remove('selected','correct-blink','wrong-blink');b.dataset.filled='';});
+    var ws=chShuffle(Array.from(new Set(ans)));wbEl.innerHTML='';
+    ws.forEach(function(w){var btn=document.createElement('button');btn.className='wb-word';btn.textContent=w;btn.addEventListener('click',function(){pickW(btn);});wbEl.appendChild(btn);});
+    if(bS)bS.style.display='none';if(bJ)bJ.style.display='';if(bE)bE.style.display='';if(bR)bR.style.display='';if(bC)bC.style.display='';if(telEl)telEl.style.display='';
+    t0=Date.now();stopTmr();tmr=setInterval(function(){if(telEl)telEl.textContent=chFmt(Date.now()-t0);},100);
+    getBlanks().forEach(function(b){var f=b.cloneNode(true);b.parentNode.replaceChild(f,b);f.textContent='　　';f.dataset.filled='';f.classList.remove('selected','correct-blink','wrong-blink');f.addEventListener('click',function(){fillB(f);});});
+  });
+  if(bJ)bJ.addEventListener('click',function(){
+    var ans=getAnss();var ok=true;
+    getBlanks().forEach(function(b,i){
+      if(b.dataset.filled===ans[i]){b.classList.add('correct-blink');b.classList.remove('wrong-blink','selected');}
+      else{b.classList.add('wrong-blink');b.classList.remove('correct-blink','selected');ok=false;
+        var w=b.dataset.filled;
+        if(w){stage.querySelectorAll('.wb-word').forEach(function(bw){if(bw.textContent===w&&bw.classList.contains('used'))bw.classList.remove('used','selected-word');});b.textContent='　　';b.dataset.filled='';}
+      }
+    });
+    if(ok){stopTmr();var ms=Date.now()-t0;chSaveR(cid,ms);chShowR(cid);endCh(true);chShowPassC(chFmt(ms));}
+    else{chShowFT('まだ間違いがあります！');}
+  });
+  if(bE)bE.addEventListener('click',function(){stopTmr();var ans=getAnss();getBlanks().forEach(function(b,i){b.textContent=ans[i];b.dataset.filled=ans[i];b.classList.remove('selected','wrong-blink');b.classList.add('correct-blink');});stage.querySelectorAll('.wb-word').forEach(function(w){w.classList.add('used');});});
+  if(bR)bR.addEventListener('click',function(){stopTmr();endCh(false);setTimeout(function(){if(bS)bS.click();},80);});
+  if(bC)bC.addEventListener('click',function(){endCh(false);});
+});
+function chSaveR(id,ms){var k='gcr_l21_'+id;var a=JSON.parse(localStorage.getItem(k)||'[]');a.push(ms);a.sort(function(x,y){return x-y;});a=a.slice(0,RANKING_MAX);localStorage.setItem(k,JSON.stringify(a));}
+function chShowR(id){var k='gcr_l21_'+id;var a=JSON.parse(localStorage.getItem(k)||'[]');var ul=document.getElementById('ranking-'+id);if(ul)ul.innerHTML=a.map(function(ms,i){return '<li>'+(i+1)+'位：'+chFmt(ms)+'</li>';}).join('')||'<li>まだ記録がありません</li>';}
+function chFmt(ms){var s=Math.floor(ms/1000),d=Math.floor((ms%1000)/100);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'.'+d;}
+function chShowPassC(t){var el=document.getElementById('pass-time-display');if(el)el.textContent='⏱ '+t;showPass('チャレンジ完了！');}
+function chShowFT(msg){var t=document.getElementById('fail-toast');if(t){t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2500);}}
+function chShuffle(arr){for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;}return arr;}
+document.querySelectorAll('.minitest').forEach(function(mt){
+  var exp=mt.querySelector('.mt-exp');
+  var btns=mt.querySelectorAll('.mt-c');
+  btns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(btn.disabled)return;
+      btns.forEach(function(b){b.disabled=true;});
+      var ok=btn.dataset.correct==='true';
+      if(ok){btn.classList.add('correct');if(exp){exp.classList.add('show','ok');}miniHanafubuki();}
+      else{btn.classList.add('wrong');if(exp){exp.classList.add('show','ng');}btns.forEach(function(b){if(b.dataset.correct==='true')b.classList.add('correct');});}
+      checkBlockResult(mt.closest('.minitest-block'));
+    });
+  });
+});
+function checkBlockResult(block){
+  var tests=block.querySelectorAll('.minitest');
+  var resultEl=block.querySelector('.mt-block-result');
+  var correct=0,answered=0;
+  tests.forEach(function(t){var c=t.querySelector('.mt-c.correct,.mt-c.wrong');if(!c)return;answered++;if(c.classList.contains('correct'))correct++;});
+  if(answered<tests.length)return;
+  if(correct===tests.length){resultEl.innerHTML='🎉 全問正解！';resultEl.style.color='var(--success)';checkAllDone();}
+  else{resultEl.innerHTML=correct+'/'+tests.length+'問 正解。';resultEl.style.color='var(--danger)';}
+}
+function checkAllDone(){
+  var blocks=document.querySelectorAll('.minitest-block');var allDone=true;
+  blocks.forEach(function(b){var res=b.querySelector('.mt-block-result');if(!res||res.textContent.indexOf('全問正解')<0)allDone=false;});
+  if(allDone){launchFireworks();setTimeout(function(){showPass('全ミニテスト完了！');},600);}
+}
+function resetBlock(btn){
+  var block=btn.closest('.minitest-block');
+  block.querySelectorAll('.mt-c').forEach(function(b){b.classList.remove('correct','wrong');b.disabled=false;});
+  block.querySelectorAll('.mt-exp').forEach(function(e){e.classList.remove('show','ok','ng');});
+  var r=block.querySelector('.mt-block-result');if(r){r.innerHTML='';r.style.color='';}
+}
+function launchFireworks(){
+  var fwEl=document.getElementById('fireworks-overlay');
+  if(!fwEl){fwEl=document.createElement('div');fwEl.id='fireworks-overlay';fwEl.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden;';document.body.appendChild(fwEl);}
+  fwEl.innerHTML='';
+  var colors=['#f59e0b','#ef4444','#3b82f6','#10b981','#8b5cf6','#f97316','#ec4899','#facc15','#fff'];
+  for(var b=0;b<12;b++){
+    (function(b){setTimeout(function(){
+      var cx=15+Math.random()*70,cy=10+Math.random()*60;
+      var cnt=22+Math.floor(Math.random()*18);
+      var c1=colors[Math.floor(Math.random()*colors.length)];
+      var c2=colors[Math.floor(Math.random()*colors.length)];
+      for(var i=0;i<cnt;i++){
+        var angle=(360/cnt)*i+Math.random()*10;
+        var dist=60+Math.random()*90;
+        var rad=angle*Math.PI/180;
+        var p=document.createElement('div');
+        p.style.cssText='position:absolute;border-radius:50%;animation:fw-fly linear forwards;left:'+cx+'vw;top:'+cy+'vh;width:'+(3+Math.random()*5)+'px;height:'+(3+Math.random()*5)+'px;background:'+(i%2===0?c1:c2)+';--fx:'+(Math.cos(rad)*dist)+'px;--fy:'+(Math.sin(rad)*dist)+'px;animation-duration:'+(0.6+Math.random()*0.7)+'s;';
+        fwEl.appendChild(p);
+      }
+    },b*180);})(b);
+  }
+  setTimeout(function(){if(fwEl)fwEl.innerHTML='';},4500);
+}
+function miniHanafubuki(){
+  var c=document.getElementById('hanafubuki');
+  var p=['🌸','🏦','💹','✨','⭐','🎊','🎉','💮','🌷','🏆'];
+  for(var i=0;i<28;i++){
+    var el=document.createElement('div');el.className='petal';
+    el.textContent=p[Math.floor(Math.random()*p.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(1.2+Math.random()*1.5)+'s';
+    el.style.animationDelay=(Math.random()*0.6)+'s';
+    el.style.fontSize=(.8+Math.random()*1.0)+'em';
+    c.appendChild(el);
+  }
+  setTimeout(function(){Array.from(c.children).slice(0,28).forEach(function(el){el.remove();});},3000);
+}
+function showPass(msg){launchHanafubuki();document.getElementById('pass-msg').textContent=msg;document.getElementById('pass-overlay').classList.add('show');}
+function closePass(){document.getElementById('pass-overlay').classList.remove('show');}
+function launchHanafubuki(){
+  var c=document.getElementById('hanafubuki');c.innerHTML='';
+  var p=['🌸','🏦','💹','✨','⭐','🎊','🎉','💮','🌷','🎀','🏆','💰'];
+  for(var i=0;i<65;i++){
+    var el=document.createElement('div');el.className='petal';
+    el.textContent=p[Math.floor(Math.random()*p.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(2+Math.random()*2.5)+'s';
+    el.style.animationDelay=(Math.random()*1.5)+'s';
+    el.style.fontSize=(.9+Math.random()*1.2)+'em';
+    c.appendChild(el);
+  }
+  setTimeout(function(){c.innerHTML='';},5500);
+}
+document.querySelectorAll('.kw[data-tip]').forEach(function(kw){
+  kw.setAttribute('tabindex','0');
+  kw.addEventListener('touchstart',function(e){e.preventDefault();kw.focus();},{passive:false});
+});
+chShowR('u1');chShowR('u2');chShowR('u3');
+</script>
+</body>
+</html>

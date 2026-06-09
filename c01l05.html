@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L5 多文化社会 | GAMBA公民</title>
+<style>
+:root{
+  --primary:#1d4ed8;--primary-light:#dbeafe;--primary-mid:#3b82f6;
+  --accent:#f59e0b;--accent-light:#fef3c7;
+  --success:#16a34a;--success-light:#dcfce7;
+  --danger:#dc2626;--danger-light:#fee2e2;
+  --bg:#f0f4ff;--card:#fff;--border:#bfdbfe;
+  --text:#1e293b;--text-sub:#64748b;
+  --radius:12px;--shadow:0 2px 12px rgba(29,78,216,.10);
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+*::before,*::after{ box-sizing:inherit; }
+body{font-family:'BIZ UDPGothic','BIZ UDP Gothic','Meiryo',sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:15px;padding-bottom:80px;}
+
+.topnav{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.82em;font-weight:700;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(29,78,216,.3);}
+.topnav .brand{opacity:.95;}.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;transition:.15s;}.topnav a:hover{color:#fff;}
+
+.hero{background:linear-gradient(135deg,#065f46 0%,#059669 50%,#0891b2 100%);color:#fff;padding:24px 18px 20px;position:relative;overflow:hidden;}
+.hero::before{content:'🌍';position:absolute;right:16px;top:12px;font-size:4.5em;opacity:.13;line-height:1;transform:rotate(-8deg);pointer-events:none;}
+.crumb{font-size:.75em;opacity:.75;margin-bottom:6px;}
+.hero h1{font-size:clamp(1.25em,5vw,1.7em);font-weight:700;margin-bottom:6px;}
+.hero .sub{font-size:.83em;opacity:.88;line-height:1.6;}
+.hero .badges{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;}
+.hero .badge{display:inline-block;padding:3px 10px;border-radius:50px;font-size:.72em;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);}
+
+.wrap{max-width:720px;margin:0 auto;padding:0 12px;}
+
+.unit{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);margin:16px 0;box-shadow:var(--shadow);}
+.unit-title{background:linear-gradient(135deg,#065f46,#059669);color:#fff;padding:10px 16px;font-size:.9em;font-weight:700;display:flex;align-items:center;gap:8px;border-radius:var(--radius) var(--radius) 0 0;}
+.unit-title .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.25);font-size:.85em;font-weight:700;flex-shrink:0;}
+
+.stage{padding:16px 16px 4px;}
+.stage-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.stage-label{font-size:.78em;font-weight:700;padding:3px 10px;border-radius:50px;background:var(--primary-light);color:var(--primary);}
+.stage-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+
+.audio-btn{font-family:inherit;background:var(--accent-light);border:1.5px solid var(--accent);color:#92400e;padding:5px 12px;border-radius:50px;font-size:.78em;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all .15s;}
+.audio-btn:hover{background:#fde68a;}.audio-btn.playing{background:#fcd34d;}
+
+.ch-btn{font-family:inherit;padding:5px 12px;border-radius:50px;font-size:.78em;font-weight:700;cursor:pointer;transition:all .15s;border:1.5px solid;}
+.ch-btn.start{background:#eff6ff;border-color:var(--primary);color:var(--primary);}
+.ch-btn.start:hover{background:var(--primary);color:#fff;}
+.ch-btn.judge{background:#dcfce7;border-color:var(--success);color:var(--success);}
+.ch-btn.judge:hover{background:var(--success);color:#fff;}
+.ch-btn.example{background:#fef3c7;border-color:var(--accent);color:#92400e;}
+.ch-btn.reset{background:#f1f5f9;border-color:#94a3b8;color:#64748b;}
+.ch-btn.cancel{background:#fee2e2;border-color:var(--danger);color:var(--danger);}
+.challenge-timer{font-size:.82em;font-weight:700;color:var(--danger);min-width:48px;text-align:center;}
+
+.word-bank-inline{display:none;background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px solid var(--accent);border-radius:10px;padding:12px 14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(245,158,11,.2);}
+.challenge-active .word-bank-inline{display:block;animation:fadeIn .2s ease;}
+.wb-title{font-size:.8em;font-weight:700;color:#92400e;margin-bottom:10px;}
+.wb-words{display:flex;gap:8px;flex-wrap:wrap;}
+.wb-word{font-family:inherit;padding:6px 16px;border-radius:50px;border:2px solid var(--accent);background:#fff;font-size:.88em;font-weight:700;color:#92400e;cursor:pointer;transition:all .15s;box-shadow:0 1px 4px rgba(245,158,11,.15);}
+.wb-word:hover{background:var(--accent);color:#fff;transform:translateY(-1px);}
+.wb-word.used{opacity:.3;pointer-events:none;text-decoration:line-through;}
+.wb-word.selected-word{background:var(--accent);color:#fff;box-shadow:0 0 0 3px #fbbf24;transform:translateY(-1px);}
+
+.read-box{background:#f8faff;border:1px solid #c7d7fd;border-radius:10px;padding:14px 16px;margin-bottom:12px;font-size:.92em;line-height:1.85;}
+.read-box p{margin-bottom:.9em;}.read-box p:last-child{margin-bottom:0;}
+
+.kw{color:var(--primary);font-weight:700;border-bottom:2px solid var(--primary-mid);cursor:pointer;position:relative;white-space:nowrap;}
+.kw[data-tip]:hover::after,.kw[data-tip]:focus::after,
+.challenge-active .kw[data-tip]:hover::after,.challenge-active .kw[data-tip]:focus::after{
+  content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);
+  transform:translateX(-50%);background:#065f46;color:#fff;
+  font-size:.76em;font-weight:400;line-height:1.5;padding:6px 10px;border-radius:8px;
+  width:max-content;max-width:240px;white-space:normal;
+  box-shadow:0 4px 16px rgba(6,95,70,.3);z-index:300;pointer-events:none;
+  animation:fadeUp .15s ease;
+}
+.kw[data-tip]:hover::before,.kw[data-tip]:focus::before,
+.challenge-active .kw[data-tip]:hover::before,.challenge-active .kw[data-tip]:focus::before{
+  content:'';position:absolute;left:50%;bottom:calc(100% + 1px);
+  transform:translateX(-50%);border:5px solid transparent;
+  border-top-color:#065f46;z-index:301;pointer-events:none;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateX(-50%) translateY(4px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+
+.kw-blank{display:inline-block;min-width:4em;padding:1px 6px;border-radius:4px;border-bottom:2px solid var(--primary-mid);color:var(--primary);font-weight:700;cursor:default;transition:background .2s;}
+.challenge-active .kw-blank,
+.challenge-active .kw[data-a]{background:#e0e7ff;color:transparent;border:2px dashed var(--primary-mid);border-radius:6px;cursor:pointer;min-width:5em;text-align:center;display:inline-block;padding:1px 6px;}
+.challenge-active .kw-blank:hover,
+.challenge-active .kw[data-a]:hover{background:#c7d2fe;}
+.challenge-active .kw-blank.selected,
+.challenge-active .kw[data-a].selected{background:#fef9c3;color:var(--text);border-color:var(--accent);}
+.challenge-active .kw-blank.correct-blink,
+.challenge-active .kw[data-a].correct-blink{background:#dcfce7;color:var(--success);border-color:var(--success);}
+.challenge-active .kw-blank.wrong-blink,
+.challenge-active .kw[data-a].wrong-blink{background:#fee2e2;color:var(--danger);border-color:var(--danger);}
+.challenge-active .kw[data-a]{border-bottom:none;}
+
+/* 比較ボックス */
+.compare-box{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+.compare-card{border-radius:10px;padding:12px 14px;font-size:.84em;line-height:1.65;}
+.compare-card .cc-title{font-size:.82em;font-weight:700;display:block;margin-bottom:6px;}
+.cc-a{background:#ecfdf5;border:1.5px solid #6ee7b7;}
+.cc-a .cc-title{color:#065f46;}
+.cc-b{background:#eff6ff;border:1.5px solid #93c5fd;}
+.cc-b .cc-title{color:#1e40af;}
+@media(max-width:480px){.compare-box{grid-template-columns:1fr;}}
+
+.point-box{background:linear-gradient(135deg,#ecfdf5,#fef9c3);border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin-bottom:14px;}
+.point-box .label{font-size:.8em;font-weight:700;color:#92400e;display:block;margin-bottom:6px;}
+.point-box ul{padding-left:0;list-style:none;}
+.point-box li{font-size:.88em;line-height:1.65;color:var(--text);padding:3px 0 3px 18px;position:relative;}
+.point-box li::before{content:'✦';position:absolute;left:0;color:var(--accent);font-size:.75em;top:5px;}
+
+.warn-box{background:#fff7ed;border:1.5px solid #fed7aa;border-radius:10px;padding:11px 14px;margin-bottom:12px;font-size:.84em;line-height:1.7;color:#7c2d12;}
+.warn-box .warn-title{font-weight:700;color:#c2410c;display:block;margin-bottom:4px;}
+
+.ranking{padding:8px 16px 12px;border-top:1px solid var(--border);}
+.ranking h3{font-size:.82em;font-weight:700;color:var(--primary);margin-bottom:6px;}
+.ranking-list{list-style:none;font-size:.8em;color:var(--text-sub);}
+.ranking-list li{padding:2px 0;}
+
+.minitest-block{border-top:1.5px solid var(--border);padding:14px 16px;background:#fafbff;}
+.mt-block-title{font-size:.82em;font-weight:700;color:var(--primary);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.minitest{background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.mt-stem{font-size:.88em;line-height:1.7;margin-bottom:8px;}
+.mt-num{font-weight:700;color:var(--primary);background:var(--primary-light);padding:1px 7px;border-radius:5px;margin-right:6px;font-size:.85em;}
+.mt-choices{display:flex;gap:6px;flex-wrap:wrap;}
+.mt-c{font-family:inherit;padding:6px 18px;border-radius:8px;border:2px solid var(--border);background:#fff;font-size:.88em;font-weight:700;color:var(--text-sub);cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;}
+.mt-c:hover{border-color:var(--primary-mid);color:var(--primary);}
+.mt-c.correct{background:var(--success-light);border-color:var(--success);color:var(--success);}
+.mt-c.wrong{background:var(--danger-light);border-color:var(--danger);color:var(--danger);}
+.mt-c:disabled{cursor:not-allowed;}
+.mt-exp{display:none;margin-top:8px;padding:8px 12px;background:#f0fdf4;border-left:3px solid var(--success);border-radius:0 8px 8px 0;font-size:.84em;line-height:1.65;}
+.mt-exp.show{display:block;animation:fadeIn .2s ease;}
+.mt-exp.wrong-exp{background:var(--danger-light);border-left-color:var(--danger);}
+.mt-block-result{text-align:center;font-size:.9em;font-weight:700;padding:8px;color:var(--text-sub);min-height:28px;}
+.mt-block-reset{font-family:inherit;background:#f1f5f9;border:1.5px solid #cbd5e1;color:#64748b;padding:5px 16px;border-radius:50px;cursor:pointer;font-size:.78em;margin-top:4px;}
+.mt-block-reset:hover{background:#e2e8f0;}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+
+.pagenav{display:flex;gap:8px;padding:16px 12px 0;max-width:720px;margin:0 auto;}
+.pagenav a{flex:1;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:12px 14px;text-decoration:none;color:var(--text);transition:all .15s;display:block;}
+.pagenav a:hover{border-color:var(--primary-mid);box-shadow:var(--shadow);}
+.pagenav a.next{text-align:right;border-color:var(--primary);background:var(--primary-light);}
+.pagenav a .label{display:block;font-size:.72em;color:var(--text-sub);margin-bottom:2px;}
+.pagenav a .title{display:block;font-size:.88em;font-weight:700;color:var(--primary);}
+
+.lesson-end{background:var(--card);border:2px solid var(--accent);border-radius:var(--radius);padding:16px;margin:16px 0;text-align:center;}
+.lesson-end .end-title{font-size:.92em;font-weight:700;color:#92400e;margin-bottom:12px;}
+.lesson-end .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.lesson-end .links a{text-decoration:none;padding:8px 16px;border-radius:8px;font-size:.82em;font-weight:700;transition:.15s;border:1.5px solid;}
+.lesson-end .links a.main-link{background:var(--primary);color:#fff;border-color:var(--primary);}
+.lesson-end .links a.main-link:hover{background:#1e40af;}
+.lesson-end .links a.sub-link{background:#fff;color:var(--primary);border-color:var(--primary-mid);}
+.lesson-end .links a.sub-link:hover{background:var(--primary-light);}
+
+.hanafubuki-overlay{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;}
+.petal{position:absolute;top:-20px;animation:fall linear forwards;opacity:.9;}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);}80%{opacity:.9;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+
+.pass-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s;}
+.pass-overlay.show{opacity:1;pointer-events:all;}
+.pass-dialog{background:#fff;border-radius:20px;padding:32px 28px;text-align:center;max-width:320px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,.25);transform:scale(.85);transition:transform .3s;}
+.pass-overlay.show .pass-dialog{transform:scale(1);}
+.pass-emoji{font-size:3em;margin-bottom:8px;}
+.pass-dialog h2{font-size:1.6em;font-weight:700;color:var(--success);margin-bottom:6px;}
+.pass-dialog p{font-size:.9em;color:var(--text-sub);margin-bottom:14px;}
+.pass-time{font-size:1.4em;font-weight:700;color:var(--primary);margin-bottom:8px;}
+.pass-dialog .btn{font-family:inherit;padding:10px 24px;border-radius:50px;font-size:.88em;font-weight:700;cursor:pointer;border:2px solid var(--primary);background:var(--primary);color:#fff;transition:.15s;}
+.pass-dialog .btn:hover{background:#1e40af;}
+
+.fail-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#dc2626;color:#fff;padding:10px 20px;border-radius:50px;font-size:.84em;font-weight:700;opacity:0;pointer-events:none;transition:all .3s;z-index:500;white-space:nowrap;}
+.fail-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@media(max-width:480px){.stage{padding:12px 12px 4px;}.read-box{padding:12px;}.mt-c{padding:5px 14px;font-size:.84em;}}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <span class="brand">🏛️ GAMBA 公民</span>
+  <span class="sep">|</span>
+  <a href="civics_index.html">📋 単元表</a>
+  <a href="c01l04.html">◀ L4へ</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumb">現代社会と私たちの生活 / L5</div>
+    <h1>多文化社会 <span style="font-size:.65em;opacity:.8;">★☆☆</span></h1>
+    <p class="sub">さまざまな国の人や文化が共に生きる社会のあり方を学びましょう。</p>
+    <div class="badges">
+      <span class="badge">⏱ 約5分</span>
+      <span class="badge">📖 2ユニット</span>
+      <span class="badge">✏️ ミニテスト4問</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><main>
+
+<!-- ユニット1 -->
+<div class="unit">
+  <div class="unit-title"><span class="num">1</span>多文化社会とは？</div>
+  <div class="stage challenge" data-ch-id="u1" data-target="#u1-readbox">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <button class="audio-btn" onclick="playAudio('l05_u1',this)"><span>▶</span> 音声で聞く</button>
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― 語句をタップして選び、説明文の空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+
+    <div class="read-box" id="u1-readbox">
+      <p>グローバル化が進んだことで、日本に住む外国人の数は増えています。スーパーや学校、職場など、さまざまな場面で、ちがう国の人たちといっしょに生活する機会が増えています。</p>
+      <p>このように、ひとつの国や地域で、さまざまな国の人や文化が<span class="kw" data-a="共存" data-tip="ちがう種類のものが、同じ場所や時間に一緒に存在すること。たがいを認め合って生きること。">共存</span>する社会を「<span class="kw-blank" data-a="多文化社会">多文化社会</span>」といいます。</p>
+      <p>多文化社会では、ちがう文化や価値観を持つ人たちが、おたがいを認め合い、<span class="kw" data-a="対等" data-tip="上下の差がなく、同じ立場であること。多文化共生では、どの文化も優劣なく対等に扱うことが大切。">対等</span>な関係で共に生きていくことが大切です。これを「<span class="kw-blank" data-a="多文化共生">多文化共生</span>」といいます。</p>
+      <p>日本には、中国・韓国・朝鮮・ブラジルなどから来た外国人が多く住んでいます。日本に住んでいる外国人を「<span class="kw-blank" data-a="在日外国人">在日外国人</span>」といいます。</p>
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ 覚えよう！</span>
+      <ul>
+        <li><span class="kw" data-tip="ひとつの国や地域に、さまざまな国の人や文化が共存している社会のこと。">多文化社会</span>……さまざまな国の人や文化が共存する社会</li>
+        <li><span class="kw" data-tip="異なる文化・価値観を持つ人々が、おたがいを認め合い対等な関係で共に生きること。">多文化共生</span>……ちがう文化の人々がおたがいを認め合い、対等に共に生きること</li>
+        <li><span class="kw" data-tip="日本に住んでいる外国人のこと。中国・韓国・朝鮮・ブラジルなど多くの国からの人が含まれる。">在日外国人</span>……日本に住んでいる外国人</li>
+        <li>多文化社会が進んだ背景……<span class="kw" data-tip="人・物・お金・情報が国境をこえて地球規模に広がること。L1で学習済み。">グローバル化</span>の進展</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ranking">
+    <h3>🏆 ベストタイム</h3>
+    <ul id="ranking-u1" class="ranking-list"></ul>
+  </div>
+
+  <div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト（全2問）</div>
+    <div class="minitest" data-correct="o">
+      <div class="mt-stem"><span class="mt-num">問1</span>多文化社会とは、ひとつの国や地域でさまざまな国の人や文化が共存する社会のことである。</div>
+      <div class="mt-choices">
+        <button class="mt-c" data-v="o">○</button>
+        <button class="mt-c" data-v="x">×</button>
+      </div>
+      <div class="mt-exp">○ 正解！多文化社会のキーワードは「さまざまな国の人や文化」「共存」です。</div>
+    </div>
+    <div class="minitest" data-correct="x">
+      <div class="mt-stem"><span class="mt-num">問2</span>多文化共生とは、自国の文化を優先し、外来文化を排除することで社会の秩序を守ることである。</div>
+      <div class="mt-choices">
+        <button class="mt-c" data-v="o">○</button>
+        <button class="mt-c" data-v="x">×</button>
+      </div>
+      <div class="mt-exp wrong-exp">× 多文化共生とは「ちがう文化の人々が<strong>おたがいを認め合い、対等な関係で</strong>共に生きること」です。排除ではなく、認め合いが大切です。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-1"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetMinitest(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<!-- ユニット2 -->
+<div class="unit">
+  <div class="unit-title"><span class="num">2</span>異文化理解と共生のための工夫</div>
+  <div class="stage challenge" data-ch-id="u2" data-target="#u2-readbox">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <button class="audio-btn" onclick="playAudio('l05_u2',this)"><span>▶</span> 音声で聞く</button>
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― 語句をタップして選び、説明文の空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+
+    <div class="read-box" id="u2-readbox">
+      <p>多文化共生を進めるためには、「<span class="kw-blank" data-a="異文化理解">異文化理解</span>」が大切です。自分とはちがう文化や習慣を持つ人たちのことを、<span class="kw" data-a="偏見" data-tip="正確な知識や根拠なしに、かたよった見方をすること。「あの国の人は〇〇だ」という決めつけがその例。">偏見</span>や<span class="kw" data-a="差別" data-tip="特定の人や集団を、不当に不利に扱うこと。偏見が差別につながることがある。">差別</span>をせず、しっかりと理解しようとする態度のことです。</p>
+      <p>また、多文化共生と関係して、社会をだれもが暮らしやすくするための考え方として「<span class="kw-blank" data-a="バリアフリー">バリアフリー</span>」と「<span class="kw-blank" data-a="ユニバーサルデザイン">ユニバーサルデザイン</span>」があります。</p>
+      <p>バリアフリーとは、高齢者や<span class="kw" data-a="障がい者" data-tip="身体・知的・精神などに障がいのある人のこと。バリアフリーやユニバーサルデザインはこうした方も含めてだれもが使いやすい社会づくりを目指す。">障がい者</span>の活動をさまたげる壁（バリア）を取り除くことです。</p>
+      <p>ユニバーサルデザインとは、年齢や障がいの有無にかかわらず、だれでも使いやすいように設計されたもの・しくみのことです。</p>
+    </div>
+
+    <!-- バリアフリーとユニバーサルデザインの比較 -->
+    <div class="compare-box">
+      <div class="compare-card cc-a">
+        <span class="cc-title">♿ バリアフリー</span>
+        高齢者・障がい者など<strong>特定の人</strong>のために、あるバリア（障壁）を<strong>取り除く</strong>こと<br>
+        例：車いす用スロープ・点字ブロック・エレベーター設置
+      </div>
+      <div class="compare-card cc-b">
+        <span class="cc-title">🌐 ユニバーサルデザイン</span>
+        年齢・障がいの有無にかかわらず<strong>はじめからだれでも</strong>使いやすく<strong>設計</strong>すること<br>
+        例：シャンプーのギザギザ・自動ドア・絵文字表示
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <span class="warn-title">💡 バリアフリーとユニバーサルデザインの違いのポイント</span>
+      バリアフリー＝<strong>既にある障壁を除く</strong>（後から対応）<br>
+      ユニバーサルデザイン＝<strong>最初からだれでも使えるように設計</strong>（最初から対応）
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ 覚えよう！</span>
+      <ul>
+        <li><span class="kw" data-tip="自分と異なる文化・習慣・価値観を持つ人々のことを、偏見や差別なく理解しようとする態度。">異文化理解</span>……ちがう文化・習慣を偏見なく理解しようとすること</li>
+        <li><span class="kw" data-tip="正確な知識なしにかたよった見方をすること。差別につながることがある。">偏見</span>……かたよった見方・根拠のない決めつけ</li>
+        <li><span class="kw" data-tip="特定の人や集団を不当に不利に扱うこと。偏見が原因となることが多い。">差別</span>……特定の人を不当に不利に扱うこと</li>
+        <li><span class="kw" data-tip="高齢者・障がい者の活動をさまたげる壁（バリア）を取り除くこと。後から障壁を除く考え方。">バリアフリー</span>……高齢者・障がい者の障壁（バリア）を取り除くこと</li>
+        <li><span class="kw" data-tip="年齢・障がいの有無にかかわらず、最初からだれでも使いやすいように設計すること。">ユニバーサルデザイン</span>……はじめからだれでも使いやすく設計すること</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ranking">
+    <h3>🏆 ベストタイム</h3>
+    <ul id="ranking-u2" class="ranking-list"></ul>
+  </div>
+
+  <div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト（全2問）</div>
+    <div class="minitest" data-correct="o">
+      <div class="mt-stem"><span class="mt-num">問3</span>ユニバーサルデザインとは、年齢や障がいの有無にかかわらず、はじめからだれでも使いやすいように設計することである。</div>
+      <div class="mt-choices">
+        <button class="mt-c" data-v="o">○</button>
+        <button class="mt-c" data-v="x">×</button>
+      </div>
+      <div class="mt-exp">○ 正解！「はじめから」「だれでも」がユニバーサルデザインのキーワードです。バリアフリーは「障壁を取り除く」という違いをおさえましょう。</div>
+    </div>
+    <div class="minitest" data-correct="x">
+      <div class="mt-stem"><span class="mt-num">問4</span>バリアフリーとユニバーサルデザインはまったく同じ意味である。</div>
+      <div class="mt-choices">
+        <button class="mt-c" data-v="o">○</button>
+        <button class="mt-c" data-v="x">×</button>
+      </div>
+      <div class="mt-exp wrong-exp">× バリアフリー＝「既にある障壁を取り除く」、ユニバーサルデザイン＝「最初からだれでも使えるように設計する」。目的は似ていますが、アプローチが異なります。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-2"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetMinitest(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<div class="lesson-end">
+  <div class="end-title">🎉 L5 完了！第1章はここまで！</div>
+  <div class="links">
+    <a href="c01l05_practice.html" class="main-link">📝 練習問題へ</a>
+    <a href="c01l06.html" class="sub-link">▶ L6へ（第2章）</a>
+    <a href="civics_index.html" class="sub-link">📋 単元表へ</a>
+  </div>
+</div>
+
+<nav class="pagenav">
+  <a href="c01l04.html"><span class="label">◀ L4</span><span class="title">情報化②</span></a>
+  <a href="c01l05_practice.html" class="next"><span class="label">NEXT ▶</span><span class="title">練習問題</span></a>
+</nav>
+
+</main></div>
+
+<div class="hanafubuki-overlay" id="hanafubuki"></div>
+<div class="pass-overlay" id="pass-overlay">
+  <div class="pass-dialog">
+    <div class="pass-emoji">🌸</div>
+    <h2>合　格！</h2>
+    <p id="pass-msg">よくできました！</p>
+    <div class="pass-time" id="pass-time-display"></div>
+    <button class="btn" onclick="closePass()">つぎへ進む</button>
+  </div>
+</div>
+<div class="fail-toast" id="fail-toast"></div>
+
+<script>
+const RANKING_MAX=5;
+document.querySelectorAll('.stage.challenge').forEach(stage=>{
+  let mySelectedWord=null,myTimer=null,myStart=0;
+  const chId=stage.dataset.chId,targetSel=stage.dataset.target;
+  const wbWords=stage.querySelector('.wb-words');
+  const timerEl=stage.querySelector('.challenge-timer');
+  const btnStart=stage.querySelector('.ch-btn.start');
+  const btnJudge=stage.querySelector('.ch-btn.judge');
+  const btnExample=stage.querySelector('.ch-btn.example');
+  const btnReset=stage.querySelector('.ch-btn.reset');
+  const btnCancel=stage.querySelector('.ch-btn.cancel');
+  const readBox=document.querySelector(targetSel)||stage.querySelector('.read-box');
+  const blanks=readBox.querySelectorAll('.kw-blank, .kw[data-a]');
+  const answers=Array.from(blanks).map(b=>b.dataset.a);
+
+  function stopMyTimer(){if(myTimer){clearInterval(myTimer);myTimer=null;}}
+  function selectWord(btn){
+    stage.querySelectorAll('.wb-word').forEach(w=>w.classList.remove('selected-word'));
+    if(mySelectedWord===btn){mySelectedWord=null;return;}
+    btn.classList.add('selected-word');mySelectedWord=btn;
+  }
+  function fillBlank(blank){
+    if(!mySelectedWord)return;
+    const prev=blank.dataset.filled;
+    if(prev){
+      stage.querySelectorAll('.wb-word').forEach(w=>{
+        if(w.textContent===prev&&w.classList.contains('used'))w.classList.remove('used');
+      });
+    }
+    blank.textContent=mySelectedWord.textContent;
+    blank.dataset.filled=mySelectedWord.textContent;
+    blank.classList.add('selected');
+    blank.classList.remove('correct-blink','wrong-blink');
+    mySelectedWord.classList.add('used');
+    mySelectedWord.classList.remove('selected-word');
+    mySelectedWord=null;
+  }
+  function endChallenge(success){
+    stopMyTimer();
+    stage.classList.remove('challenge-active');
+    btnStart.style.display='';btnJudge.style.display='none';
+    btnExample.style.display='none';btnReset.style.display='none';
+    btnCancel.style.display='none';timerEl.style.display='none';
+    if(!success){
+      const cb=readBox.querySelectorAll('.kw-blank, .kw[data-a]');
+      cb.forEach((b,i)=>{b.textContent=answers[i];});
+    }
+  }
+
+  btnStart.addEventListener('click',()=>{
+    mySelectedWord=null;
+    stage.classList.add('challenge-active');
+    const cb=readBox.querySelectorAll('.kw-blank, .kw[data-a]');
+    cb.forEach(b=>{b.textContent='　　　';b.classList.remove('selected','correct-blink','wrong-blink');b.dataset.filled='';});
+    const words=shuffle([...answers]);
+    wbWords.innerHTML='';
+    words.forEach(w=>{
+      const btn=document.createElement('button');
+      btn.className='wb-word';btn.textContent=w;
+      btn.addEventListener('click',()=>selectWord(btn));
+      wbWords.appendChild(btn);
+    });
+    btnStart.style.display='none';btnJudge.style.display='';
+    btnExample.style.display='';btnReset.style.display='';
+    btnCancel.style.display='';timerEl.style.display='';
+    myStart=Date.now();stopMyTimer();
+    myTimer=setInterval(()=>{timerEl.textContent=formatTime(Date.now()-myStart);},100);
+    const freshBlanks=readBox.querySelectorAll('.kw-blank, .kw[data-a]');
+    freshBlanks.forEach(blank=>{
+      const fresh=blank.cloneNode(true);
+      blank.parentNode.replaceChild(fresh,blank);
+      fresh.textContent='　　　';fresh.dataset.filled='';
+      fresh.classList.remove('selected','correct-blink','wrong-blink');
+      fresh.addEventListener('click',()=>fillBlank(fresh));
+    });
+  });
+
+  btnJudge.addEventListener('click',()=>{
+    const cb=readBox.querySelectorAll('.kw-blank, .kw[data-a]');
+    let allOk=true;
+    cb.forEach((b,i)=>{
+      if(b.dataset.filled===answers[i]){
+        b.classList.add('correct-blink');b.classList.remove('wrong-blink','selected');
+      } else {
+        b.classList.add('wrong-blink');b.classList.remove('correct-blink','selected');allOk=false;
+        const wrongWord=b.dataset.filled;
+        if(wrongWord){
+          stage.querySelectorAll('.wb-word').forEach(w=>{
+            if(w.textContent===wrongWord&&w.classList.contains('used'))w.classList.remove('used','selected-word');
+          });
+          b.textContent='　　　';b.dataset.filled='';
+        }
+      }
+    });
+    if(allOk){
+      stopMyTimer();const ms=Date.now()-myStart;
+      saveRanking(chId,ms);showRanking(chId);
+      endChallenge(true);showPassFromChallenge(formatTime(ms));
+    } else {showFailToast('まだ間違いがあります！語句を確認してね');}
+  });
+
+  btnExample.addEventListener('click',()=>{
+    stopMyTimer();
+    const cb=readBox.querySelectorAll('.kw-blank, .kw[data-a]');
+    cb.forEach((b,i)=>{b.textContent=answers[i];b.dataset.filled=answers[i];b.classList.remove('selected','wrong-blink');b.classList.add('correct-blink');});
+    stage.querySelectorAll('.wb-word').forEach(w=>w.classList.add('used'));
+  });
+  btnReset.addEventListener('click',()=>{stopMyTimer();endChallenge(false);setTimeout(()=>btnStart.click(),80);});
+  btnCancel.addEventListener('click',()=>{endChallenge(false);});
+});
+
+document.querySelectorAll('.minitest').forEach(mt=>{
+  const correct=mt.dataset.correct,exp=mt.querySelector('.mt-exp');
+  const btns=mt.querySelectorAll('.mt-c');
+  btns.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(btn.disabled)return;
+      btns.forEach(b=>b.disabled=true);
+      if(btn.dataset.v===correct){
+        btn.classList.add('correct');exp.classList.add('show');exp.classList.remove('wrong-exp');
+      } else {
+        btn.classList.add('wrong');exp.classList.add('show','wrong-exp');
+        btns.forEach(b=>{if(b.dataset.v===correct)b.classList.add('correct');});
+      }
+      checkBlockResult(mt.closest('.minitest-block'));
+    });
+  });
+});
+
+function checkBlockResult(block){
+  const tests=block.querySelectorAll('.minitest');
+  const resultEl=block.querySelector('.mt-block-result');
+  let correct=0,answered=0;
+  tests.forEach(t=>{const c=t.querySelector('.mt-c.correct,.mt-c.wrong');if(!c)return;answered++;if(c.classList.contains('correct'))correct++;});
+  if(answered<tests.length)return;
+  if(correct===tests.length){
+    resultEl.innerHTML='🎉 全問正解！すばらしい！';resultEl.style.color='var(--success)';checkAllMiniTests();
+  } else {
+    resultEl.innerHTML=`${correct}/${tests.length}問 正解。もう一度チャレンジしよう！`;resultEl.style.color='var(--danger)';
+  }
+}
+function checkAllMiniTests(){
+  const all=document.querySelectorAll('.minitest');let ok=true;
+  all.forEach(t=>{if(!t.querySelector('.mt-c.correct'))ok=false;});
+  if(ok)setTimeout(()=>showPass('ミニテスト全問正解！'),400);
+}
+function resetMinitest(btn){
+  const block=btn.closest('.minitest-block');
+  block.querySelectorAll('.mt-c').forEach(b=>{b.classList.remove('correct','wrong');b.disabled=false;});
+  block.querySelectorAll('.mt-exp').forEach(e=>e.classList.remove('show','wrong-exp'));
+  const r=block.querySelector('.mt-block-result');if(r){r.innerHTML='';r.style.color='';}
+}
+
+function showPassFromChallenge(time){document.getElementById('pass-time-display').textContent='⏱ '+time;showPass('チャレンジ完了！');}
+function showPass(msg){launchHanafubuki();document.getElementById('pass-msg').textContent=msg;document.getElementById('pass-overlay').classList.add('show');}
+function closePass(){document.getElementById('pass-overlay').classList.remove('show');}
+
+function launchHanafubuki(){
+  const c=document.getElementById('hanafubuki');c.innerHTML='';
+  const p=['🌸','🌍','🌏','🌎','✨','⭐','🎊','🎉','💮','🌷','🎀','🏆'];
+  for(let i=0;i<65;i++){
+    const el=document.createElement('div');el.className='petal';
+    el.textContent=p[Math.floor(Math.random()*p.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(2+Math.random()*2.5)+'s';
+    el.style.animationDelay=(Math.random()*1.5)+'s';
+    el.style.fontSize=(.9+Math.random()*1.2)+'em';
+    c.appendChild(el);
+  }
+  setTimeout(()=>{c.innerHTML='';},5500);
+}
+function showFailToast(msg){
+  const t=document.getElementById('fail-toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+function saveRanking(id,ms){
+  const key='gamba_civics_rank_'+id+'_l05';
+  let arr=JSON.parse(localStorage.getItem(key)||'[]');
+  arr.push(ms);arr.sort((a,b)=>a-b);arr=arr.slice(0,RANKING_MAX);
+  localStorage.setItem(key,JSON.stringify(arr));
+}
+function showRanking(id){
+  const key='gamba_civics_rank_'+id+'_l05';
+  const arr=JSON.parse(localStorage.getItem(key)||'[]');
+  const ul=document.getElementById('ranking-'+id);if(!ul)return;
+  ul.innerHTML=arr.map((ms,i)=>`<li>${i+1}位：${formatTime(ms)}</li>`).join('')||'<li>まだ記録がありません</li>';
+}
+function formatTime(ms){
+  const s=Math.floor(ms/1000),ds=Math.floor((ms%1000)/100);
+  return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}.${ds}`;
+}
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
+  return arr;
+}
+function playAudio(id,btn){
+  const audio=new Audio('audio/'+id+'.mp3');
+  audio.onerror=()=>{if(btn)btn.innerHTML='<span>▶</span> 音声で聞く';};
+  if(btn)btn.classList.add('playing');
+  audio.play();audio.onended=()=>{if(btn)btn.classList.remove('playing');};
+}
+document.querySelectorAll('.kw[data-tip]').forEach(kw=>{
+  kw.setAttribute('tabindex','0');
+  kw.addEventListener('touchstart',e=>{e.preventDefault();kw.focus();},{passive:false});
+});
+['u1','u2'].forEach(id=>showRanking(id));
+</script>
+</body>
+</html>

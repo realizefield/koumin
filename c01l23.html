@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L23 国際問題・SDGs | GAMBA公民</title>
+<style>
+:root{--primary:#1d4ed8;--primary-light:#dbeafe;--primary-mid:#3b82f6;--accent:#f59e0b;--accent-light:#fef3c7;--success:#16a34a;--success-light:#dcfce7;--danger:#dc2626;--danger-light:#fee2e2;--bg:#f0f4ff;--card:#fff;--border:#bfdbfe;--text:#1e293b;--text-sub:#64748b;--radius:12px;--shadow:0 2px 12px rgba(29,78,216,.10);}
+*{box-sizing:border-box;margin:0;padding:0;}*::before,*::after{box-sizing:inherit;}
+body{font-family:'BIZ UDPGothic','BIZ UDP Gothic','Meiryo',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;font-size:15px;padding-bottom:80px;}
+.topnav{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.82em;font-weight:700;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(29,78,216,.3);}
+.topnav .sep{opacity:.4;}.topnav a{color:#bfdbfe;text-decoration:none;}.topnav a:hover{color:#fff;}
+.hero{background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 50%,#3b82f6 100%);color:#fff;padding:24px 18px 20px;position:relative;overflow:hidden;}
+.hero::before{content:'🏦';position:absolute;right:16px;top:12px;font-size:4.5em;opacity:.13;pointer-events:none;}
+.crumb{font-size:.75em;opacity:.75;margin-bottom:6px;}
+.hero h1{font-size:clamp(1.25em,5vw,1.7em);font-weight:700;margin-bottom:6px;}
+.hero .sub{font-size:.83em;opacity:.88;line-height:1.6;}
+.hero .badges{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;}
+.hero .badge{display:inline-block;padding:3px 10px;border-radius:50px;font-size:.72em;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);}
+.wrap{max-width:720px;margin:0 auto;padding:0 12px;}
+.unit{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);margin:16px 0;box-shadow:var(--shadow);}
+.unit-title{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:10px 16px;font-size:.9em;font-weight:700;display:flex;align-items:center;gap:8px;border-radius:var(--radius) var(--radius) 0 0;}
+.unit-title .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.25);font-size:.85em;font-weight:700;flex-shrink:0;}
+.stage{padding:16px 16px 4px;}
+.stage-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.stage-label{font-size:.78em;font-weight:700;padding:3px 10px;border-radius:50px;background:var(--primary-light);color:var(--primary);}
+.stage-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.ch-btn{font-family:inherit;padding:5px 12px;border-radius:50px;font-size:.78em;font-weight:700;cursor:pointer;transition:all .15s;border:1.5px solid;}
+.ch-btn.start{background:#eff6ff;border-color:var(--primary);color:var(--primary);}
+.ch-btn.start:hover{background:var(--primary);color:#fff;}
+.ch-btn.judge{background:#dcfce7;border-color:var(--success);color:var(--success);}
+.ch-btn.judge:hover{background:var(--success);color:#fff;}
+.ch-btn.example{background:#fef3c7;border-color:var(--accent);color:#92400e;}
+.ch-btn.reset{background:#f1f5f9;border-color:#94a3b8;color:#64748b;}
+.ch-btn.cancel{background:#fee2e2;border-color:var(--danger);color:var(--danger);}
+.challenge-timer{font-size:.82em;font-weight:700;color:var(--danger);min-width:48px;text-align:center;}
+.word-bank-inline{display:none;background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px solid var(--accent);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.challenge-active .word-bank-inline{display:block;animation:fadeIn .2s ease;}
+.wb-title{font-size:.8em;font-weight:700;color:#92400e;margin-bottom:10px;}
+.wb-words{display:flex;gap:8px;flex-wrap:wrap;}
+.wb-word{font-family:inherit;padding:6px 16px;border-radius:50px;border:2px solid var(--accent);background:#fff;font-size:.88em;font-weight:700;color:#92400e;cursor:pointer;transition:all .15s;}
+.wb-word:hover{background:var(--accent);color:#fff;transform:translateY(-1px);}
+.wb-word.used{opacity:.3;pointer-events:none;text-decoration:line-through;}
+.wb-word.selected-word{background:var(--accent);color:#fff;box-shadow:0 0 0 3px #fbbf24;transform:translateY(-1px);}
+.read-box{background:#f8faff;border:1px solid #c7d7fd;border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:.92em;line-height:1.85;}
+.read-box p{margin-bottom:.85em;}.read-box p:last-child{margin-bottom:0;}
+.kw{color:var(--primary);font-weight:700;border-bottom:2px solid var(--primary-mid);cursor:pointer;position:relative;white-space:nowrap;}
+.kw[data-tip]:hover::after,.kw[data-tip]:focus::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);background:#1e3a8a;color:#fff;font-size:.76em;font-weight:400;line-height:1.55;padding:7px 11px;border-radius:8px;width:max-content;max-width:260px;white-space:normal;box-shadow:0 4px 16px rgba(30,58,138,.3);z-index:300;pointer-events:none;animation:fadeUp .15s ease;}
+.kw[data-tip]:hover::before,.kw[data-tip]:focus::before{content:'';position:absolute;left:50%;bottom:calc(100% + 1px);transform:translateX(-50%);border:5px solid transparent;border-top-color:#1e3a8a;z-index:301;pointer-events:none;}
+@keyframes fadeUp{from{opacity:0;transform:translateX(-50%) translateY(4px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+.kw-blank{display:inline-block;min-width:4em;padding:1px 6px;border-radius:4px;border-bottom:2px solid var(--primary-mid);color:var(--primary);font-weight:700;cursor:default;}
+.challenge-active .kw-blank{background:#e0e7ff;color:transparent;border:2px dashed var(--primary-mid);border-radius:6px;cursor:pointer;min-width:5em;text-align:center;display:inline-block;padding:1px 6px;}
+.challenge-active .kw-blank:hover{background:#c7d2fe;}
+.challenge-active .kw-blank.selected{background:#fef9c3;color:var(--text);border-color:var(--accent);}
+.challenge-active .kw-blank.correct-blink{background:#dcfce7;color:var(--success);border-color:var(--success);}
+.challenge-active .kw-blank.wrong-blink{background:#fee2e2;color:var(--danger);border-color:var(--danger);}
+/* カード・表 */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+.ig-card{background:#fff;border:1.5px solid var(--border);border-radius:9px;padding:10px 12px;font-size:.86em;line-height:1.65;}
+.ig-card .ig-head{font-weight:700;color:var(--primary);display:block;margin-bottom:4px;}
+.role-table{width:100%;border-collapse:collapse;font-size:.85em;margin-bottom:14px;}
+.role-table th{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:8px 10px;text-align:left;font-size:.84em;}
+.role-table td{padding:8px 10px;border:1px solid #dbeafe;vertical-align:top;line-height:1.65;}
+.role-table tr:nth-child(even) td{background:#f8faff;}
+.role-table .row-label{font-weight:700;color:#1e3a8a;background:#dbeafe;text-align:center;width:90px;}
+.flow-box{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:2px solid #93c5fd;border-radius:12px;padding:14px 16px;margin-bottom:14px;}
+.flow-title{font-size:.84em;font-weight:700;color:#1e3a8a;margin-bottom:10px;}
+.flow-row{display:flex;align-items:stretch;font-size:.86em;margin-bottom:4px;}
+.flow-label{width:90px;background:#1d4ed8;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:.82em;border-radius:6px 0 0 6px;padding:6px 4px;flex-shrink:0;}
+.flow-body{flex:1;background:#fff;border:1.5px solid #93c5fd;border-left:none;border-radius:0 6px 6px 0;padding:7px 12px;line-height:1.65;}
+.flow-arrow{text-align:center;font-size:.8em;color:#1d4ed8;padding:2px 0;}
+.exchange-table{width:100%;border-collapse:collapse;font-size:.84em;margin-bottom:14px;}
+.exchange-table th{background:#1d4ed8;color:#fff;padding:7px 10px;text-align:center;font-size:.84em;}
+.exchange-table td{padding:7px 10px;border:1px solid #dbeafe;text-align:center;vertical-align:middle;}
+.exchange-table tr:nth-child(even) td{background:#f0f9ff;}
+.exchange-table .row-label{font-weight:700;background:#dbeafe;color:#1e3a8a;}
+.badge-ok{display:inline-block;background:#dcfce7;color:#15803d;font-size:.8em;font-weight:700;padding:1px 7px;border-radius:4px;}
+.badge-ng{display:inline-block;background:#fee2e2;color:#dc2626;font-size:.8em;font-weight:700;padding:1px 7px;border-radius:4px;}
+.note-box{background:#f0fdf4;border:1.5px dashed #86efac;border-radius:8px;padding:9px 12px;margin:8px 0;font-size:.84em;color:#065f46;}
+.point-box{background:linear-gradient(135deg,#eff6ff,#fef9c3);border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin-bottom:14px;}
+.point-box .label{font-size:.8em;font-weight:700;color:#92400e;display:block;margin-bottom:6px;}
+.point-box ul{padding-left:0;list-style:none;}
+.point-box li{font-size:.88em;line-height:1.7;color:var(--text);padding:2px 0 2px 16px;position:relative;}
+.point-box li::before{content:'✦';position:absolute;left:0;color:var(--accent);font-size:.75em;top:5px;}
+.ranking{padding:8px 16px 12px;border-top:1px solid var(--border);}
+.ranking h3{font-size:.82em;font-weight:700;color:var(--primary);margin-bottom:6px;}
+.ranking-list{list-style:none;font-size:.8em;color:var(--text-sub);}
+.ranking-list li{padding:2px 0;}
+.minitest-block{border-top:1.5px solid var(--border);padding:14px 16px;background:#fafbff;}
+.mt-block-title{font-size:.82em;font-weight:700;color:var(--primary);margin-bottom:10px;}
+.minitest{background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.mt-stem{font-size:.88em;line-height:1.75;margin-bottom:10px;}
+.mt-num{font-weight:700;color:var(--primary);background:var(--primary-light);padding:1px 7px;border-radius:5px;margin-right:6px;font-size:.85em;}
+.mt-choices{display:flex;flex-direction:column;gap:6px;}
+.mt-c{font-family:inherit;width:100%;text-align:left;padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);background:#fff;font-size:.87em;color:var(--text);cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;display:flex;align-items:flex-start;gap:8px;line-height:1.6;}
+.mt-c:hover:not(:disabled){border-color:var(--primary-mid);background:var(--primary-light);transform:translateX(2px);}
+.mt-c .cl{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#dbeafe;color:#1e3a8a;font-size:.78em;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.mt-c .ct{flex:1;}
+.mt-c.correct{background:var(--success-light);border-color:var(--success);color:var(--success);}
+.mt-c.correct .cl{background:var(--success);color:#fff;}
+.mt-c.wrong{background:var(--danger-light);border-color:var(--danger);color:var(--danger);}
+.mt-c.wrong .cl{background:var(--danger);color:#fff;}
+.mt-c:disabled{cursor:not-allowed;transform:none;}
+.mt-exp{display:none;margin-top:8px;padding:9px 13px;border-radius:8px;font-size:.85em;line-height:1.7;}
+.mt-exp.show{display:block;animation:fadeIn .2s ease;}
+.mt-exp.ok{background:var(--success-light);border-left:3px solid var(--success);}
+.mt-exp.ng{background:var(--danger-light);border-left:3px solid var(--danger);}
+.mt-block-result{text-align:center;font-size:.9em;font-weight:700;padding:8px;color:var(--text-sub);min-height:28px;}
+.mt-block-reset{font-family:inherit;background:#f1f5f9;border:1.5px solid #cbd5e1;color:#64748b;padding:5px 16px;border-radius:50px;cursor:pointer;font-size:.78em;margin-top:4px;}
+.mt-block-reset:hover{background:#e2e8f0;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+.fireworks-overlay{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden;}
+.fw-particle{position:absolute;border-radius:50%;animation:fw-fly linear forwards;}
+@keyframes fw-fly{0%{transform:translate(0,0) scale(1);opacity:1;}100%{transform:translate(var(--fx),var(--fy)) scale(0);opacity:0;}}
+.fail-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#dc2626;color:#fff;padding:10px 20px;border-radius:50px;font-size:.84em;font-weight:700;opacity:0;pointer-events:none;transition:all .3s;z-index:500;white-space:nowrap;}
+.fail-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.pass-time{font-size:1.4em;font-weight:700;color:var(--primary);margin-bottom:8px;}
+.lesson-end{background:var(--card);border:2px solid var(--accent);border-radius:var(--radius);padding:16px;margin:16px 0;text-align:center;}
+.lesson-end .end-title{font-size:.92em;font-weight:700;color:#92400e;margin-bottom:12px;}
+.lesson-end .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.lesson-end .links a{text-decoration:none;padding:8px 16px;border-radius:8px;font-size:.82em;font-weight:700;transition:.15s;border:1.5px solid;}
+.lesson-end .links a.main-link{background:var(--primary);color:#fff;border-color:var(--primary);}
+.lesson-end .links a.sub-link{background:#fff;color:var(--primary);border-color:var(--primary-mid);}
+.pagenav{display:flex;gap:8px;padding:16px 12px 0;max-width:720px;margin:0 auto;}
+.pagenav a{flex:1;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:12px 14px;text-decoration:none;color:var(--text);transition:all .15s;display:block;}
+.pagenav a:hover{border-color:var(--primary-mid);box-shadow:var(--shadow);}
+.pagenav a.next{text-align:right;border-color:var(--primary);background:var(--primary-light);}
+.pagenav a .label{display:block;font-size:.72em;color:var(--text-sub);margin-bottom:2px;}
+.pagenav a .title{display:block;font-size:.88em;font-weight:700;color:var(--primary);}
+.hanafubuki-overlay{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;}
+.petal{position:absolute;top:-20px;animation:fall linear forwards;opacity:.9;}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);}80%{opacity:.9;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+.pass-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s;}
+.pass-overlay.show{opacity:1;pointer-events:all;}
+.pass-dialog{background:#fff;border-radius:20px;padding:32px 28px;text-align:center;max-width:320px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,.25);transform:scale(.85);transition:transform .3s;}
+.pass-overlay.show .pass-dialog{transform:scale(1);}
+.pass-emoji{font-size:3em;margin-bottom:8px;}
+.pass-dialog h2{font-size:1.6em;font-weight:700;color:var(--success);margin-bottom:6px;}
+.pass-dialog p{font-size:.9em;color:var(--text-sub);margin-bottom:14px;}
+.pass-dialog .btn{font-family:inherit;padding:10px 24px;border-radius:50px;font-size:.88em;font-weight:700;cursor:pointer;border:2px solid var(--primary);background:var(--primary);color:#fff;}
+@media(max-width:480px){.stage{padding:12px 12px 4px;}.role-table,.exchange-table{font-size:.77em;}.info-grid{grid-template-columns:1fr;}.mt-c{font-size:.84em;}}
+
+/* L20追加スタイル */
+.kabushiki-flow{background:linear-gradient(135deg,#fefce8,#fef9c3);border:2px solid #fcd34d;border-radius:12px;padding:14px 16px;margin-bottom:14px;}
+.kf-title{font-size:.84em;font-weight:700;color:#78350f;margin-bottom:10px;}
+.kf-center{background:#fff;border:2px solid #f59e0b;border-radius:10px;padding:10px 14px;text-align:center;margin-bottom:8px;font-size:.86em;}
+.kf-center strong{color:#78350f;font-size:1.1em;}
+.kf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.kf-box{background:#fff;border:1.5px solid #fcd34d;border-radius:8px;padding:8px 10px;font-size:.82em;text-align:center;line-height:1.6;}
+.kf-box .kf-name{font-weight:700;color:#b45309;display:block;margin-bottom:2px;}
+.rodo-cards{display:flex;flex-direction:column;gap:7px;margin-bottom:14px;}
+.rc-item{display:flex;gap:10px;align-items:flex-start;background:#f0fdf4;border:1.5px solid #86efac;border-radius:9px;padding:9px 12px;font-size:.87em;line-height:1.65;}
+.rc-num{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#16a34a;color:#fff;font-size:.8em;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+@media(max-width:480px){.kf-grid{grid-template-columns:1fr 1fr;}}
+
+/* L21追加 */
+.hoken-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+.hoken-card{border-radius:10px;padding:10px 13px;border:1.5px solid;font-size:.86em;line-height:1.65;}
+.hoken-card .hc-head{font-weight:700;display:block;margin-bottom:4px;}
+.hk-ins{background:#eff6ff;border-color:#93c5fd;}.hk-ins .hc-head{color:#1e40af;}
+.hk-pub{background:#f0fdf4;border-color:#86efac;}.hk-pub .hc-head{color:#15803d;}
+.hk-wel{background:#fdf4ff;border-color:#e879f9;}.hk-wel .hc-head{color:#a21caf;}
+.hk-san{background:#fff7ed;border-color:#fed7aa;}.hk-san .hc-head{color:#b45309;}
+.kogai-table{width:100%;border-collapse:collapse;font-size:.83em;margin-bottom:14px;}
+.kogai-table th{background:linear-gradient(135deg,#7f1d1d,#b91c1c);color:#fff;padding:7px 10px;text-align:center;font-size:.83em;}
+.kogai-table td{padding:7px 10px;border:1px solid #fecaca;vertical-align:top;line-height:1.6;}
+.kogai-table tr:nth-child(even) td{background:#fff5f5;}
+.kogai-table .row-label{font-weight:700;color:#b91c1c;background:#fee2e2;text-align:center;}
+.jinkow-bar{background:linear-gradient(135deg,#f8faff,#eff6ff);border:2px solid #93c5fd;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:.85em;}
+.jb-title{font-weight:700;color:#1e3a8a;margin-bottom:8px;font-size:.86em;}
+.jb-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.jb-label{width:72px;font-size:.8em;font-weight:700;color:#1e40af;flex-shrink:0;}
+.jb-bar{height:18px;border-radius:4px;display:flex;align-items:center;padding:0 6px;font-size:.76em;font-weight:700;color:#fff;min-width:20px;}
+@media(max-width:480px){.hoken-grid{grid-template-columns:1fr;}.kogai-table{font-size:.76em;}}
+
+/* L22追加 */
+.anpo-table{width:100%;border-collapse:collapse;font-size:.84em;margin-bottom:14px;}
+.anpo-table th{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:8px 10px;text-align:center;font-size:.83em;}
+.anpo-table td{padding:8px 10px;border:1px solid #dbeafe;vertical-align:top;line-height:1.65;}
+.anpo-table tr:nth-child(even) td{background:#f8faff;}
+.anpo-table .row-label{font-weight:700;color:#1e3a8a;background:#dbeafe;text-align:center;width:90px;}
+.chiiki-cards{display:flex;flex-direction:column;gap:7px;margin-bottom:14px;}
+.cc-item{display:flex;gap:10px;align-items:flex-start;border-radius:9px;padding:9px 13px;font-size:.87em;line-height:1.65;border:1.5px solid;}
+.cc-eu{background:#eff6ff;border-color:#93c5fd;}
+.cc-asean{background:#f0fdf4;border-color:#86efac;}
+.cc-apec{background:#fff7ed;border-color:#fed7aa;}
+.cc-label{flex-shrink:0;width:60px;font-weight:700;font-size:.85em;margin-top:1px;}
+.cc-eu .cc-label{color:#1e40af;}
+.cc-asean .cc-label{color:#15803d;}
+.cc-apec .cc-label{color:#b45309;}
+.ryoiki-box{background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:2px solid #7dd3fc;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:.86em;}
+.rb-title{font-weight:700;color:#0c4a6e;margin-bottom:8px;}
+.rb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.rb-card{background:#fff;border:1.5px solid #7dd3fc;border-radius:8px;padding:8px 10px;text-align:center;font-size:.84em;line-height:1.6;}
+.rb-card .rb-name{font-weight:700;color:#0369a1;display:block;margin-bottom:2px;}
+@media(max-width:480px){.rb-grid{grid-template-columns:1fr 1fr;}}
+
+.graph-box{background:#fff;border:1.5px solid #93c5fd;border-radius:10px;padding:12px;margin:10px 0 14px;text-align:center;}
+.g-title{font-size:.82em;font-weight:700;color:#1e3a8a;margin-bottom:8px;text-align:left;}
+.graph-box img{max-width:100%;height:auto;border-radius:6px;}
+
+/* L23追加 */
+.sdgs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:14px;}
+.sdg-chip{background:#fff;border:1.5px solid var(--border);border-radius:7px;padding:5px 7px;font-size:.76em;text-align:center;line-height:1.5;}
+.nanpoku-table{width:100%;border-collapse:collapse;font-size:.84em;margin-bottom:14px;}
+.nanpoku-table th{padding:7px 10px;text-align:center;color:#fff;font-size:.83em;}
+.nanpoku-table th.north{background:#1d4ed8;}
+.nanpoku-table th.south{background:#dc2626;}
+.nanpoku-table td{padding:7px 10px;border:1px solid #e2e8f0;vertical-align:top;line-height:1.65;}
+.nanpoku-table tr:nth-child(even) td{background:#f8faff;}
+.nanpoku-table .row-label{font-weight:700;background:#f1f5f9;text-align:center;color:#475569;}
+.env-cards{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.env-item{display:flex;gap:10px;align-items:flex-start;background:#f0fdf4;border:1.5px solid #86efac;border-radius:9px;padding:9px 12px;font-size:.87em;line-height:1.65;}
+.env-icon{flex-shrink:0;font-size:1.3em;margin-top:1px;}
+@media(max-width:480px){.sdgs-grid{grid-template-columns:repeat(3,1fr);}}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <span class="brand">🏛️ GAMBA 公民</span><span class="sep">|</span>
+  <a href="civics_index.html">📋 単元表</a>
+  <a href="c01l22.html">◀ L22へ</a>
+</nav>
+<header class="hero" style="background:linear-gradient(135deg,#14532d 0%,#15803d 50%,#16a34a 100%);">
+  <div class="wrap">
+    <div class="crumb">国際社会 / L23【第8章】</div>
+    <h1>国際問題・SDGs</h1>
+    <p class="sub">地球環境問題・南北問題・ODA・SDGs・日本の外交と国際貢献を学びます。</p>
+    <div class="badges">
+      <span class="badge">⏱ 約8分</span>
+      <span class="badge">📖 3ユニット</span>
+      <span class="badge">✏️ ミニテスト各4問</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><main>
+
+<!-- ユニット1: 地球環境問題 -->
+<div class="unit">
+  <div class="unit-title"><span class="num">1</span>地球環境問題</div>
+  <div class="stage challenge" data-ch-id="u1" data-target="#l23-u1">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― タップして選び、空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+    <div class="read-box" id="l23-u1">
+      <p>二酸化炭素などの<span class="kw-blank" data-a="温室効果ガス">温室効果ガス</span>が増加することで地球全体の気温が上昇する<span class="kw-blank" data-a="地球温暖化">地球温暖化</span>が深刻な問題となっています。海面上昇・異常気象・生態系への影響などが懸念されています。</p>
+      <p>1992年の<span class="kw-blank" data-a="地球サミット">地球サミット</span>（国連環境開発会議）で気候変動枠組条約が採択されました。1997年の<span class="kw-blank" data-a="京都議定書">京都議定書</span>では先進国に温室効果ガスの削減を義務づけました。2015年の<span class="kw-blank" data-a="パリ協定">パリ協定</span>では発展途上国を含むすべての国・地域が排出削減の目標に取り組むこととなりました。</p>
+      <p>その他の環境問題として、酸性雨・砂漠化・熱帯林の減少・<span class="kw" data-tip="フロンガスなどによって地球を紫外線から守るオゾン層が破壊される問題。">オゾン層の破壊</span>・海洋汚染なども深刻です。</p>
+    </div>
+
+    <div class="env-cards">
+      <div class="env-item">
+        <div class="env-icon">🌡️</div>
+        <div>
+          <strong>地球温暖化</strong>：二酸化炭素などの温室効果ガス増加→気温上昇→海面上昇・異常気象<br>
+          <span style="font-size:.83em;color:#64748b;">原因：化石燃料（石油・石炭・天然ガス）の大量消費</span>
+        </div>
+      </div>
+      <div class="env-item">
+        <div class="env-icon">🌲</div>
+        <div>
+          <strong>熱帯林の減少・砂漠化</strong>：開発・農地拡大で森林が失われ、砂漠化が進行<br>
+          <span style="font-size:.83em;color:#64748b;">→生物多様性の喪失・炭素吸収源の減少</span>
+        </div>
+      </div>
+      <div class="env-item">
+        <div class="env-icon">🌧️</div>
+        <div>
+          <strong>酸性雨</strong>：工場・自動車の排気ガスに含まれる窒素酸化物・硫黄酸化物が雨に溶け込む<br>
+          <span style="font-size:.83em;color:#64748b;">→森林破壊・湖沼の生態系への被害</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="role-table" style="width:100%;border-collapse:collapse;font-size:.84em;margin-bottom:14px;">
+      <tr><th style="background:linear-gradient(135deg,#14532d,#15803d);color:#fff;padding:8px 10px;text-align:left;">条約・協定</th><th style="background:linear-gradient(135deg,#14532d,#15803d);color:#fff;padding:8px 10px;">年</th><th style="background:linear-gradient(135deg,#14532d,#15803d);color:#fff;padding:8px 10px;">内容</th></tr>
+      <tr><td style="padding:8px 10px;border:1px solid #bbf7d0;font-weight:700;color:#14532d;">地球サミット<br>（気候変動枠組条約）</td><td style="padding:8px 10px;border:1px solid #bbf7d0;text-align:center;">1992年</td><td style="padding:8px 10px;border:1px solid #bbf7d0;">温暖化防止の国際的枠組みを採択</td></tr>
+      <tr style="background:#f0fdf4;"><td style="padding:8px 10px;border:1px solid #bbf7d0;font-weight:700;color:#14532d;">京都議定書</td><td style="padding:8px 10px;border:1px solid #bbf7d0;text-align:center;">1997年</td><td style="padding:8px 10px;border:1px solid #bbf7d0;"><strong>先進国</strong>に温室効果ガスの削減を義務づけ</td></tr>
+      <tr><td style="padding:8px 10px;border:1px solid #bbf7d0;font-weight:700;color:#14532d;">パリ協定</td><td style="padding:8px 10px;border:1px solid #bbf7d0;text-align:center;">2015年</td><td style="padding:8px 10px;border:1px solid #bbf7d0;"><strong>すべての国・地域</strong>が排出削減の目標に取り組む</td></tr>
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ ポイント</span>
+      <ul>
+        <li><strong>地球温暖化</strong>：温室効果ガス（CO₂など）増加が原因</li>
+        <li><strong>地球サミット</strong>（1992年）→<strong>京都議定書</strong>（1997年・先進国に削減義務）→<strong>パリ協定</strong>（2015年・全国）</li>
+        <li>京都議定書は<strong>先進国のみ</strong>、パリ協定は<strong>すべての国・地域</strong>が対象</li>
+        <li>その他：酸性雨・砂漠化・熱帯林減少・オゾン層破壊・海洋汚染</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ranking"><h3>🏆 ベストタイム</h3><ul id="ranking-u1" class="ranking-list"></ul></div>
+  <div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト①（全4問）</div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問1</span>二酸化炭素などの温室効果ガスが増加し、地球全体の気温が上昇する問題を何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">酸性雨</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">オゾン層の破壊</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">地球温暖化</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">砂漠化</span></button>
+      </div>
+      <div class="mt-exp">正解はウの地球温暖化です。二酸化炭素などの温室効果ガスの増加が原因で、海面上昇・異常気象などの影響が懸念されています。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問2</span>1997年に採択され、先進国に温室効果ガスの削減を義務づけた国際的な取り決めを何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">パリ協定</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">地球サミット</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">京都議定書</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">気候変動枠組条約</span></button>
+      </div>
+      <div class="mt-exp">正解はウの京都議定書（1997年）です。先進国のみに削減義務を課しました。一方、2015年のパリ協定では発展途上国を含むすべての国・地域が対象になりました。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問3</span>2015年に採択され、発展途上国を含むすべての国・地域が温室効果ガスの削減目標に取り組む国際的な取り決めを何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c" data-correct="true"><span class="cl">ア</span><span class="ct">パリ協定</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">京都議定書</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">地球サミット</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">モントリオール議定書</span></button>
+      </div>
+      <div class="mt-exp">正解はアのパリ協定（2015年）です。京都議定書とパリ協定の違い（先進国のみ vs すべての国）は入試頻出です。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問4</span>工場や自動車の排気ガスに含まれる窒素酸化物・硫黄酸化物が原因で起きる環境問題を何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">地球温暖化</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">砂漠化</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">酸性雨</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">オゾン層の破壊</span></button>
+      </div>
+      <div class="mt-exp">正解はウの酸性雨です。工場や自動車の排気ガスが雨に溶け込み、森林破壊や湖沼の生態系に被害を与えます。国境を越えて影響が広がるため国際的な問題です。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-1"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<!-- ユニット2: 南北問題・ODA -->
+<div class="unit">
+  <div class="unit-title"><span class="num">2</span>南北問題・南南問題・ODA</div>
+  <div class="stage challenge" data-ch-id="u2" data-target="#l23-u2">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― タップして選び、空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+    <div class="read-box" id="l23-u2">
+      <p>北半球に多い<span class="kw-blank" data-a="先進国">先進国</span>と、南半球に多い<span class="kw-blank" data-a="発展途上国">発展途上国</span>の間の経済格差の問題を<span class="kw-blank" data-a="南北問題">南北問題</span>といいます。発展途上国の間の格差を<span class="kw" data-tip="発展途上国どうしの経済格差の問題。産油国や新興工業国と最貧国の差が拡大している。">南南問題</span>といいます。</p>
+      <p>先進国が発展途上国に対して技術協力や資金援助を行う活動を<span class="kw-blank" data-a="ODA">ODA</span>（政府開発援助）といいます。日本は世界でも上位のODA実績をもちますが、国民総所得（GNI）に占める割合は先進国の中で低い水準です。</p>
+      <p>発展途上国で事業を始めたい人に無担保・低金利で少額の融資を行う<span class="kw" data-tip="貧しい人々が事業を始めるための少額融資制度。バングラデシュのグラミン銀行が有名。">マイクロクレジット</span>や、発展途上国の農産物などを適正な価格で取引する<span class="kw-blank" data-a="フェアトレード">フェアトレード</span>（公正貿易）も貧困問題への対策です。</p>
+      <p>各地で起きる<span class="kw-blank" data-a="難民">難民</span>問題も深刻です。国連難民高等弁務官事務所（<span class="kw" data-tip="難民の保護と支援を行う国連機関。">UNHCR</span>）が難民の保護にあたっています。</p>
+    </div>
+
+    <table class="nanpoku-table">
+      <tr><th class="north" style="width:50%">先進国（北）</th><th class="south" style="width:50%">発展途上国（南）</th></tr>
+      <tr>
+        <td>
+          ・人口は世界の約<strong>5分の1</strong><br>
+          ・国内総生産は世界の約<strong>3分の2</strong><br>
+          ・就学率・識字率が高い<br>
+          ・食料豊富・豊かな生活
+        </td>
+        <td>
+          ・人口は世界の約<strong>5分の4</strong><br>
+          ・かつての植民地が多い<br>
+          ・人口増加・食料不足<br>
+          ・教育水準が低い
+        </td>
+      </tr>
+      <tr><td colspan="2" style="text-align:center;padding:7px;border:1px solid #e2e8f0;background:#fef9c3;font-size:.84em;">⇅ <strong>南北問題</strong>（経済格差）　←　ODA・フェアトレード・マイクロクレジットなどで支援</td></tr>
+    </table>
+
+    <div class="point-box">
+      <span class="label">★ ポイント</span>
+      <ul>
+        <li><strong>南北問題</strong>：先進国（北）と発展途上国（南）の経済格差</li>
+        <li><strong>南南問題</strong>：発展途上国どうしの格差</li>
+        <li><strong>ODA</strong>（政府開発援助）：先進国→発展途上国への技術・資金援助</li>
+        <li><strong>フェアトレード</strong>：発展途上国の農産物などを適正価格で取引</li>
+        <li><strong>マイクロクレジット</strong>：無担保・低金利で少額融資</li>
+        <li><strong>難民</strong>問題：UNHCRが保護にあたる</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ranking"><h3>🏆 ベストタイム</h3><ul id="ranking-u2" class="ranking-list"></ul></div>
+  <div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト②（全4問）</div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問5</span>北半球に多い先進国と南半球に多い発展途上国との間の経済格差の問題を何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">南南問題</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">イ</span><span class="ct">南北問題</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">東西問題</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">貧困問題</span></button>
+      </div>
+      <div class="mt-exp">正解はイの南北問題です。南北問題は先進国（北）と発展途上国（南）の経済格差の問題です。発展途上国どうしの格差を「南南問題」といいます。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問6</span>先進国が発展途上国に対して技術協力や資金援助を行う活動を何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">フェアトレード</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">マイクロクレジット</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">ODA（政府開発援助）</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">PKO（国連平和維持活動）</span></button>
+      </div>
+      <div class="mt-exp">正解はウのODA（政府開発援助）です。Official Development Assistanceの略です。日本のODA実績は金額では世界上位ですが、GNI（国民総所得）に占める割合は先進国の中で低水準です。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問7</span>発展途上国の農産物などを適正な価格で取引し、生産者の生活を守る取り組みを何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">マイクロクレジット</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">ODA</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">フェアトレード（公正貿易）</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">NGO</span></button>
+      </div>
+      <div class="mt-exp">正解はウのフェアトレード（公正貿易）です。「フェア（公正）なトレード（貿易）」という意味で、発展途上国の農産物・工芸品などを適正価格で取引することで生産者の自立を支援します。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問8</span>難民の保護と支援を行う国連機関を何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">UNICEF（国連児童基金）</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">UNESCO（国連教育科学文化機関）</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">UNHCR（国連難民高等弁務官事務所）</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">WHO（世界保健機関）</span></button>
+      </div>
+      <div class="mt-exp">正解はウのUNHCR（国連難民高等弁務官事務所）です。地域紛争・迫害などから逃れた難民の保護と支援を行います。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-2"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<!-- ユニット3: SDGs・日本の外交 -->
+<div class="unit">
+  <div class="unit-title"><span class="num">3</span>SDGs・日本の国際貢献</div>
+  <div class="stage challenge" data-ch-id="u3" data-target="#l23-u3">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― タップして選び、空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+    <div class="read-box" id="l23-u3">
+      <p>2015年の国連サミットで採択された<span class="kw-blank" data-a="SDGs">SDGs</span>（持続可能な開発目標）は、2030年までに達成をめざす17の目標と169の具体的目標です。貧困・飢餓・気候変動・平和など地球規模の課題解決を目指します。</p>
+      <p>軍縮の取り組みとして、核兵器の拡散を防ぐ<span class="kw-blank" data-a="核拡散防止条約">核拡散防止条約</span>（NPT）や対人地雷全面禁止条約などがあります。</p>
+      <p>日本の国際貢献として、ODAによる資金・技術援助、PKOへの自衛隊派遣のほか、<span class="kw-blank" data-a="NGO">NGO</span>（非政府組織）・<span class="kw" data-tip="非営利組織。利益を目的としない民間の団体。">NPO</span>などの民間団体による活動も重要です。</p>
+      <p>「<span class="kw-blank" data-a="人間の安全保障">人間の安全保障</span>」は、人権や人命を大切にする考え方で、日本の外交方針のひとつとなっています。</p>
+    </div>
+
+    <div style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:2px solid #86efac;border-radius:12px;padding:12px 14px;margin-bottom:14px;">
+      <div style="font-size:.84em;font-weight:700;color:#14532d;margin-bottom:8px;">🌍 SDGs（持続可能な開発目標）17の目標</div>
+      <div class="sdgs-grid">
+        <div class="sdg-chip" style="border-color:#e5243b;color:#e5243b;">①貧困をなくす</div>
+        <div class="sdg-chip" style="border-color:#dda63a;color:#a86200;">②飢餓ゼロ</div>
+        <div class="sdg-chip" style="border-color:#4c9f38;color:#2d6b1e;">③健康と福祉</div>
+        <div class="sdg-chip" style="border-color:#c5192d;color:#c5192d;">④質の高い教育</div>
+        <div class="sdg-chip" style="border-color:#ff3a21;color:#cc2f1a;">⑤ジェンダー平等</div>
+        <div class="sdg-chip" style="border-color:#26bde2;color:#1090b0;">⑥安全な水</div>
+        <div class="sdg-chip" style="border-color:#fcc30b;color:#c09a00;">⑦クリーンエネルギー</div>
+        <div class="sdg-chip" style="border-color:#a21942;color:#a21942;">⑧働きがい</div>
+        <div class="sdg-chip" style="border-color:#fd6925;color:#d14f00;">⑨産業と技術革新</div>
+        <div class="sdg-chip" style="border-color:#dd1367;color:#dd1367;">⑩不平等をなくす</div>
+        <div class="sdg-chip" style="border-color:#fd9d24;color:#c07500;">⑪住み続けられる街</div>
+        <div class="sdg-chip" style="border-color:#bf8b2e;color:#8a6200;">⑫つくる責任</div>
+        <div class="sdg-chip" style="border-color:#3f7e44;color:#2a5a2e;">⑬気候変動</div>
+        <div class="sdg-chip" style="border-color:#0a97d9;color:#0770a3;">⑭海の豊かさ</div>
+        <div class="sdg-chip" style="border-color:#56c02b;color:#3a8a1a;">⑮陸の豊かさ</div>
+        <div class="sdg-chip" style="border-color:#00689d;color:#00689d;">⑯平和と公正</div>
+        <div class="sdg-chip" style="border-color:#19486a;color:#19486a;">⑰パートナーシップ</div>
+      </div>
+      <div style="font-size:.78em;color:#64748b;margin-top:6px;">2015年国連サミット採択・2030年達成目標</div>
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ ポイント</span>
+      <ul>
+        <li><strong>SDGs</strong>：2015年採択・2030年目標・<strong>17の目標</strong>・169の具体目標</li>
+        <li><strong>核拡散防止条約（NPT）</strong>：核兵器の拡散を防ぐ条約</li>
+        <li>日本の国際貢献：<strong>ODA</strong>・<strong>PKO</strong>・<strong>NGO/NPO</strong></li>
+        <li><strong>人間の安全保障</strong>：人権・人命を重視する日本の外交方針のひとつ</li>
+        <li><strong>多様性の尊重</strong>：UNESCOによる世界遺産登録など</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ranking"><h3>🏆 ベストタイム</h3><ul id="ranking-u3" class="ranking-list"></ul></div>
+  <div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト③（全4問）</div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問9</span>2015年の国連サミットで採択された、2030年までに達成をめざす17の目標を何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">MDGs（ミレニアム開発目標）</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">ODA（政府開発援助）</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">SDGs（持続可能な開発目標）</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">PKO（国連平和維持活動）</span></button>
+      </div>
+      <div class="mt-exp">正解はウのSDGs（持続可能な開発目標）です。Sustainable Development Goalsの略で、2015年に国連サミットで採択されました。17の目標・169の具体目標があります。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問10</span>核兵器の拡散を防ぐための条約を何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">対人地雷全面禁止条約</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">イ</span><span class="ct">核拡散防止条約（NPT）</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">パリ協定</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">京都議定書</span></button>
+      </div>
+      <div class="mt-exp">正解はイの核拡散防止条約（NPT）です。核保有国の拡大を防ぐための条約ですが、核保有国を含む多くの国が参加していないことが課題です。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問11</span>政府や国際機関とは独立して、民間の立場で国際協力や社会問題に取り組む団体を何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">ODA</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">PKO</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">NGO（非政府組織）</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">UNESCO</span></button>
+      </div>
+      <div class="mt-exp">正解はウのNGO（非政府組織）です。Non-Governmental Organizationの略で、政府から独立した民間の団体です。医療・環境・人権などの分野で活動しています。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問12</span>人権や人命を大切にするという考え方で、日本の外交方針のひとつとなっているものを何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">国家の安全保障</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">集団的自衛権</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">人間の安全保障</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">非核三原則</span></button>
+      </div>
+      <div class="mt-exp">正解はウの「人間の安全保障」です。軍事的な国家の安全保障だけでなく、一人ひとりの人間の安全・権利・尊厳を守ることを重視する考え方で、日本の外交方針のひとつです。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-3"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<div class="lesson-end">
+  <div class="end-title">🎉 L23 完了！公民の学習お疲れさまでした！</div>
+  <div class="links">
+    <a href="c01l23_practice.html" class="main-link">📝 練習問題へ</a>
+    <a href="civics_index.html" class="sub-link">📋 単元表へ</a>
+  </div>
+</div>
+<nav class="pagenav">
+  <a href="c01l22.html"><span class="label">◀ L22</span><span class="title">国際社会</span></a>
+  <a href="c01l23_practice.html" class="next"><span class="label">NEXT ▶</span><span class="title">練習問題</span></a>
+</nav>
+</main></div>
+
+<div class="fail-toast" id="fail-toast"></div>
+<div class="hanafubuki-overlay" id="hanafubuki"></div>
+<div class="pass-overlay" id="pass-overlay">
+  <div class="pass-dialog">
+    <div class="pass-emoji">🌸</div><h2>合　格！</h2>
+    <div class="pass-time" id="pass-time-display"></div>
+    <p id="pass-msg">全問正解！すばらしい！</p>
+    <button class="btn" onclick="closePass()">つぎへ進む</button>
+  </div>
+</div>
+<script>
+const RANKING_MAX=5;
+document.querySelectorAll('.stage.challenge').forEach(function(stage){
+  var sel=null,tmr=null,t0=0;
+  var cid=stage.dataset.chId,tsel=stage.dataset.target;
+  var wbEl=stage.querySelector('.wb-words'),telEl=stage.querySelector('.challenge-timer');
+  var bS=stage.querySelector('.ch-btn.start'),bJ=stage.querySelector('.ch-btn.judge');
+  var bE=stage.querySelector('.ch-btn.example'),bR=stage.querySelector('.ch-btn.reset'),bC=stage.querySelector('.ch-btn.cancel');
+  var rb=document.querySelector(tsel);
+  if(!rb)return;
+  function getBlanks(){return rb.querySelectorAll('.kw-blank');}
+  function getAnss(){return Array.from(getBlanks()).map(function(b){return b.dataset.a;});}
+  function stopTmr(){if(tmr){clearInterval(tmr);tmr=null;}}
+  function pickW(btn){stage.querySelectorAll('.wb-word').forEach(function(w){w.classList.remove('selected-word');});if(sel===btn){sel=null;return;}btn.classList.add('selected-word');sel=btn;}
+  function fillB(b){
+    if(!sel)return;
+    var prev=b.dataset.filled;
+    if(prev){stage.querySelectorAll('.wb-word').forEach(function(w){if(w.textContent===prev&&w.classList.contains('used'))w.classList.remove('used');});}
+    b.textContent=sel.textContent;b.dataset.filled=sel.textContent;
+    b.classList.add('selected');b.classList.remove('correct-blink','wrong-blink');
+    sel.classList.add('used');sel.classList.remove('selected-word');sel=null;
+  }
+  function endCh(ok){
+    stopTmr();stage.classList.remove('challenge-active');
+    if(bS)bS.style.display='';if(bJ)bJ.style.display='none';if(bE)bE.style.display='none';if(bR)bR.style.display='none';if(bC)bC.style.display='none';if(telEl)telEl.style.display='none';
+    if(!ok){var ans=getAnss();getBlanks().forEach(function(b,i){b.textContent=ans[i];});}
+  }
+  if(bS)bS.addEventListener('click',function(){
+    sel=null;stage.classList.add('challenge-active');
+    var ans=getAnss();
+    getBlanks().forEach(function(b){b.textContent='　　';b.classList.remove('selected','correct-blink','wrong-blink');b.dataset.filled='';});
+    var ws=chShuffle(Array.from(new Set(ans)));wbEl.innerHTML='';
+    ws.forEach(function(w){var btn=document.createElement('button');btn.className='wb-word';btn.textContent=w;btn.addEventListener('click',function(){pickW(btn);});wbEl.appendChild(btn);});
+    if(bS)bS.style.display='none';if(bJ)bJ.style.display='';if(bE)bE.style.display='';if(bR)bR.style.display='';if(bC)bC.style.display='';if(telEl)telEl.style.display='';
+    t0=Date.now();stopTmr();tmr=setInterval(function(){if(telEl)telEl.textContent=chFmt(Date.now()-t0);},100);
+    getBlanks().forEach(function(b){var f=b.cloneNode(true);b.parentNode.replaceChild(f,b);f.textContent='　　';f.dataset.filled='';f.classList.remove('selected','correct-blink','wrong-blink');f.addEventListener('click',function(){fillB(f);});});
+  });
+  if(bJ)bJ.addEventListener('click',function(){
+    var ans=getAnss();var ok=true;
+    getBlanks().forEach(function(b,i){
+      if(b.dataset.filled===ans[i]){b.classList.add('correct-blink');b.classList.remove('wrong-blink','selected');}
+      else{b.classList.add('wrong-blink');b.classList.remove('correct-blink','selected');ok=false;
+        var w=b.dataset.filled;
+        if(w){stage.querySelectorAll('.wb-word').forEach(function(bw){if(bw.textContent===w&&bw.classList.contains('used'))bw.classList.remove('used','selected-word');});b.textContent='　　';b.dataset.filled='';}
+      }
+    });
+    if(ok){stopTmr();var ms=Date.now()-t0;chSaveR(cid,ms);chShowR(cid);endCh(true);chShowPassC(chFmt(ms));}
+    else{chShowFT('まだ間違いがあります！');}
+  });
+  if(bE)bE.addEventListener('click',function(){stopTmr();var ans=getAnss();getBlanks().forEach(function(b,i){b.textContent=ans[i];b.dataset.filled=ans[i];b.classList.remove('selected','wrong-blink');b.classList.add('correct-blink');});stage.querySelectorAll('.wb-word').forEach(function(w){w.classList.add('used');});});
+  if(bR)bR.addEventListener('click',function(){stopTmr();endCh(false);setTimeout(function(){if(bS)bS.click();},80);});
+  if(bC)bC.addEventListener('click',function(){endCh(false);});
+});
+function chSaveR(id,ms){var k='gcr_l23_'+id;var a=JSON.parse(localStorage.getItem(k)||'[]');a.push(ms);a.sort(function(x,y){return x-y;});a=a.slice(0,RANKING_MAX);localStorage.setItem(k,JSON.stringify(a));}
+function chShowR(id){var k='gcr_l23_'+id;var a=JSON.parse(localStorage.getItem(k)||'[]');var ul=document.getElementById('ranking-'+id);if(ul)ul.innerHTML=a.map(function(ms,i){return '<li>'+(i+1)+'位：'+chFmt(ms)+'</li>';}).join('')||'<li>まだ記録がありません</li>';}
+function chFmt(ms){var s=Math.floor(ms/1000),d=Math.floor((ms%1000)/100);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'.'+d;}
+function chShowPassC(t){var el=document.getElementById('pass-time-display');if(el)el.textContent='⏱ '+t;showPass('チャレンジ完了！');}
+function chShowFT(msg){var t=document.getElementById('fail-toast');if(t){t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2500);}}
+function chShuffle(arr){for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;}return arr;}
+document.querySelectorAll('.minitest').forEach(function(mt){
+  var exp=mt.querySelector('.mt-exp');
+  var btns=mt.querySelectorAll('.mt-c');
+  btns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(btn.disabled)return;
+      btns.forEach(function(b){b.disabled=true;});
+      var ok=btn.dataset.correct==='true';
+      if(ok){btn.classList.add('correct');if(exp){exp.classList.add('show','ok');}miniHanafubuki();}
+      else{btn.classList.add('wrong');if(exp){exp.classList.add('show','ng');}btns.forEach(function(b){if(b.dataset.correct==='true')b.classList.add('correct');});}
+      checkBlockResult(mt.closest('.minitest-block'));
+    });
+  });
+});
+function checkBlockResult(block){
+  var tests=block.querySelectorAll('.minitest');
+  var resultEl=block.querySelector('.mt-block-result');
+  var correct=0,answered=0;
+  tests.forEach(function(t){var c=t.querySelector('.mt-c.correct,.mt-c.wrong');if(!c)return;answered++;if(c.classList.contains('correct'))correct++;});
+  if(answered<tests.length)return;
+  if(correct===tests.length){resultEl.innerHTML='🎉 全問正解！';resultEl.style.color='var(--success)';checkAllDone();}
+  else{resultEl.innerHTML=correct+'/'+tests.length+'問 正解。';resultEl.style.color='var(--danger)';}
+}
+function checkAllDone(){
+  var blocks=document.querySelectorAll('.minitest-block');var allDone=true;
+  blocks.forEach(function(b){var res=b.querySelector('.mt-block-result');if(!res||res.textContent.indexOf('全問正解')<0)allDone=false;});
+  if(allDone){launchFireworks();setTimeout(function(){showPass('全ミニテスト完了！');},600);}
+}
+function resetBlock(btn){
+  var block=btn.closest('.minitest-block');
+  block.querySelectorAll('.mt-c').forEach(function(b){b.classList.remove('correct','wrong');b.disabled=false;});
+  block.querySelectorAll('.mt-exp').forEach(function(e){e.classList.remove('show','ok','ng');});
+  var r=block.querySelector('.mt-block-result');if(r){r.innerHTML='';r.style.color='';}
+}
+function launchFireworks(){
+  var fwEl=document.getElementById('fireworks-overlay');
+  if(!fwEl){fwEl=document.createElement('div');fwEl.id='fireworks-overlay';fwEl.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden;';document.body.appendChild(fwEl);}
+  fwEl.innerHTML='';
+  var colors=['#f59e0b','#ef4444','#3b82f6','#10b981','#8b5cf6','#f97316','#ec4899','#facc15','#fff'];
+  for(var b=0;b<12;b++){
+    (function(b){setTimeout(function(){
+      var cx=15+Math.random()*70,cy=10+Math.random()*60;
+      var cnt=22+Math.floor(Math.random()*18);
+      var c1=colors[Math.floor(Math.random()*colors.length)];
+      var c2=colors[Math.floor(Math.random()*colors.length)];
+      for(var i=0;i<cnt;i++){
+        var angle=(360/cnt)*i+Math.random()*10;
+        var dist=60+Math.random()*90;
+        var rad=angle*Math.PI/180;
+        var p=document.createElement('div');
+        p.style.cssText='position:absolute;border-radius:50%;animation:fw-fly linear forwards;left:'+cx+'vw;top:'+cy+'vh;width:'+(3+Math.random()*5)+'px;height:'+(3+Math.random()*5)+'px;background:'+(i%2===0?c1:c2)+';--fx:'+(Math.cos(rad)*dist)+'px;--fy:'+(Math.sin(rad)*dist)+'px;animation-duration:'+(0.6+Math.random()*0.7)+'s;';
+        fwEl.appendChild(p);
+      }
+    },b*180);})(b);
+  }
+  setTimeout(function(){if(fwEl)fwEl.innerHTML='';},4500);
+}
+function miniHanafubuki(){
+  var c=document.getElementById('hanafubuki');
+  var p=['🌸','🏦','💹','✨','⭐','🎊','🎉','💮','🌷','🏆'];
+  for(var i=0;i<28;i++){
+    var el=document.createElement('div');el.className='petal';
+    el.textContent=p[Math.floor(Math.random()*p.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(1.2+Math.random()*1.5)+'s';
+    el.style.animationDelay=(Math.random()*0.6)+'s';
+    el.style.fontSize=(.8+Math.random()*1.0)+'em';
+    c.appendChild(el);
+  }
+  setTimeout(function(){Array.from(c.children).slice(0,28).forEach(function(el){el.remove();});},3000);
+}
+function showPass(msg){launchHanafubuki();document.getElementById('pass-msg').textContent=msg;document.getElementById('pass-overlay').classList.add('show');}
+function closePass(){document.getElementById('pass-overlay').classList.remove('show');}
+function launchHanafubuki(){
+  var c=document.getElementById('hanafubuki');c.innerHTML='';
+  var p=['🌸','🏦','💹','✨','⭐','🎊','🎉','💮','🌷','🎀','🏆','💰'];
+  for(var i=0;i<65;i++){
+    var el=document.createElement('div');el.className='petal';
+    el.textContent=p[Math.floor(Math.random()*p.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(2+Math.random()*2.5)+'s';
+    el.style.animationDelay=(Math.random()*1.5)+'s';
+    el.style.fontSize=(.9+Math.random()*1.2)+'em';
+    c.appendChild(el);
+  }
+  setTimeout(function(){c.innerHTML='';},5500);
+}
+document.querySelectorAll('.kw[data-tip]').forEach(function(kw){
+  kw.setAttribute('tabindex','0');
+  kw.addEventListener('touchstart',function(e){e.preventDefault();kw.focus();},{passive:false});
+});
+chShowR('u1');chShowR('u2');chShowR('u3');
+</script>
+</body>
+</html>

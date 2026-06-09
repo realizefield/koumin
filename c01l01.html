@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1 グローバル化① | GAMBA公民</title>
+<style>
+:root{
+  --primary:#1d4ed8;--primary-light:#dbeafe;--primary-mid:#3b82f6;
+  --accent:#f59e0b;--accent-light:#fef3c7;
+  --success:#16a34a;--success-light:#dcfce7;
+  --danger:#dc2626;--danger-light:#fee2e2;
+  --bg:#f0f4ff;--card:#fff;--border:#bfdbfe;
+  --text:#1e293b;--text-sub:#64748b;
+  --radius:12px;--shadow:0 2px 12px rgba(29,78,216,.10);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'BIZ UDPGothic','BIZ UDP Gothic','Meiryo',sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:15px;padding-bottom:80px;}
+
+/* ナビ */
+.topnav{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.82em;font-weight:700;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(29,78,216,.3);}
+.topnav .brand{opacity:.95;}
+.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;transition:.15s;}
+.topnav a:hover{color:#fff;}
+
+/* ヒーロー */
+.hero{background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 55%,#0ea5e9 100%);color:#fff;padding:24px 18px 20px;position:relative;overflow:hidden;}
+.hero::before{content:'🌏';position:absolute;right:16px;top:12px;font-size:4.5em;opacity:.13;line-height:1;transform:rotate(-10deg);pointer-events:none;}
+.crumb{font-size:.75em;opacity:.75;margin-bottom:6px;}
+.hero h1{font-size:clamp(1.25em,5vw,1.7em);font-weight:700;margin-bottom:6px;}
+.hero .sub{font-size:.83em;opacity:.88;line-height:1.6;}
+.hero .badges{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;}
+.hero .badge{display:inline-block;padding:3px 10px;border-radius:50px;font-size:.72em;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);}
+
+.wrap{max-width:720px;margin:0 auto;padding:0 12px;}
+
+/* ユニット */
+.unit{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);margin:16px 0;box-shadow:var(--shadow);overflow:hidden;}
+.unit-title{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:10px 16px;font-size:.9em;font-weight:700;display:flex;align-items:center;gap:8px;}
+.unit-title .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.25);font-size:.85em;font-weight:700;flex-shrink:0;}
+
+/* ステージ */
+.stage{padding:16px 16px 4px;}
+.stage-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.stage-label{font-size:.78em;font-weight:700;padding:3px 10px;border-radius:50px;background:var(--primary-light);color:var(--primary);}
+
+/* ボタン群 */
+.stage-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.audio-btn{font-family:inherit;background:var(--accent-light);border:1.5px solid var(--accent);color:#92400e;padding:5px 12px;border-radius:50px;font-size:.78em;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all .15s;}
+.audio-btn:hover{background:#fde68a;}
+.audio-btn.playing{background:#fcd34d;}
+
+/* チャレンジボタン */
+.ch-btn{font-family:inherit;padding:5px 12px;border-radius:50px;font-size:.78em;font-weight:700;cursor:pointer;transition:all .15s;border:1.5px solid;}
+.ch-btn.start{background:#eff6ff;border-color:var(--primary);color:var(--primary);}
+.ch-btn.start:hover{background:var(--primary);color:#fff;}
+.ch-btn.judge{background:#dcfce7;border-color:var(--success);color:var(--success);}
+.ch-btn.judge:hover{background:var(--success);color:#fff;}
+.ch-btn.example{background:#fef3c7;border-color:var(--accent);color:#92400e;}
+.ch-btn.reset{background:#f1f5f9;border-color:#94a3b8;color:#64748b;}
+.ch-btn.cancel{background:#fee2e2;border-color:var(--danger);color:var(--danger);}
+.challenge-timer{font-size:.82em;font-weight:700;color:var(--danger);min-width:48px;text-align:center;}
+
+/* read-box */
+.read-box{background:#f8faff;border:1px solid #c7d7fd;border-radius:10px;padding:14px 16px;margin-bottom:12px;font-size:.92em;line-height:1.85;}
+.read-box p{margin-bottom:.9em;}
+.read-box p:last-child{margin-bottom:0;}
+
+/* 語句ポップアップ（通常kw・チャレンジ中も有効） */
+.kw{color:var(--primary);font-weight:700;border-bottom:2px solid var(--primary-mid);cursor:pointer;position:relative;white-space:nowrap;}
+.kw[data-tip]:hover::after,.kw[data-tip]:focus::after,
+.challenge-active .kw[data-tip]:hover::after,.challenge-active .kw[data-tip]:focus::after{
+  content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);
+  transform:translateX(-50%);background:#1e3a8a;color:#fff;
+  font-size:.76em;font-weight:400;line-height:1.5;padding:6px 10px;border-radius:8px;
+  width:max-content;max-width:220px;white-space:normal;
+  box-shadow:0 4px 16px rgba(30,58,138,.3);z-index:300;pointer-events:none;
+  animation:fadeUp .15s ease;
+}
+.kw[data-tip]:hover::before,.kw[data-tip]:focus::before,
+.challenge-active .kw[data-tip]:hover::before,.challenge-active .kw[data-tip]:focus::before{
+  content:'';position:absolute;left:50%;bottom:calc(100% + 1px);
+  transform:translateX(-50%);border:5px solid transparent;
+  border-top-color:#1e3a8a;z-index:301;pointer-events:none;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateX(-50%) translateY(4px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+
+/* kw-blank（チャレンジ用空欄） */
+.kw-blank{
+  display:inline-block;min-width:4em;padding:1px 6px;
+  border-radius:4px;border-bottom:2px solid var(--primary-mid);
+  color:var(--primary);font-weight:700;cursor:default;
+  transition:background .2s;
+}
+/* チャレンジ中：kw-blank と kw[data-a] の両方を空欄化 */
+.challenge-active .kw-blank,
+.challenge-active .kw[data-a]{
+  background:#e0e7ff;color:transparent;
+  border:2px dashed var(--primary-mid);
+  border-radius:6px;cursor:pointer;min-width:5em;text-align:center;
+  display:inline-block;padding:1px 6px;
+}
+.challenge-active .kw-blank:hover,
+.challenge-active .kw[data-a]:hover{ background:#c7d2fe; }
+.challenge-active .kw-blank.selected,
+.challenge-active .kw[data-a].selected{ background:#fef9c3;color:var(--text);border-color:var(--accent); }
+.challenge-active .kw-blank.correct-blink,
+.challenge-active .kw[data-a].correct-blink{ background:#dcfce7;color:var(--success);border-color:var(--success); }
+.challenge-active .kw-blank.wrong-blink,
+.challenge-active .kw[data-a].wrong-blink{ background:#fee2e2;color:var(--danger);border-color:var(--danger); }
+/* チャレンジ中はkwのポップアップ矢印だけ非表示（ツールチップは残す） */
+.challenge-active .kw[data-a]{ border-bottom:none; }
+
+/* 語群バンク */
+.word-bank-inline{
+  display:none;
+  background:linear-gradient(135deg,#fffbeb,#fef3c7);
+  border:2px solid var(--accent);
+  border-radius:10px;padding:12px 14px;margin-bottom:10px;
+  box-shadow:0 2px 8px rgba(245,158,11,.2);
+}
+.challenge-active .word-bank-inline{display:block;animation:fadeIn .2s ease;}
+.wb-title{font-size:.8em;font-weight:700;color:#92400e;margin-bottom:10px;display:flex;align-items:center;gap:5px;}
+.wb-words{display:flex;gap:8px;flex-wrap:wrap;}
+.wb-word{
+  font-family:inherit;padding:6px 16px;border-radius:50px;
+  border:2px solid var(--accent);background:#fff;
+  font-size:.88em;font-weight:700;color:#92400e;
+  cursor:pointer;transition:all .15s;
+  box-shadow:0 1px 4px rgba(245,158,11,.15);
+}
+.wb-word:hover{background:var(--accent);color:#fff;transform:translateY(-1px);}
+.wb-word.used{opacity:.3;pointer-events:none;text-decoration:line-through;}
+.wb-word.selected-word{background:var(--accent);color:#fff;box-shadow:0 0 0 3px #fbbf24;transform:translateY(-1px);}
+
+/* ポイントボックス */
+.point-box{background:linear-gradient(135deg,#eff6ff,#fef9c3);border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin-bottom:14px;}
+.point-box .label{font-size:.8em;font-weight:700;color:#92400e;display:block;margin-bottom:6px;}
+.point-box ul{padding-left:0;list-style:none;}
+.point-box li{font-size:.88em;line-height:1.65;color:var(--text);padding:3px 0 3px 18px;position:relative;}
+.point-box li::before{content:'✦';position:absolute;left:0;color:var(--accent);font-size:.75em;top:5px;}
+
+/* ランキング */
+.ranking{padding:8px 16px 12px;border-top:1px solid var(--border);}
+.ranking h3{font-size:.82em;font-weight:700;color:var(--primary);margin-bottom:6px;}
+.ranking-list{list-style:none;font-size:.8em;color:var(--text-sub);}
+.ranking-list li{padding:2px 0;}
+
+/* ミニテスト */
+.minitest-block{border-top:1.5px solid var(--border);padding:14px 16px;background:#fafbff;}
+.mt-block-title{font-size:.82em;font-weight:700;color:var(--primary);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.minitest{background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.mt-stem{font-size:.88em;line-height:1.7;margin-bottom:8px;}
+.mt-num{font-weight:700;color:var(--primary);background:var(--primary-light);padding:1px 7px;border-radius:5px;margin-right:6px;font-size:.85em;}
+.mt-choices{display:flex;gap:6px;flex-wrap:wrap;}
+.mt-c{font-family:inherit;padding:6px 18px;border-radius:8px;border:2px solid var(--border);background:#fff;font-size:.88em;font-weight:700;color:var(--text-sub);cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;}
+.mt-c:hover{border-color:var(--primary-mid);color:var(--primary);}
+.mt-c.correct{background:var(--success-light);border-color:var(--success);color:var(--success);}
+.mt-c.wrong{background:var(--danger-light);border-color:var(--danger);color:var(--danger);}
+.mt-c:disabled{cursor:not-allowed;}
+.mt-exp{display:none;margin-top:8px;padding:8px 12px;background:#f0fdf4;border-left:3px solid var(--success);border-radius:0 8px 8px 0;font-size:.84em;line-height:1.65;}
+.mt-exp.show{display:block;animation:fadeIn .2s ease;}
+.mt-exp.wrong-exp{background:var(--danger-light);border-left-color:var(--danger);}
+.mt-block-result{text-align:center;font-size:.9em;font-weight:700;padding:8px;color:var(--text-sub);min-height:28px;}
+.mt-block-reset{font-family:inherit;background:#f1f5f9;border:1.5px solid #cbd5e1;color:#64748b;padding:5px 16px;border-radius:50px;cursor:pointer;font-size:.78em;margin-top:4px;}
+.mt-block-reset:hover{background:#e2e8f0;}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+
+/* ページナビ */
+.pagenav{display:flex;gap:8px;padding:16px 12px 0;max-width:720px;margin:0 auto;}
+.pagenav a{flex:1;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:12px 14px;text-decoration:none;color:var(--text);transition:all .15s;display:block;}
+.pagenav a:hover{border-color:var(--primary-mid);box-shadow:var(--shadow);}
+.pagenav a.next{text-align:right;border-color:var(--primary);background:var(--primary-light);}
+.pagenav a .label{display:block;font-size:.72em;color:var(--text-sub);margin-bottom:2px;}
+.pagenav a .title{display:block;font-size:.88em;font-weight:700;color:var(--primary);}
+
+/* まとめナビ */
+.lesson-end{background:var(--card);border:2px solid var(--accent);border-radius:var(--radius);padding:16px;margin:16px 0;text-align:center;}
+.lesson-end .end-title{font-size:.92em;font-weight:700;color:#92400e;margin-bottom:12px;}
+.lesson-end .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.lesson-end .links a{text-decoration:none;padding:8px 16px;border-radius:8px;font-size:.82em;font-weight:700;transition:.15s;border:1.5px solid;}
+.lesson-end .links a.main-link{background:var(--primary);color:#fff;border-color:var(--primary);}
+.lesson-end .links a.main-link:hover{background:#1e40af;}
+.lesson-end .links a.sub-link{background:#fff;color:var(--primary);border-color:var(--primary-mid);}
+.lesson-end .links a.sub-link:hover{background:var(--primary-light);}
+
+/* 花吹雪 */
+.hanafubuki-overlay{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;}
+.petal{position:absolute;top:-20px;animation:fall linear forwards;opacity:.9;}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);}80%{opacity:.9;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+
+/* 合格オーバーレイ */
+.pass-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s;}
+.pass-overlay.show{opacity:1;pointer-events:all;}
+.pass-dialog{background:#fff;border-radius:20px;padding:32px 28px;text-align:center;max-width:320px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,.25);transform:scale(.85);transition:transform .3s;}
+.pass-overlay.show .pass-dialog{transform:scale(1);}
+.pass-emoji{font-size:3em;margin-bottom:8px;}
+.pass-dialog h2{font-size:1.6em;font-weight:700;color:var(--success);margin-bottom:6px;}
+.pass-dialog p{font-size:.9em;color:var(--text-sub);margin-bottom:14px;}
+.pass-time{font-size:1.4em;font-weight:700;color:var(--primary);margin-bottom:8px;}
+.pass-dialog .btn{font-family:inherit;padding:10px 24px;border-radius:50px;font-size:.88em;font-weight:700;cursor:pointer;border:2px solid var(--primary);background:var(--primary);color:#fff;transition:.15s;}
+.pass-dialog .btn:hover{background:#1e40af;}
+
+/* fail toast */
+.fail-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#dc2626;color:#fff;padding:10px 20px;border-radius:50px;font-size:.84em;font-weight:700;opacity:0;pointer-events:none;transition:all .3s;z-index:500;white-space:nowrap;}
+.fail-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@media(max-width:480px){.stage{padding:12px 12px 4px;}.read-box{padding:12px 12px;}.mt-c{padding:5px 14px;font-size:.84em;}}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <span class="brand">🏛️ GAMBA 公民</span>
+  <span class="sep">|</span>
+  <a href="civics_index.html">📋 単元表</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumb">現代社会と私たちの生活 / L1</div>
+    <h1>グローバル化① <span style="font-size:.65em;opacity:.8;">★☆☆</span></h1>
+    <p class="sub">世界がひとつになるとはどういうことか、身近な例から学んでいきましょう。</p>
+    <div class="badges">
+      <span class="badge">⏱ 約5分</span>
+      <span class="badge">📖 2ユニット</span>
+      <span class="badge">✏️ ミニテスト4問</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+<!-- ユニット1 -->
+<div class="unit">
+  <div class="unit-title"><span class="num">1</span>世界がひとつになるとは？</div>
+  <div class="stage challenge" data-ch-id="u1" data-target="#u1-readbox">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <button class="audio-btn" onclick="playAudio('l01_u1',this)"><span>▶</span> 音声で聞く</button>
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― 語句をタップして選び、説明文の空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+
+    <div class="read-box" id="u1-readbox">
+      <p>みなさんは、スーパーマーケットで「アメリカ産」や「オーストラリア産」というシールがはってある肉や果物を見たことがありますか？</p>
+      <p>むかしは、日本で売られている食品の多くは日本で作られたものでした。でも今は、世界じゅうから届いたものが、あたりまえのように棚にならんでいます。</p>
+      <p>これはなぜでしょうか？</p>
+      <p>飛行機や<span class="kw" data-a="コンテナ船" data-tip="大きな箱型の入れ物に荷物を積んで、船や鉄道で運ぶしくみ。世界中の貿易に使われている。">コンテナ船</span>などの<span class="kw-blank" data-a="交通手段">交通手段</span>が発達して、外国から物を速く大量に運べるようになったからです。また、インターネットなどの<span class="kw-blank" data-a="通信手段">通信手段</span>も発達して、世界じゅうと一瞬で連絡がとれるようになりました。</p>
+      <p>このように、人や物、お金、情報などが、<span class="kw" data-a="国境" data-tip="それぞれの国の境界線のこと。これをこえて物や人が移動することを「国境をこえる」という。">国境</span>をこえて自由に動きまわり、世界がひとつになっていく動きを「<span class="kw-blank" data-a="グローバル化">グローバル化</span>」といいます。</p>
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ 覚えよう！</span>
+      <ul>
+        <li><strong>グローバル化</strong>……人・物・お金・情報が国境をこえて地球規模に広がっていくこと</li>
+        <li>進んだ理由……<strong>交通手段</strong>（飛行機・コンテナ船）と<strong>通信手段</strong>（インターネット）の発達</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ranking">
+    <h3>🏆 ベストタイム</h3>
+    <ul id="ranking-u1" class="ranking-list"></ul>
+  </div>
+
+  <div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト（全2問）</div>
+    <div class="minitest" data-correct="o">
+      <div class="mt-stem"><span class="mt-num">問1</span>グローバル化とは、人・物・お金・情報が国境をこえて地球規模に広がっていく動きのことである。</div>
+      <div class="mt-choices">
+        <button class="mt-c" data-v="o">○</button>
+        <button class="mt-c" data-v="x">×</button>
+      </div>
+      <div class="mt-exp">○ 正解です！「国境をこえる」「地球規模」がキーワードです。</div>
+    </div>
+    <div class="minitest" data-correct="x">
+      <div class="mt-stem"><span class="mt-num">問2</span>グローバル化が進んだ主な理由は、各国の法律が統一されたからである。</div>
+      <div class="mt-choices">
+        <button class="mt-c" data-v="o">○</button>
+        <button class="mt-c" data-v="x">×</button>
+      </div>
+      <div class="mt-exp wrong-exp">× 正解は「交通手段・通信手段の発達」です。法律の統一ではありません。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-1"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetMinitest(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<!-- ユニット2 -->
+<div class="unit">
+  <div class="unit-title"><span class="num">2</span>グローバル化で何が変わった？</div>
+  <div class="stage challenge" data-ch-id="u2" data-target="#u2-readbox">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <button class="audio-btn" onclick="playAudio('l01_u2',this)"><span>▶</span> 音声で聞く</button>
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― 語句をタップして選び、説明文の空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+
+    <div class="read-box" id="u2-readbox">
+      <p>グローバル化が進むと、わたしたちの身のまわりはどのように変わるのでしょうか？「人・物・お金・情報」の4つに分けて見てみましょう。</p>
+      <p>まず「<strong>人</strong>」の動きです。日本を訪れる外国人の数はここ数十年で大幅に増えました。また、日本に住む外国人も増え、<span class="kw" data-a="多文化社会" data-tip="さまざまな国の人や文化が共存する社会のこと。L5でくわしく学びます。">多文化社会</span>が進んでいます。</p>
+      <p>次に「<strong>物</strong>」です。スーパーには世界じゅうの食品がならび、日本の車や電化製品は世界じゅうで売られています。これが進んだことで「<span class="kw-blank" data-a="国際競争">国際競争</span>」が起こり、各国はそれぞれが得意な産業に力を入れる「<span class="kw-blank" data-a="国際分業">国際分業</span>」も進んでいます。</p>
+      <p>「<strong>お金</strong>」も国境をこえて動きます。外国の企業が日本に進出したり、日本の企業が外国に工場を建てたりします。</p>
+      <p>「<strong>情報</strong>」は、インターネットで世界じゅうと一瞬でやりとりできます。日本にいながら、外国のニュースや動画をリアルタイムで見ることができますね。</p>
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ 覚えよう！</span>
+      <ul>
+        <li>グローバル化で動くもの……<strong>人・物・お金・情報</strong>（4つセットで！）</li>
+        <li><strong>国際競争</strong>……商品の質や価格で国どうしが競い合うこと</li>
+        <li><strong>国際分業</strong>……各国が得意な産業に集中し、貿易でやりとりすること</li>
+        <li>課題……<span class="kw" data-tip="自国の食料を自国でどれだけまかなえるかの割合。日本はカロリーベースで約38%と低い。">食料自給率</span>の低下、格差の拡大など（L2でくわしく）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ranking">
+    <h3>🏆 ベストタイム</h3>
+    <ul id="ranking-u2" class="ranking-list"></ul>
+  </div>
+
+  <div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト（全2問）</div>
+    <div class="minitest" data-correct="o">
+      <div class="mt-stem"><span class="mt-num">問3</span>グローバル化によって動くものは「人・物・お金・情報」の4つである。</div>
+      <div class="mt-choices">
+        <button class="mt-c" data-v="o">○</button>
+        <button class="mt-c" data-v="x">×</button>
+      </div>
+      <div class="mt-exp">○ 正解！「人・物・お金・情報」はグローバル化の説明でよく出る4つです。</div>
+    </div>
+    <div class="minitest" data-correct="x">
+      <div class="mt-stem"><span class="mt-num">問4</span>各国が得意な産業に集中し貿易でやりとりする分業のしくみを「国際競争」という。</div>
+      <div class="mt-choices">
+        <button class="mt-c" data-v="o">○</button>
+        <button class="mt-c" data-v="x">×</button>
+      </div>
+      <div class="mt-exp wrong-exp">× 正しくは「<strong>国際分業</strong>」です。「国際競争」は品質・価格を競い合うことです。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-2"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetMinitest(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<div class="lesson-end">
+  <div class="end-title">🎉 L1 完了！ 次に進もう</div>
+  <div class="links">
+    <a href="c01l01_practice.html" class="main-link">📝 練習問題へ</a>
+    <a href="c01l02.html" class="sub-link">▶ L2へ</a>
+    <a href="civics_index.html" class="sub-link">📋 単元表へ</a>
+  </div>
+</div>
+
+<nav class="pagenav">
+  <a href="civics_index.html"><span class="label">◀ 単元表</span><span class="title">全単元一覧</span></a>
+  <a href="c01l01_practice.html" class="next"><span class="label">NEXT ▶</span><span class="title">練習問題</span></a>
+</nav>
+
+</main>
+</div>
+
+<div class="hanafubuki-overlay" id="hanafubuki"></div>
+
+<div class="pass-overlay" id="pass-overlay">
+  <div class="pass-dialog">
+    <div class="pass-emoji">🌸</div>
+    <h2>合　格！</h2>
+    <p>全問正解！よくできました！</p>
+    <div class="pass-time" id="pass-time-display"></div>
+    <button class="btn" onclick="closePass()">つぎへ進む</button>
+  </div>
+</div>
+
+<div class="fail-toast" id="fail-toast"></div>
+
+<script>
+/* ======================================================
+   チャレンジ機能 ― ユニットごとに完全独立
+   ====================================================== */
+const RANKING_MAX = 5;
+
+document.querySelectorAll('.stage.challenge').forEach(stage => {
+
+  /* ── このユニット専用の状態変数（クロージャで完全独立） ── */
+  let mySelectedWord = null;
+  let myTimer        = null;
+  let myStart        = 0;
+
+  /* ── 要素取得 ── */
+  const chId      = stage.dataset.chId;
+  const targetSel = stage.dataset.target;
+  const wbWords   = stage.querySelector('.wb-words');
+  const timerEl   = stage.querySelector('.challenge-timer');
+  const btnStart  = stage.querySelector('.ch-btn.start');
+  const btnJudge  = stage.querySelector('.ch-btn.judge');
+  const btnExample= stage.querySelector('.ch-btn.example');
+  const btnReset  = stage.querySelector('.ch-btn.reset');
+  const btnCancel = stage.querySelector('.ch-btn.cancel');
+
+  /* read-box と空欄・正解リスト
+     kw-blank（穴埋め専用）と kw[data-a]（ポップアップ兼穴埋め）の両方を対象にする */
+  const readBox = document.querySelector(targetSel) || stage.querySelector('.read-box');
+  const blanks  = readBox.querySelectorAll('.kw-blank, .kw[data-a]');
+  const answers = Array.from(blanks).map(b => b.dataset.a);
+
+  /* ── タイマー停止（このユニット専用） ── */
+  function stopMyTimer(){
+    if(myTimer){ clearInterval(myTimer); myTimer = null; }
+  }
+
+  /* ── 語群ワード選択 ── */
+  function selectWord(btn){
+    stage.querySelectorAll('.wb-word').forEach(w => w.classList.remove('selected-word'));
+    if(mySelectedWord === btn){
+      mySelectedWord = null;
+      return;
+    }
+    btn.classList.add('selected-word');
+    mySelectedWord = btn;
+  }
+
+  /* ── 空欄に語句を入れる ── */
+  function fillBlank(blank){
+    if(!mySelectedWord) return;
+    /* 既に埋まっていれば語群に戻す */
+    const prev = blank.dataset.filled;
+    if(prev){
+      stage.querySelectorAll('.wb-word').forEach(w => {
+        if(w.textContent === prev && w.classList.contains('used')){
+          w.classList.remove('used');
+        }
+      });
+    }
+    blank.textContent    = mySelectedWord.textContent;
+    blank.dataset.filled = mySelectedWord.textContent;
+    blank.classList.add('selected');
+    blank.classList.remove('correct-blink','wrong-blink');
+    mySelectedWord.classList.add('used');
+    mySelectedWord.classList.remove('selected-word');
+    mySelectedWord = null;
+  }
+
+  /* ── チャレンジ終了（共通処理） ── */
+  function endChallenge(success){
+    stopMyTimer();
+    stage.classList.remove('challenge-active');
+    btnStart.style.display   = '';
+    btnJudge.style.display   = 'none';
+    btnExample.style.display = 'none';
+    btnReset.style.display   = 'none';
+    btnCancel.style.display  = 'none';
+    timerEl.style.display    = 'none';
+    if(!success){
+      const currentBlanks = readBox.querySelectorAll('.kw-blank, .kw[data-a]');
+      currentBlanks.forEach((b,i) => { b.textContent = answers[i]; });
+    }
+  }
+
+  /* ======== イベント登録 ======== */
+
+  /* チャレンジ開始 */
+  btnStart.addEventListener('click', () => {
+    mySelectedWord = null;
+    stage.classList.add('challenge-active');
+
+    /* 空欄リセット */
+    blanks.forEach(b => {
+      b.textContent = '　　　';
+      b.classList.remove('selected','correct-blink','wrong-blink');
+      b.dataset.filled = '';
+    });
+
+    /* 語群生成（シャッフル） */
+    const words = shuffle([...answers]);
+    wbWords.innerHTML = '';
+    words.forEach(w => {
+      const btn = document.createElement('button');
+      btn.className   = 'wb-word';
+      btn.textContent = w;
+      btn.addEventListener('click', () => selectWord(btn));
+      wbWords.appendChild(btn);
+    });
+
+    /* ボタン切り替え */
+    btnStart.style.display   = 'none';
+    btnJudge.style.display   = '';
+    btnExample.style.display = '';
+    btnReset.style.display   = '';
+    btnCancel.style.display  = '';
+    timerEl.style.display    = '';
+
+    /* タイマー開始 */
+    myStart = Date.now();
+    stopMyTimer();
+    myTimer = setInterval(() => {
+      timerEl.textContent = formatTime(Date.now() - myStart);
+    }, 100);
+
+    /* 空欄クリック登録（重複防止のため cloneNode で差し替え） */
+    blanks.forEach(blank => {
+      const fresh = blank.cloneNode(true);
+      blank.parentNode.replaceChild(fresh, blank);
+      /* blanks は NodeList で固定なので fresh を直接参照 */
+      fresh.addEventListener('click', () => fillBlank(fresh));
+    });
+    /* blanks を更新 */
+    const refreshed = readBox.querySelectorAll('.kw-blank, .kw[data-a]');
+    refreshed.forEach(b => {
+      b.textContent    = '　　　';
+      b.dataset.filled = '';
+      b.classList.remove('selected','correct-blink','wrong-blink');
+    });
+  });
+
+  /* 判定 */
+  btnJudge.addEventListener('click', () => {
+    const currentBlanks = readBox.querySelectorAll('.kw-blank, .kw[data-a]');
+    let allOk = true;
+    currentBlanks.forEach((b,i) => {
+      if(b.dataset.filled === answers[i]){
+        b.classList.add('correct-blink');
+        b.classList.remove('wrong-blink','selected');
+      } else {
+        b.classList.add('wrong-blink');
+        b.classList.remove('correct-blink','selected');
+        allOk = false;
+      }
+    });
+    if(allOk){
+      stopMyTimer();
+      const ms = Date.now() - myStart;
+      saveRanking(chId, ms);
+      showRanking(chId);
+      endChallenge(true);
+      showPassFromChallenge(formatTime(ms));
+    } else {
+      showFailToast('まだ間違いがあります！語句を確認してね');
+    }
+  });
+
+  /* 手本 */
+  btnExample.addEventListener('click', () => {
+    stopMyTimer();
+    const currentBlanks = readBox.querySelectorAll('.kw-blank, .kw[data-a]');
+    currentBlanks.forEach((b,i) => {
+      b.textContent    = answers[i];
+      b.dataset.filled = answers[i];
+      b.classList.remove('selected','wrong-blink');
+      b.classList.add('correct-blink');
+    });
+    stage.querySelectorAll('.wb-word').forEach(w => w.classList.add('used'));
+  });
+
+  /* リセット */
+  btnReset.addEventListener('click', () => {
+    stopMyTimer();
+    endChallenge(false);
+    /* 少し待ってから再スタート */
+    setTimeout(() => btnStart.click(), 80);
+  });
+
+  /* 中断 */
+  btnCancel.addEventListener('click', () => {
+    endChallenge(false);
+  });
+
+});
+
+/* ランキング保存・表示 */
+function saveRanking(id, ms){
+  const key = 'gamba_civics_rank_' + id;
+  let arr = JSON.parse(localStorage.getItem(key) || '[]');
+  arr.push(ms);
+  arr.sort((a,b) => a-b);
+  arr = arr.slice(0, RANKING_MAX);
+  localStorage.setItem(key, JSON.stringify(arr));
+}
+function showRanking(id){
+  const key = 'gamba_civics_rank_' + id;
+  const arr = JSON.parse(localStorage.getItem(key) || '[]');
+  const ul  = document.getElementById('ranking-' + id);
+  if(!ul) return;
+  ul.innerHTML = arr.map((ms,i) =>
+    `<li>${i+1}位：${formatTime(ms)}</li>`
+  ).join('') || '<li>まだ記録がありません</li>';
+}
+
+/* 時間フォーマット */
+function formatTime(ms){
+  const s   = Math.floor(ms / 1000);
+  const ds  = Math.floor((ms % 1000) / 100);
+  const min = Math.floor(s / 60);
+  const sec = s % 60;
+  return `${min}:${String(sec).padStart(2,'0')}.${ds}`;
+}
+
+/* シャッフル */
+function shuffle(arr){
+  for(let i = arr.length-1; i > 0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+  return arr;
+}
+
+// ページ読込時にランキング表示
+['u1','u2'].forEach(id => showRanking(id));
+
+/* ======================================================
+   ミニテスト
+   ====================================================== */
+document.querySelectorAll('.minitest').forEach(mt => {
+  const correct = mt.dataset.correct;
+  const exp  = mt.querySelector('.mt-exp');
+  const btns = mt.querySelectorAll('.mt-c');
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if(btn.disabled) return;
+      btns.forEach(b => b.disabled = true);
+      if(btn.dataset.v === correct){
+        btn.classList.add('correct');
+        exp.classList.add('show');
+        exp.classList.remove('wrong-exp');
+      } else {
+        btn.classList.add('wrong');
+        exp.classList.add('show','wrong-exp');
+        btns.forEach(b => { if(b.dataset.v === correct) b.classList.add('correct'); });
+      }
+      checkBlockResult(mt.closest('.minitest-block'));
+    });
+  });
+});
+
+function checkBlockResult(block){
+  const tests = block.querySelectorAll('.minitest');
+  const resultEl = block.querySelector('.mt-block-result');
+  let correct = 0, answered = 0;
+  tests.forEach(t => {
+    const c = t.querySelector('.mt-c.correct, .mt-c.wrong');
+    if(!c) return;
+    answered++;
+    if(c.classList.contains('correct')) correct++;
+  });
+  if(answered < tests.length) return;
+  if(correct === tests.length){
+    resultEl.innerHTML = '🎉 全問正解！すばらしい！';
+    resultEl.style.color = 'var(--success)';
+    checkAllMiniTests();
+  } else {
+    resultEl.innerHTML = `${correct}/${tests.length}問 正解。もう一度チャレンジしよう！`;
+    resultEl.style.color = 'var(--danger)';
+  }
+}
+
+function checkAllMiniTests(){
+  const all = document.querySelectorAll('.minitest');
+  let ok = true;
+  all.forEach(t => { if(!t.querySelector('.mt-c.correct')) ok = false; });
+  if(ok) setTimeout(() => showPass('ミニテスト全問正解！'), 400);
+}
+
+function resetMinitest(btn){
+  const block = btn.closest('.minitest-block');
+  block.querySelectorAll('.mt-c').forEach(b => {
+    b.classList.remove('correct','wrong');
+    b.disabled = false;
+  });
+  block.querySelectorAll('.mt-exp').forEach(e => e.classList.remove('show','wrong-exp'));
+  const r = block.querySelector('.mt-block-result');
+  if(r){ r.innerHTML=''; r.style.color=''; }
+}
+
+/* ======================================================
+   合格・花吹雪
+   ====================================================== */
+function showPassFromChallenge(time){
+  document.getElementById('pass-time-display').textContent = '⏱ ' + time;
+  showPass('チャレンジ完了！');
+}
+function showPass(msg){
+  launchHanafubuki();
+  const overlay = document.getElementById('pass-overlay');
+  overlay.querySelector('p').textContent = msg;
+  overlay.classList.add('show');
+}
+function closePass(){
+  document.getElementById('pass-overlay').classList.remove('show');
+}
+
+function launchHanafubuki(){
+  const c = document.getElementById('hanafubuki');
+  c.innerHTML = '';
+  const p = ['🌸','🌺','🌼','✨','⭐','🎊','🎉','💮','🌷','🎀'];
+  for(let i=0;i<65;i++){
+    const el = document.createElement('div');
+    el.className = 'petal';
+    el.textContent = p[Math.floor(Math.random()*p.length)];
+    el.style.left = Math.random()*100+'vw';
+    el.style.animationDuration = (2+Math.random()*2.5)+'s';
+    el.style.animationDelay   = (Math.random()*1.5)+'s';
+    el.style.fontSize = (.9+Math.random()*1.2)+'em';
+    c.appendChild(el);
+  }
+  setTimeout(()=>{ c.innerHTML=''; }, 5500);
+}
+
+/* ======================================================
+   fail toast
+   ====================================================== */
+function showFailToast(msg){
+  const t = document.getElementById('fail-toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=> t.classList.remove('show'), 2500);
+}
+
+/* ======================================================
+   音声再生
+   ====================================================== */
+function playAudio(id, btn){
+  const audio = new Audio('audio/' + id + '.mp3');
+  audio.onerror = () => {
+    if(btn){ btn.innerHTML='<span>▶</span> 音声で聞く'; }
+  };
+  if(btn) btn.classList.add('playing');
+  audio.play();
+  audio.onended = () => { if(btn) btn.classList.remove('playing'); };
+}
+
+/* ======================================================
+   語句ポップアップ タッチ対応
+   ====================================================== */
+document.querySelectorAll('.kw[data-tip]').forEach(kw => {
+  kw.setAttribute('tabindex','0');
+  kw.addEventListener('touchstart', e => {
+    e.preventDefault(); kw.focus();
+  }, {passive:false});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L19 金融・景気・為替 | GAMBA公民</title>
+<style>
+:root{--primary:#1d4ed8;--primary-light:#dbeafe;--primary-mid:#3b82f6;--accent:#f59e0b;--accent-light:#fef3c7;--success:#16a34a;--success-light:#dcfce7;--danger:#dc2626;--danger-light:#fee2e2;--bg:#f0f4ff;--card:#fff;--border:#bfdbfe;--text:#1e293b;--text-sub:#64748b;--radius:12px;--shadow:0 2px 12px rgba(29,78,216,.10);}
+*{box-sizing:border-box;margin:0;padding:0;}*::before,*::after{box-sizing:inherit;}
+body{font-family:'BIZ UDPGothic','BIZ UDP Gothic','Meiryo',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;font-size:15px;padding-bottom:80px;}
+.topnav{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.82em;font-weight:700;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(29,78,216,.3);}
+.topnav .sep{opacity:.4;}.topnav a{color:#bfdbfe;text-decoration:none;}.topnav a:hover{color:#fff;}
+.hero{background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 50%,#3b82f6 100%);color:#fff;padding:24px 18px 20px;position:relative;overflow:hidden;}
+.hero::before{content:'🏦';position:absolute;right:16px;top:12px;font-size:4.5em;opacity:.13;pointer-events:none;}
+.crumb{font-size:.75em;opacity:.75;margin-bottom:6px;}
+.hero h1{font-size:clamp(1.25em,5vw,1.7em);font-weight:700;margin-bottom:6px;}
+.hero .sub{font-size:.83em;opacity:.88;line-height:1.6;}
+.hero .badges{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;}
+.hero .badge{display:inline-block;padding:3px 10px;border-radius:50px;font-size:.72em;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);}
+.wrap{max-width:720px;margin:0 auto;padding:0 12px;}
+.unit{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);margin:16px 0;box-shadow:var(--shadow);}
+.unit-title{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:10px 16px;font-size:.9em;font-weight:700;display:flex;align-items:center;gap:8px;border-radius:var(--radius) var(--radius) 0 0;}
+.unit-title .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.25);font-size:.85em;font-weight:700;flex-shrink:0;}
+.stage{padding:16px 16px 4px;}
+.stage-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.stage-label{font-size:.78em;font-weight:700;padding:3px 10px;border-radius:50px;background:var(--primary-light);color:var(--primary);}
+.stage-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.ch-btn{font-family:inherit;padding:5px 12px;border-radius:50px;font-size:.78em;font-weight:700;cursor:pointer;transition:all .15s;border:1.5px solid;}
+.ch-btn.start{background:#eff6ff;border-color:var(--primary);color:var(--primary);}
+.ch-btn.start:hover{background:var(--primary);color:#fff;}
+.ch-btn.judge{background:#dcfce7;border-color:var(--success);color:var(--success);}
+.ch-btn.judge:hover{background:var(--success);color:#fff;}
+.ch-btn.example{background:#fef3c7;border-color:var(--accent);color:#92400e;}
+.ch-btn.reset{background:#f1f5f9;border-color:#94a3b8;color:#64748b;}
+.ch-btn.cancel{background:#fee2e2;border-color:var(--danger);color:var(--danger);}
+.challenge-timer{font-size:.82em;font-weight:700;color:var(--danger);min-width:48px;text-align:center;}
+.word-bank-inline{display:none;background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px solid var(--accent);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.challenge-active .word-bank-inline{display:block;animation:fadeIn .2s ease;}
+.wb-title{font-size:.8em;font-weight:700;color:#92400e;margin-bottom:10px;}
+.wb-words{display:flex;gap:8px;flex-wrap:wrap;}
+.wb-word{font-family:inherit;padding:6px 16px;border-radius:50px;border:2px solid var(--accent);background:#fff;font-size:.88em;font-weight:700;color:#92400e;cursor:pointer;transition:all .15s;}
+.wb-word:hover{background:var(--accent);color:#fff;transform:translateY(-1px);}
+.wb-word.used{opacity:.3;pointer-events:none;text-decoration:line-through;}
+.wb-word.selected-word{background:var(--accent);color:#fff;box-shadow:0 0 0 3px #fbbf24;transform:translateY(-1px);}
+.read-box{background:#f8faff;border:1px solid #c7d7fd;border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:.92em;line-height:1.85;}
+.read-box p{margin-bottom:.85em;}.read-box p:last-child{margin-bottom:0;}
+.kw{color:var(--primary);font-weight:700;border-bottom:2px solid var(--primary-mid);cursor:pointer;position:relative;white-space:nowrap;}
+.kw[data-tip]:hover::after,.kw[data-tip]:focus::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);background:#1e3a8a;color:#fff;font-size:.76em;font-weight:400;line-height:1.55;padding:7px 11px;border-radius:8px;width:max-content;max-width:260px;white-space:normal;box-shadow:0 4px 16px rgba(30,58,138,.3);z-index:300;pointer-events:none;animation:fadeUp .15s ease;}
+.kw[data-tip]:hover::before,.kw[data-tip]:focus::before{content:'';position:absolute;left:50%;bottom:calc(100% + 1px);transform:translateX(-50%);border:5px solid transparent;border-top-color:#1e3a8a;z-index:301;pointer-events:none;}
+@keyframes fadeUp{from{opacity:0;transform:translateX(-50%) translateY(4px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+.kw-blank{display:inline-block;min-width:4em;padding:1px 6px;border-radius:4px;border-bottom:2px solid var(--primary-mid);color:var(--primary);font-weight:700;cursor:default;}
+.challenge-active .kw-blank{background:#e0e7ff;color:transparent;border:2px dashed var(--primary-mid);border-radius:6px;cursor:pointer;min-width:5em;text-align:center;display:inline-block;padding:1px 6px;}
+.challenge-active .kw-blank:hover{background:#c7d2fe;}
+.challenge-active .kw-blank.selected{background:#fef9c3;color:var(--text);border-color:var(--accent);}
+.challenge-active .kw-blank.correct-blink{background:#dcfce7;color:var(--success);border-color:var(--success);}
+.challenge-active .kw-blank.wrong-blink{background:#fee2e2;color:var(--danger);border-color:var(--danger);}
+/* カード・表 */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+.ig-card{background:#fff;border:1.5px solid var(--border);border-radius:9px;padding:10px 12px;font-size:.86em;line-height:1.65;}
+.ig-card .ig-head{font-weight:700;color:var(--primary);display:block;margin-bottom:4px;}
+.role-table{width:100%;border-collapse:collapse;font-size:.85em;margin-bottom:14px;}
+.role-table th{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:8px 10px;text-align:left;font-size:.84em;}
+.role-table td{padding:8px 10px;border:1px solid #dbeafe;vertical-align:top;line-height:1.65;}
+.role-table tr:nth-child(even) td{background:#f8faff;}
+.role-table .row-label{font-weight:700;color:#1e3a8a;background:#dbeafe;text-align:center;width:90px;}
+.flow-box{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:2px solid #93c5fd;border-radius:12px;padding:14px 16px;margin-bottom:14px;}
+.flow-title{font-size:.84em;font-weight:700;color:#1e3a8a;margin-bottom:10px;}
+.flow-row{display:flex;align-items:stretch;font-size:.86em;margin-bottom:4px;}
+.flow-label{width:90px;background:#1d4ed8;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:.82em;border-radius:6px 0 0 6px;padding:6px 4px;flex-shrink:0;}
+.flow-body{flex:1;background:#fff;border:1.5px solid #93c5fd;border-left:none;border-radius:0 6px 6px 0;padding:7px 12px;line-height:1.65;}
+.flow-arrow{text-align:center;font-size:.8em;color:#1d4ed8;padding:2px 0;}
+.exchange-table{width:100%;border-collapse:collapse;font-size:.84em;margin-bottom:14px;}
+.exchange-table th{background:#1d4ed8;color:#fff;padding:7px 10px;text-align:center;font-size:.84em;}
+.exchange-table td{padding:7px 10px;border:1px solid #dbeafe;text-align:center;vertical-align:middle;}
+.exchange-table tr:nth-child(even) td{background:#f0f9ff;}
+.exchange-table .row-label{font-weight:700;background:#dbeafe;color:#1e3a8a;}
+.badge-ok{display:inline-block;background:#dcfce7;color:#15803d;font-size:.8em;font-weight:700;padding:1px 7px;border-radius:4px;}
+.badge-ng{display:inline-block;background:#fee2e2;color:#dc2626;font-size:.8em;font-weight:700;padding:1px 7px;border-radius:4px;}
+.note-box{background:#f0fdf4;border:1.5px dashed #86efac;border-radius:8px;padding:9px 12px;margin:8px 0;font-size:.84em;color:#065f46;}
+.point-box{background:linear-gradient(135deg,#eff6ff,#fef9c3);border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin-bottom:14px;}
+.point-box .label{font-size:.8em;font-weight:700;color:#92400e;display:block;margin-bottom:6px;}
+.point-box ul{padding-left:0;list-style:none;}
+.point-box li{font-size:.88em;line-height:1.7;color:var(--text);padding:2px 0 2px 16px;position:relative;}
+.point-box li::before{content:'✦';position:absolute;left:0;color:var(--accent);font-size:.75em;top:5px;}
+.ranking{padding:8px 16px 12px;border-top:1px solid var(--border);}
+.ranking h3{font-size:.82em;font-weight:700;color:var(--primary);margin-bottom:6px;}
+.ranking-list{list-style:none;font-size:.8em;color:var(--text-sub);}
+.ranking-list li{padding:2px 0;}
+.minitest-block{border-top:1.5px solid var(--border);padding:14px 16px;background:#fafbff;}
+.mt-block-title{font-size:.82em;font-weight:700;color:var(--primary);margin-bottom:10px;}
+.minitest{background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.mt-stem{font-size:.88em;line-height:1.75;margin-bottom:10px;}
+.mt-num{font-weight:700;color:var(--primary);background:var(--primary-light);padding:1px 7px;border-radius:5px;margin-right:6px;font-size:.85em;}
+.mt-choices{display:flex;flex-direction:column;gap:6px;}
+.mt-c{font-family:inherit;width:100%;text-align:left;padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);background:#fff;font-size:.87em;color:var(--text);cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;display:flex;align-items:flex-start;gap:8px;line-height:1.6;}
+.mt-c:hover:not(:disabled){border-color:var(--primary-mid);background:var(--primary-light);transform:translateX(2px);}
+.mt-c .cl{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#dbeafe;color:#1e3a8a;font-size:.78em;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.mt-c .ct{flex:1;}
+.mt-c.correct{background:var(--success-light);border-color:var(--success);color:var(--success);}
+.mt-c.correct .cl{background:var(--success);color:#fff;}
+.mt-c.wrong{background:var(--danger-light);border-color:var(--danger);color:var(--danger);}
+.mt-c.wrong .cl{background:var(--danger);color:#fff;}
+.mt-c:disabled{cursor:not-allowed;transform:none;}
+.mt-exp{display:none;margin-top:8px;padding:9px 13px;border-radius:8px;font-size:.85em;line-height:1.7;}
+.mt-exp.show{display:block;animation:fadeIn .2s ease;}
+.mt-exp.ok{background:var(--success-light);border-left:3px solid var(--success);}
+.mt-exp.ng{background:var(--danger-light);border-left:3px solid var(--danger);}
+.mt-block-result{text-align:center;font-size:.9em;font-weight:700;padding:8px;color:var(--text-sub);min-height:28px;}
+.mt-block-reset{font-family:inherit;background:#f1f5f9;border:1.5px solid #cbd5e1;color:#64748b;padding:5px 16px;border-radius:50px;cursor:pointer;font-size:.78em;margin-top:4px;}
+.mt-block-reset:hover{background:#e2e8f0;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+.fireworks-overlay{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden;}
+.fw-particle{position:absolute;border-radius:50%;animation:fw-fly linear forwards;}
+@keyframes fw-fly{0%{transform:translate(0,0) scale(1);opacity:1;}100%{transform:translate(var(--fx),var(--fy)) scale(0);opacity:0;}}
+.fail-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#dc2626;color:#fff;padding:10px 20px;border-radius:50px;font-size:.84em;font-weight:700;opacity:0;pointer-events:none;transition:all .3s;z-index:500;white-space:nowrap;}
+.fail-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.pass-time{font-size:1.4em;font-weight:700;color:var(--primary);margin-bottom:8px;}
+.lesson-end{background:var(--card);border:2px solid var(--accent);border-radius:var(--radius);padding:16px;margin:16px 0;text-align:center;}
+.lesson-end .end-title{font-size:.92em;font-weight:700;color:#92400e;margin-bottom:12px;}
+.lesson-end .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.lesson-end .links a{text-decoration:none;padding:8px 16px;border-radius:8px;font-size:.82em;font-weight:700;transition:.15s;border:1.5px solid;}
+.lesson-end .links a.main-link{background:var(--primary);color:#fff;border-color:var(--primary);}
+.lesson-end .links a.sub-link{background:#fff;color:var(--primary);border-color:var(--primary-mid);}
+.pagenav{display:flex;gap:8px;padding:16px 12px 0;max-width:720px;margin:0 auto;}
+.pagenav a{flex:1;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:12px 14px;text-decoration:none;color:var(--text);transition:all .15s;display:block;}
+.pagenav a:hover{border-color:var(--primary-mid);box-shadow:var(--shadow);}
+.pagenav a.next{text-align:right;border-color:var(--primary);background:var(--primary-light);}
+.pagenav a .label{display:block;font-size:.72em;color:var(--text-sub);margin-bottom:2px;}
+.pagenav a .title{display:block;font-size:.88em;font-weight:700;color:var(--primary);}
+.hanafubuki-overlay{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;}
+.petal{position:absolute;top:-20px;animation:fall linear forwards;opacity:.9;}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);}80%{opacity:.9;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+.pass-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s;}
+.pass-overlay.show{opacity:1;pointer-events:all;}
+.pass-dialog{background:#fff;border-radius:20px;padding:32px 28px;text-align:center;max-width:320px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,.25);transform:scale(.85);transition:transform .3s;}
+.pass-overlay.show .pass-dialog{transform:scale(1);}
+.pass-emoji{font-size:3em;margin-bottom:8px;}
+.pass-dialog h2{font-size:1.6em;font-weight:700;color:var(--success);margin-bottom:6px;}
+.pass-dialog p{font-size:.9em;color:var(--text-sub);margin-bottom:14px;}
+.pass-dialog .btn{font-family:inherit;padding:10px 24px;border-radius:50px;font-size:.88em;font-weight:700;cursor:pointer;border:2px solid var(--primary);background:var(--primary);color:#fff;}
+@media(max-width:480px){.stage{padding:12px 12px 4px;}.role-table,.exchange-table{font-size:.77em;}.info-grid{grid-template-columns:1fr;}.mt-c{font-size:.84em;}}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <span class="brand">🏛️ GAMBA 公民</span><span class="sep">|</span>
+  <a href="civics_index.html">📋 単元表</a>
+  <a href="c01l18.html">◀ L18へ</a>
+</nav>
+<header class="hero">
+  <div class="wrap">
+    <div class="crumb">財政・経済 / L19【第6章】</div>
+    <h1>金融・景気・為替</h1>
+    <p class="sub">日本銀行の役割・金融政策・インフレとデフレ・円高と円安のしくみを学びます。</p>
+    <div class="badges">
+      <span class="badge">⏱ 約8分</span>
+      <span class="badge">📖 3ユニット</span>
+      <span class="badge">✏️ ミニテスト各4問</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><main>
+
+<!-- ユニット1: 日本銀行の役割 -->
+<div class="unit">
+  <div class="unit-title"><span class="num">1</span>日本銀行の役割</div>
+  <div class="stage challenge" data-ch-id="u1" data-target="#l19-u1">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― タップして選び、空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+    <div class="read-box" id="l19-u1">
+      <p>国全体のお金の流れを管理するためには、特別な銀行が必要です。日本では<span class="kw-blank" data-a="日本銀行">日本銀行</span>がその役割を担っています。日本銀行は「日本の<span class="kw-blank" data-a="中央銀行">中央銀行</span>」とも呼ばれます。</p>
+      <p>日本銀行には、次の3つの特別な役割があります。</p>
+      <p>①<span class="kw-blank" data-a="発券銀行">発券銀行</span>：日本銀行券（千円札・一万円札などの紙幣）を発行します。コインは政府が発行していますが、紙幣は日本銀行だけが発行できます。</p>
+      <p>②<span class="kw-blank" data-a="政府の銀行">政府の銀行</span>：国の税金を受け取ったり、国の支出を管理したりします。政府のお金の出し入れを担当しています。</p>
+      <p>③<span class="kw-blank" data-a="銀行の銀行">銀行の銀行</span>：一般の銀行（三菱UFJ銀行・みずほ銀行など）に対してお金を貸したり、銀行からお金を預かったりします。</p>
+    </div>
+
+    <table class="role-table">
+      <tr><th>日本銀行の役割</th><th>内容</th></tr>
+      <tr><td class="row-label">発券銀行</td><td>日本銀行券（紙幣）を発行する。コインは政府が発行する。</td></tr>
+      <tr><td class="row-label">政府の銀行</td><td>政府が管理するお金の出し入れを行う。</td></tr>
+      <tr><td class="row-label">銀行の銀行</td><td>一般の銀行に対して、資金の貸し出しや預金の受け入れを行う。</td></tr>
+    </table>
+
+    <div class="note-box">
+      📌 <strong>日本銀行総裁について</strong><br>
+      日本銀行の責任者を「日本銀行総裁」といいます。日本銀行総裁は<strong>内閣が任命</strong>しますが、<strong>国会の同意</strong>が必要です。
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ ポイント</span>
+      <ul>
+        <li>日本銀行＝日本の<strong>中央銀行</strong></li>
+        <li>3つの役割：<strong>発券銀行・政府の銀行・銀行の銀行</strong></li>
+        <li>紙幣（日本銀行券）を発行するのは日本銀行のみ。コインは<strong>政府</strong>が発行</li>
+        <li>日本銀行総裁：<strong>内閣が任命・国会の同意</strong>が必要</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ranking"><h3>🏆 ベストタイム</h3><ul id="ranking-u1" class="ranking-list"></ul></div>
+  <div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト①（全4問）</div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問1</span>日本の中央銀行を何というか。また、紙幣（日本銀行券）を発行する役割を何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">中央銀行・政府の銀行</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">イ</span><span class="ct">日本銀行・発券銀行</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">日本銀行・銀行の銀行</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">政府・発券銀行</span></button>
+      </div>
+      <div class="mt-exp">正解はイです。紙幣を発行する役割を「発券銀行」といい、日本銀行だけがもっています。コイン（硬貨）は政府が発行します。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問2</span>日本銀行が一般の銀行に対してお金を貸したり預かったりする役割を何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">発券銀行</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">政府の銀行</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">銀行の銀行</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">国民の銀行</span></button>
+      </div>
+      <div class="mt-exp">正解はウの「銀行の銀行」です。日本銀行は一般の銀行（みずほ・三菱UFJなど）に対して、資金の貸し出しや預金の受け入れを行います。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問3</span>日本銀行の「政府の銀行」としての役割として正しいものはどれか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">個人にお金を貸し出す</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">紙幣を印刷・発行する</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">政府が管理するお金の出し入れを行う</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">企業の株式を売買する</span></button>
+      </div>
+      <div class="mt-exp">正解はウです。「政府の銀行」として、国の税金を受け取ったり、国の支出を管理したりします。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問4</span>日本銀行総裁の任命について正しいものはどれか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">国民が直接選挙で選ぶ</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">内閣が単独で任命する（国会の同意は不要）</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">内閣が任命するが、国会の同意が必要</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">天皇が任命する</span></button>
+      </div>
+      <div class="mt-exp">正解はウです。日本銀行総裁は内閣が任命しますが、国会の同意が必要です。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-1"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<!-- ユニット2: 金融政策・インフレ・デフレ -->
+<div class="unit">
+  <div class="unit-title"><span class="num">2</span>金融政策・インフレ・デフレ</div>
+  <div class="stage challenge" data-ch-id="u2" data-target="#l19-u2">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― タップして選び、空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+    <div class="read-box" id="l19-u2">
+      <p>世の中に出回るお金の量を調整して景気を安定させることを<span class="kw-blank" data-a="金融政策">金融政策</span>といいます。日本銀行が行います（政府が行うのは財政政策）。</p>
+      <p>日本銀行は<span class="kw-blank" data-a="公開市場操作">公開市場操作</span>という方法で通貨量を調節します。不景気のときは、銀行から国債などを<strong>買い</strong>（市場にお金を<strong>流す</strong>）、景気を回復させます。好景気のときは、銀行に国債などを<strong>売り</strong>（市場からお金を<strong>回収</strong>する）、景気の過熱を抑えます。</p>
+      <p>物価が全体的に上がり続ける現象を<span class="kw-blank" data-a="インフレーション">インフレーション</span>（インフレ）といいます。好景気で需要が供給を上回るときに起きやすいです。</p>
+      <p>物価が全体的に下がり続ける現象を<span class="kw-blank" data-a="デフレーション">デフレーション</span>（デフレ）といいます。不景気で供給が需要を上回るときに起きやすいです。物価が下がると企業の収入が減り、さらに不景気になる「デフレスパイラル」に陥ることがあります。</p>
+    </div>
+
+    <div class="flow-box">
+      <div class="flow-title">💹 公開市場操作のしくみ</div>
+      <div class="flow-row">
+        <div class="flow-label" style="background:#dc2626;">不景気</div>
+        <div class="flow-body">日本銀行が銀行から<strong>国債を買う</strong> → 市場の通貨量が<strong>増える</strong> → 金利が下がる → 企業が借りやすくなる → 景気回復へ</div>
+      </div>
+      <div class="flow-arrow">⇅</div>
+      <div class="flow-row">
+        <div class="flow-label" style="background:#1d4ed8;">好景気</div>
+        <div class="flow-body">日本銀行が銀行に<strong>国債を売る</strong> → 市場の通貨量が<strong>減る</strong> → 金利が上がる → 過剰な借入を抑制 → 景気の過熱を抑える</div>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="ig-card" style="border-color:#fca5a5;background:#fff5f5;">
+        <span class="ig-head" style="color:#dc2626;">📈 インフレーション（インフレ）</span>
+        物価が<strong>上がり続ける</strong>現象。<br>
+        原因：好景気で需要が供給を<strong>上回る</strong><br>
+        例：1000円のラーメンが1500円に
+      </div>
+      <div class="ig-card" style="border-color:#93c5fd;background:#f0f9ff;">
+        <span class="ig-head" style="color:#1d4ed8;">📉 デフレーション（デフレ）</span>
+        物価が<strong>下がり続ける</strong>現象。<br>
+        原因：不景気で供給が需要を<strong>上回る</strong><br>
+        例：1000円のラーメンが700円に
+      </div>
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ ポイント</span>
+      <ul>
+        <li><strong>金融政策</strong>：日本銀行が通貨量を調節して景気を安定させること</li>
+        <li><strong>公開市場操作</strong>：不景気→国債を<strong>買う</strong>（通貨量↑） ／ 好景気→国債を<strong>売る</strong>（通貨量↓）</li>
+        <li><strong>インフレ</strong>：物価が<strong>上がり続ける</strong>（好景気・需要＞供給）</li>
+        <li><strong>デフレ</strong>：物価が<strong>下がり続ける</strong>（不景気・供給＞需要）</li>
+        <li>財政政策（政府）と金融政策（日本銀行）の区別が重要！</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ranking"><h3>🏆 ベストタイム</h3><ul id="ranking-u2" class="ranking-list"></ul></div>
+  <div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト②（全4問）</div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問5</span>日本銀行が通貨量を調節して景気を安定させることを何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">財政政策</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">イ</span><span class="ct">金融政策</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">産業政策</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">貿易政策</span></button>
+      </div>
+      <div class="mt-exp">正解はイの金融政策です。財政政策は政府が行い、金融政策は日本銀行が行います。この区別は入試頻出です。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問6</span>不景気（不況）のとき、日本銀行は公開市場操作でどのような行動をとるか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">銀行に国債を売り、市場の通貨量を減らす</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">イ</span><span class="ct">銀行から国債を買い、市場の通貨量を増やす</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">税率を上げて、消費を抑える</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">公共事業を増やして、雇用を拡大する</span></button>
+      </div>
+      <div class="mt-exp">正解はイです。不景気→日本銀行が銀行から国債を買う→市場にお金が流れる→通貨量増加→金利低下→企業が借りやすくなる→景気回復。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問7</span>物価が全体的に上がり続ける現象を何というか。どのような状況で起きやすいか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">デフレーション・不景気で供給が需要を上回るとき</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">デフレーション・好景気で需要が供給を上回るとき</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">インフレーション・不景気で供給が需要を上回るとき</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">エ</span><span class="ct">インフレーション・好景気で需要が供給を上回るとき</span></button>
+      </div>
+      <div class="mt-exp">正解はエです。インフレーション（物価上昇）は、好景気で需要が供給を上回るときに起きやすいです。逆にデフレーションは不景気のときに起きやすいです。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問8</span>物価が下がり続けると企業の収入が減り、さらに不景気になる悪循環を何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">インフレスパイラル</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">イ</span><span class="ct">デフレスパイラル</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">景気サイクル</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">金融危機</span></button>
+      </div>
+      <div class="mt-exp">正解はイのデフレスパイラルです。物価↓→企業の収入↓→賃金↓→消費↓→さらに物価↓…という悪循環です。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-2"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<!-- ユニット3: 為替（円高・円安） -->
+<div class="unit">
+  <div class="unit-title"><span class="num">3</span>為替（円高・円安）のしくみ</div>
+  <div class="stage challenge" data-ch-id="u3" data-target="#l19-u3">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― タップして選び、空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+    <div class="read-box" id="l19-u3">
+      <p>外国のお金と日本円を交換する比率を<span class="kw-blank" data-a="為替相場">為替相場</span>（為替レート）といいます。たとえば「1ドル＝100円」や「1ドル＝150円」のように表します。</p>
+      <p><span class="kw-blank" data-a="円高">円高</span>とは、円の価値が外国通貨に対して高くなることです。「1ドル＝100円」が「1ドル＝80円」になると、1ドルを手に入れるのに必要な円が少なくなるので、円の価値が上がっています＝円高です。</p>
+      <p><span class="kw-blank" data-a="円安">円安</span>とは、円の価値が外国通貨に対して低くなることです。「1ドル＝100円」が「1ドル＝150円」になると、1ドルを手に入れるのに必要な円が多くなるので、円の価値が下がっています＝円安です。</p>
+      <p>円高は<span class="kw-blank" data-a="輸入">輸入</span>に有利で<span class="kw-blank" data-a="輸出">輸出</span>に不利、円安は輸出に有利で輸入に不利です。</p>
+    </div>
+
+    <div style="background:#f0f9ff;border:2px solid #93c5fd;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:.85em;">
+      <div style="font-weight:700;color:#1e3a8a;margin-bottom:8px;">💡 円高・円安の判断のコツ</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:130px;background:#fff;border:1.5px solid #93c5fd;border-radius:8px;padding:8px 10px;">
+          <strong style="color:#1d4ed8;display:block;">円高</strong>
+          1ドルを買うのに<strong>少ない円</strong>で済む<br>
+          例：100円→80円<br>
+          <small style="color:#64748b;">数字が小さいほど円高</small>
+        </div>
+        <div style="flex:1;min-width:130px;background:#fff;border:1.5px solid #93c5fd;border-radius:8px;padding:8px 10px;">
+          <strong style="color:#dc2626;display:block;">円安</strong>
+          1ドルを買うのに<strong>多い円</strong>が必要<br>
+          例：100円→150円<br>
+          <small style="color:#64748b;">数字が大きいほど円安</small>
+        </div>
+      </div>
+    </div>
+
+    <table class="exchange-table">
+      <tr><th></th><th>輸出</th><th>輸入</th><th>海外旅行</th></tr>
+      <tr>
+        <td class="row-label">円高</td>
+        <td><span class="badge-ng">不利</span><br><small>日本製品が高くなる</small></td>
+        <td><span class="badge-ok">有利</span><br><small>外国製品が安くなる</small></td>
+        <td><span class="badge-ok">有利</span><br><small>現地で安く買える</small></td>
+      </tr>
+      <tr>
+        <td class="row-label">円安</td>
+        <td><span class="badge-ok">有利</span><br><small>日本製品が安くなる</small></td>
+        <td><span class="badge-ng">不利</span><br><small>外国製品が高くなる</small></td>
+        <td><span class="badge-ng">不利</span><br><small>現地で高くなる</small></td>
+      </tr>
+    </table>
+
+    <div class="note-box">
+      📌 <strong>計算例で確認</strong><br>
+      日本製自動車（日本の価格：240万円）をアメリカに輸出する場合<br>
+      ・1ドル＝<strong>120円</strong>のとき：240万円÷120＝<strong>20,000ドル</strong><br>
+      ・1ドル＝<strong>80円</strong>（円高）のとき：240万円÷80＝<strong>30,000ドル</strong>→アメリカでは高くなって売れにくい
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ ポイント</span>
+      <ul>
+        <li><strong>為替相場</strong>：外国通貨と円の交換比率</li>
+        <li><strong>円高</strong>：円の価値↑（数字が小さい）→ 輸出<strong>不利</strong>・輸入<strong>有利</strong>・海外旅行<strong>有利</strong></li>
+        <li><strong>円安</strong>：円の価値↓（数字が大きい）→ 輸出<strong>有利</strong>・輸入<strong>不利</strong>・海外旅行<strong>不利</strong></li>
+        <li>覚え方：<strong>円高＝数字が小さい</strong>・円安＝数字が大きい</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ranking"><h3>🏆 ベストタイム</h3><ul id="ranking-u3" class="ranking-list"></ul></div>
+  <div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト③（全4問）</div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問9</span>外国通貨と円の交換比率を何というか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">金融政策</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">公開市場操作</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">為替相場（為替レート）</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">均衡価格</span></button>
+      </div>
+      <div class="mt-exp">正解はウの為替相場（為替レート）です。「1ドル＝○○円」のように表します。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問10</span>「1ドル＝100円」から「1ドル＝120円」に変化した。これは円高・円安どちらか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">円高</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">イ</span><span class="ct">円安</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">どちらともいえない</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">インフレーション</span></button>
+      </div>
+      <div class="mt-exp">正解はイの円安です。100円→120円は、1ドルを手に入れるのに必要な円が増えたということ＝円の価値が下がった＝円安です。数字が大きくなるほど円安です。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問11</span>円安のとき、輸出・輸入・海外旅行にとってどのような影響があるか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">輸出：有利　輸入：有利　海外旅行：有利</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">輸出：不利　輸入：有利　海外旅行：有利</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">輸出：有利　輸入：不利　海外旅行：不利</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">輸出：不利　輸入：不利　海外旅行：不利</span></button>
+      </div>
+      <div class="mt-exp">正解はウです。円安のとき、日本製品が外国で安くなるため輸出に有利。一方、外国製品が日本で高くなるため輸入に不利、海外旅行も不利になります。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問12</span>1ドル＝120円のとき、日本製240万円の自動車をアメリカへ輸出した場合の現地価格は何ドルか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">1,200ドル</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">2,400ドル</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">20,000ドル</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">28,800ドル</span></button>
+      </div>
+      <div class="mt-exp">正解はウの20,000ドルです。240万円÷120＝20,000ドルで計算します。1ドル＝80円（円高）なら240万円÷80＝30,000ドルになり、現地で高くなって売れにくくなります。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-3"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+  </div>
+</div>
+
+<div class="lesson-end">
+  <div class="end-title">🎉 L19 完了！次に進もう</div>
+  <div class="links">
+    <a href="c01l19_practice.html" class="main-link">📝 練習問題へ</a>
+    <a href="c01l20.html" class="sub-link">▶ L20へ</a>
+    <a href="civics_index.html" class="sub-link">📋 単元表へ</a>
+  </div>
+</div>
+<nav class="pagenav">
+  <a href="c01l18.html"><span class="label">◀ L18</span><span class="title">市場経済・価格のしくみ</span></a>
+  <a href="c01l19_practice.html" class="next"><span class="label">NEXT ▶</span><span class="title">練習問題</span></a>
+</nav>
+</main></div>
+
+<div class="fail-toast" id="fail-toast"></div>
+<div class="hanafubuki-overlay" id="hanafubuki"></div>
+<div class="pass-overlay" id="pass-overlay">
+  <div class="pass-dialog">
+    <div class="pass-emoji">🌸</div><h2>合　格！</h2>
+    <div class="pass-time" id="pass-time-display"></div>
+    <p id="pass-msg">全問正解！すばらしい！</p>
+    <button class="btn" onclick="closePass()">つぎへ進む</button>
+  </div>
+</div>
+
+<script>
+const RANKING_MAX=5;
+document.querySelectorAll('.stage.challenge').forEach(function(stage){
+  var sel=null,tmr=null,t0=0;
+  var cid=stage.dataset.chId,tsel=stage.dataset.target;
+  var wbEl=stage.querySelector('.wb-words'),telEl=stage.querySelector('.challenge-timer');
+  var bS=stage.querySelector('.ch-btn.start'),bJ=stage.querySelector('.ch-btn.judge');
+  var bE=stage.querySelector('.ch-btn.example'),bR=stage.querySelector('.ch-btn.reset'),bC=stage.querySelector('.ch-btn.cancel');
+  var rb=document.querySelector(tsel);
+  if(!rb)return;
+  function getBlanks(){return rb.querySelectorAll('.kw-blank');}
+  function getAnss(){return Array.from(getBlanks()).map(function(b){return b.dataset.a;});}
+  function stopTmr(){if(tmr){clearInterval(tmr);tmr=null;}}
+  function pickW(btn){stage.querySelectorAll('.wb-word').forEach(function(w){w.classList.remove('selected-word');});if(sel===btn){sel=null;return;}btn.classList.add('selected-word');sel=btn;}
+  function fillB(b){
+    if(!sel)return;
+    var prev=b.dataset.filled;
+    if(prev){stage.querySelectorAll('.wb-word').forEach(function(w){if(w.textContent===prev&&w.classList.contains('used'))w.classList.remove('used');});}
+    b.textContent=sel.textContent;b.dataset.filled=sel.textContent;
+    b.classList.add('selected');b.classList.remove('correct-blink','wrong-blink');
+    sel.classList.add('used');sel.classList.remove('selected-word');sel=null;
+  }
+  function endCh(ok){
+    stopTmr();stage.classList.remove('challenge-active');
+    if(bS)bS.style.display='';if(bJ)bJ.style.display='none';if(bE)bE.style.display='none';if(bR)bR.style.display='none';if(bC)bC.style.display='none';if(telEl)telEl.style.display='none';
+    if(!ok){var ans=getAnss();getBlanks().forEach(function(b,i){b.textContent=ans[i];});}
+  }
+  if(bS)bS.addEventListener('click',function(){
+    sel=null;stage.classList.add('challenge-active');
+    var ans=getAnss();
+    getBlanks().forEach(function(b){b.textContent='　　';b.classList.remove('selected','correct-blink','wrong-blink');b.dataset.filled='';});
+    var ws=chShuffle(Array.from(new Set(ans)));wbEl.innerHTML='';
+    ws.forEach(function(w){var btn=document.createElement('button');btn.className='wb-word';btn.textContent=w;btn.addEventListener('click',function(){pickW(btn);});wbEl.appendChild(btn);});
+    if(bS)bS.style.display='none';if(bJ)bJ.style.display='';if(bE)bE.style.display='';if(bR)bR.style.display='';if(bC)bC.style.display='';if(telEl)telEl.style.display='';
+    t0=Date.now();stopTmr();tmr=setInterval(function(){if(telEl)telEl.textContent=chFmt(Date.now()-t0);},100);
+    getBlanks().forEach(function(b){var f=b.cloneNode(true);b.parentNode.replaceChild(f,b);f.textContent='　　';f.dataset.filled='';f.classList.remove('selected','correct-blink','wrong-blink');f.addEventListener('click',function(){fillB(f);});});
+  });
+  if(bJ)bJ.addEventListener('click',function(){
+    var ans=getAnss();var ok=true;
+    getBlanks().forEach(function(b,i){
+      if(b.dataset.filled===ans[i]){b.classList.add('correct-blink');b.classList.remove('wrong-blink','selected');}
+      else{b.classList.add('wrong-blink');b.classList.remove('correct-blink','selected');ok=false;
+        var w=b.dataset.filled;
+        if(w){stage.querySelectorAll('.wb-word').forEach(function(bw){if(bw.textContent===w&&bw.classList.contains('used'))bw.classList.remove('used','selected-word');});b.textContent='　　';b.dataset.filled='';}
+      }
+    });
+    if(ok){stopTmr();var ms=Date.now()-t0;chSaveR(cid,ms);chShowR(cid);endCh(true);chShowPassC(chFmt(ms));}
+    else{chShowFT('まだ間違いがあります！');}
+  });
+  if(bE)bE.addEventListener('click',function(){stopTmr();var ans=getAnss();getBlanks().forEach(function(b,i){b.textContent=ans[i];b.dataset.filled=ans[i];b.classList.remove('selected','wrong-blink');b.classList.add('correct-blink');});stage.querySelectorAll('.wb-word').forEach(function(w){w.classList.add('used');});});
+  if(bR)bR.addEventListener('click',function(){stopTmr();endCh(false);setTimeout(function(){if(bS)bS.click();},80);});
+  if(bC)bC.addEventListener('click',function(){endCh(false);});
+});
+function chSaveR(id,ms){var k='gcr_l19_'+id;var a=JSON.parse(localStorage.getItem(k)||'[]');a.push(ms);a.sort(function(x,y){return x-y;});a=a.slice(0,RANKING_MAX);localStorage.setItem(k,JSON.stringify(a));}
+function chShowR(id){var k='gcr_l19_'+id;var a=JSON.parse(localStorage.getItem(k)||'[]');var ul=document.getElementById('ranking-'+id);if(ul)ul.innerHTML=a.map(function(ms,i){return '<li>'+(i+1)+'位：'+chFmt(ms)+'</li>';}).join('')||'<li>まだ記録がありません</li>';}
+function chFmt(ms){var s=Math.floor(ms/1000),d=Math.floor((ms%1000)/100);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'.'+d;}
+function chShowPassC(t){var el=document.getElementById('pass-time-display');if(el)el.textContent='⏱ '+t;showPass('チャレンジ完了！');}
+function chShowFT(msg){var t=document.getElementById('fail-toast');if(t){t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2500);}}
+function chShuffle(arr){for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;}return arr;}
+document.querySelectorAll('.minitest').forEach(function(mt){
+  var exp=mt.querySelector('.mt-exp');
+  var btns=mt.querySelectorAll('.mt-c');
+  btns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(btn.disabled)return;
+      btns.forEach(function(b){b.disabled=true;});
+      var ok=btn.dataset.correct==='true';
+      if(ok){btn.classList.add('correct');if(exp){exp.classList.add('show','ok');}miniHanafubuki();}
+      else{btn.classList.add('wrong');if(exp){exp.classList.add('show','ng');}btns.forEach(function(b){if(b.dataset.correct==='true')b.classList.add('correct');});}
+      checkBlockResult(mt.closest('.minitest-block'));
+    });
+  });
+});
+function checkBlockResult(block){
+  var tests=block.querySelectorAll('.minitest');
+  var resultEl=block.querySelector('.mt-block-result');
+  var correct=0,answered=0;
+  tests.forEach(function(t){var c=t.querySelector('.mt-c.correct,.mt-c.wrong');if(!c)return;answered++;if(c.classList.contains('correct'))correct++;});
+  if(answered<tests.length)return;
+  if(correct===tests.length){resultEl.innerHTML='🎉 全問正解！';resultEl.style.color='var(--success)';checkAllDone();}
+  else{resultEl.innerHTML=correct+'/'+tests.length+'問 正解。';resultEl.style.color='var(--danger)';}
+}
+function checkAllDone(){
+  var blocks=document.querySelectorAll('.minitest-block');var allDone=true;
+  blocks.forEach(function(b){var res=b.querySelector('.mt-block-result');if(!res||res.textContent.indexOf('全問正解')<0)allDone=false;});
+  if(allDone){launchFireworks();setTimeout(function(){showPass('全ミニテスト完了！');},600);}
+}
+function resetBlock(btn){
+  var block=btn.closest('.minitest-block');
+  block.querySelectorAll('.mt-c').forEach(function(b){b.classList.remove('correct','wrong');b.disabled=false;});
+  block.querySelectorAll('.mt-exp').forEach(function(e){e.classList.remove('show','ok','ng');});
+  var r=block.querySelector('.mt-block-result');if(r){r.innerHTML='';r.style.color='';}
+}
+function launchFireworks(){
+  var fwEl=document.getElementById('fireworks-overlay');
+  if(!fwEl){fwEl=document.createElement('div');fwEl.id='fireworks-overlay';fwEl.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden;';document.body.appendChild(fwEl);}
+  fwEl.innerHTML='';
+  var colors=['#f59e0b','#ef4444','#3b82f6','#10b981','#8b5cf6','#f97316','#ec4899','#facc15','#fff'];
+  for(var b=0;b<12;b++){
+    (function(b){setTimeout(function(){
+      var cx=15+Math.random()*70,cy=10+Math.random()*60;
+      var cnt=22+Math.floor(Math.random()*18);
+      var c1=colors[Math.floor(Math.random()*colors.length)];
+      var c2=colors[Math.floor(Math.random()*colors.length)];
+      for(var i=0;i<cnt;i++){
+        var angle=(360/cnt)*i+Math.random()*10;
+        var dist=60+Math.random()*90;
+        var rad=angle*Math.PI/180;
+        var p=document.createElement('div');
+        p.style.cssText='position:absolute;border-radius:50%;animation:fw-fly linear forwards;left:'+cx+'vw;top:'+cy+'vh;width:'+(3+Math.random()*5)+'px;height:'+(3+Math.random()*5)+'px;background:'+(i%2===0?c1:c2)+';--fx:'+(Math.cos(rad)*dist)+'px;--fy:'+(Math.sin(rad)*dist)+'px;animation-duration:'+(0.6+Math.random()*0.7)+'s;';
+        fwEl.appendChild(p);
+      }
+    },b*180);})(b);
+  }
+  setTimeout(function(){if(fwEl)fwEl.innerHTML='';},4500);
+}
+function miniHanafubuki(){
+  var c=document.getElementById('hanafubuki');
+  var p=['🌸','🏦','💹','✨','⭐','🎊','🎉','💮','🌷','🏆'];
+  for(var i=0;i<28;i++){
+    var el=document.createElement('div');el.className='petal';
+    el.textContent=p[Math.floor(Math.random()*p.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(1.2+Math.random()*1.5)+'s';
+    el.style.animationDelay=(Math.random()*0.6)+'s';
+    el.style.fontSize=(.8+Math.random()*1.0)+'em';
+    c.appendChild(el);
+  }
+  setTimeout(function(){Array.from(c.children).slice(0,28).forEach(function(el){el.remove();});},3000);
+}
+function showPass(msg){launchHanafubuki();document.getElementById('pass-msg').textContent=msg;document.getElementById('pass-overlay').classList.add('show');}
+function closePass(){document.getElementById('pass-overlay').classList.remove('show');}
+function launchHanafubuki(){
+  var c=document.getElementById('hanafubuki');c.innerHTML='';
+  var p=['🌸','🏦','💹','✨','⭐','🎊','🎉','💮','🌷','🎀','🏆','💰'];
+  for(var i=0;i<65;i++){
+    var el=document.createElement('div');el.className='petal';
+    el.textContent=p[Math.floor(Math.random()*p.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(2+Math.random()*2.5)+'s';
+    el.style.animationDelay=(Math.random()*1.5)+'s';
+    el.style.fontSize=(.9+Math.random()*1.2)+'em';
+    c.appendChild(el);
+  }
+  setTimeout(function(){c.innerHTML='';},5500);
+}
+document.querySelectorAll('.kw[data-tip]').forEach(function(kw){
+  kw.setAttribute('tabindex','0');
+  kw.addEventListener('touchstart',function(e){e.preventDefault();kw.focus();},{passive:false});
+});
+chShowR('u1');chShowR('u2');chShowR('u3');
+</script>
+</body>
+</html>

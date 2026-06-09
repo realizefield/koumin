@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L4 練習問題 情報化② | GAMBA公民</title>
+<style>
+:root{--primary:#1d4ed8;--primary-light:#dbeafe;--primary-mid:#3b82f6;--accent:#f59e0b;--accent-light:#fef3c7;--success:#16a34a;--success-light:#dcfce7;--danger:#dc2626;--danger-light:#fee2e2;--bg:#f0f4ff;--card:#fff;--border:#bfdbfe;--text:#1e293b;--text-sub:#64748b;--radius:12px;--shadow:0 2px 12px rgba(29,78,216,.10);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'BIZ UDPGothic','BIZ UDP Gothic','Meiryo',sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:15px;padding-bottom:80px;}
+.topnav{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.82em;font-weight:700;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(29,78,216,.3);}
+.topnav .brand{opacity:.95;}.topnav .sep{opacity:.4;}.topnav a{color:#bfdbfe;text-decoration:none;}.topnav a:hover{color:#fff;}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 50%,#0369a1 100%);color:#fff;padding:22px 18px 18px;position:relative;overflow:hidden;}
+.hero::before{content:'✏️';position:absolute;right:16px;top:14px;font-size:4em;opacity:.12;pointer-events:none;}
+.crumb{font-size:.75em;opacity:.75;margin-bottom:5px;}
+.hero h1{font-size:clamp(1.15em,4.5vw,1.5em);font-weight:700;margin-bottom:5px;}
+.hero .sub{font-size:.82em;opacity:.88;line-height:1.6;}
+.wrap{max-width:720px;margin:0 auto;padding:0 12px;}
+.progress-wrap{background:var(--card);border-bottom:1.5px solid var(--border);padding:10px 16px;position:sticky;top:42px;z-index:90;}
+.progress-inner{max-width:720px;margin:0 auto;}
+.progress-label{display:flex;justify-content:space-between;font-size:.76em;font-weight:700;color:var(--text-sub);margin-bottom:5px;}
+.progress-label span{color:var(--primary);}
+.progress-bar{background:#e2e8f0;border-radius:8px;height:8px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,#0f172a,#0369a1);border-radius:8px;transition:width .4s ease;width:0%;}
+.q-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);margin:14px 0;box-shadow:var(--shadow);overflow:hidden;transition:border-color .2s;}
+.q-card.answered-correct{border-color:var(--success);}.q-card.answered-wrong{border-color:var(--danger);}
+.q-header{background:linear-gradient(135deg,#e0f2fe,#f0f9ff);padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #bae6fd;}
+.q-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#0369a1;color:#fff;font-size:.82em;font-weight:700;flex-shrink:0;}
+.q-type{font-size:.72em;font-weight:700;padding:2px 8px;border-radius:50px;background:#e0f2fe;color:#0369a1;border:1px solid #7dd3fc;}
+.q-pref{font-size:.7em;color:var(--text-sub);margin-left:auto;}
+.q-body{padding:14px 14px 10px;}
+.q-stem{font-size:.92em;line-height:1.8;margin-bottom:12px;font-weight:600;}
+.q-choices{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.q-c{font-family:inherit;width:100%;text-align:left;padding:9px 14px;border-radius:8px;border:1.5px solid var(--border);background:#fff;font-size:.86em;line-height:1.55;color:var(--text);cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;display:flex;align-items:flex-start;gap:8px;}
+.q-c:hover:not(:disabled){border-color:#7dd3fc;background:#f0f9ff;transform:translateX(2px);}
+.q-c .choice-label{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#e0f2fe;color:#0369a1;font-size:.78em;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.q-c .choice-text{flex:1;}
+.q-c.correct{background:var(--success-light);border-color:var(--success);color:var(--success);}
+.q-c.correct .choice-label{background:var(--success);color:#fff;}
+.q-c.wrong{background:var(--danger-light);border-color:var(--danger);color:var(--danger);}
+.q-c.wrong .choice-label{background:var(--danger);color:#fff;}
+.q-c:disabled{cursor:not-allowed;transform:none;}
+.q-exp{display:none;margin:8px 0 4px;padding:10px 14px;border-radius:8px;font-size:.84em;line-height:1.75;}
+.q-exp.show{display:block;animation:fadeIn .25s ease;}
+.q-exp.exp-correct{background:var(--success-light);border-left:3px solid var(--success);}
+.q-exp.exp-wrong{background:var(--danger-light);border-left:3px solid var(--danger);}
+.q-source{font-size:.7em;color:var(--text-sub);text-align:right;padding:0 14px 10px;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-5px);}to{opacity:1;transform:translateY(0);}}
+#score-panel{display:none;background:var(--card);border:2px solid #0369a1;border-radius:var(--radius);margin:16px 0;padding:20px;text-align:center;}
+#score-panel .score-main{font-size:2em;font-weight:700;color:var(--primary);margin:8px 0;}
+#score-panel .score-msg{font-size:.9em;color:var(--text-sub);}
+#score-panel .retry-btn{font-family:inherit;padding:9px 22px;border-radius:50px;background:#0369a1;color:#fff;border:none;font-size:.86em;font-weight:700;cursor:pointer;margin-top:14px;}
+.pagenav{display:flex;gap:8px;padding:16px 12px 0;max-width:720px;margin:0 auto;}
+.pagenav a{flex:1;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:12px 14px;text-decoration:none;color:var(--text);transition:all .15s;display:block;}
+.pagenav a.next{text-align:right;border-color:var(--primary);background:var(--primary-light);}
+.pagenav a .label{display:block;font-size:.72em;color:var(--text-sub);margin-bottom:2px;}
+.pagenav a .title{display:block;font-size:.88em;font-weight:700;color:var(--primary);}
+.hanafubuki-overlay{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;}
+.petal{position:absolute;top:-20px;animation:fall linear forwards;opacity:.9;}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);}80%{opacity:.9;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+.pass-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s;}
+.pass-overlay.show{opacity:1;pointer-events:all;}
+.pass-dialog{background:#fff;border-radius:20px;padding:32px 28px;text-align:center;max-width:320px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,.25);transform:scale(.85);transition:transform .3s;}
+.pass-overlay.show .pass-dialog{transform:scale(1);}
+.pass-emoji{font-size:3em;margin-bottom:8px;}
+.pass-dialog h2{font-size:1.6em;font-weight:700;color:var(--success);margin-bottom:6px;}
+.pass-dialog p{font-size:.9em;color:var(--text-sub);margin-bottom:6px;}
+.pass-score{font-size:1.5em;font-weight:700;color:var(--primary);margin:8px 0 14px;}
+.pass-dialog .btn{font-family:inherit;padding:10px 22px;border-radius:50px;font-size:.88em;font-weight:700;cursor:pointer;border:2px solid var(--primary);background:var(--primary);color:#fff;margin:4px;}
+.pass-dialog .btn.outline{background:#fff;color:var(--primary);}
+@media(max-width:480px){.q-body{padding:12px;}.q-c{padding:8px 10px;font-size:.83em;}}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <span class="brand">🏛️ GAMBA 公民</span><span class="sep">|</span>
+  <a href="civics_index.html">📋 単元表</a>
+  <a href="c01l04.html">📖 レッスンへ戻る</a>
+</nav>
+<header class="hero">
+  <div class="wrap">
+    <div class="crumb">L4 情報化② / 練習問題</div>
+    <h1>練習問題 <span style="font-size:.65em;opacity:.8;">全6問</span></h1>
+    <p class="sub">6つの選択肢から正しいものを1つ選んでください。</p>
+  </div>
+</header>
+<div class="progress-wrap"><div class="progress-inner">
+  <div class="progress-label"><span id="prog-text">0 / 6 問 回答済み</span><span id="prog-score">正解 0問</span></div>
+  <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+</div></div>
+
+<div class="wrap"><main>
+
+<!-- 問1 -->
+<div class="q-card"><div class="q-header"><span class="q-num">1</span><span class="q-type">用語選択</span><span class="q-pref">岡山県改題</span></div>
+<div class="q-body">
+  <div class="q-stem">氏名・住所・生年月日など、特定の個人を識別できる情報を何というか。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">著作権</span></button>
+    <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">知的財産権</span></button>
+    <button class="q-c" data-v="c" data-correct="true"><span class="choice-label">ウ</span><span class="choice-text">個人情報</span></button>
+    <button class="q-c" data-v="d"><span class="choice-label">エ</span><span class="choice-text">情報リテラシー</span></button>
+    <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">デジタルデバイド</span></button>
+    <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">メディアリテラシー</span></button>
+  </div>
+  <div class="q-exp"><strong>ウ：個人情報</strong>が正解です。個人情報保護法（2005年施行）により、企業や団体は個人情報を適切に管理することが義務づけられています。</div>
+</div><div class="q-source">出典：岡山県改題</div></div>
+
+<!-- 問2 -->
+<div class="q-card"><div class="q-header"><span class="q-num">2</span><span class="q-type">用語選択</span><span class="q-pref">青森県改題</span></div>
+<div class="q-body">
+  <div class="q-stem">文章・音楽・絵などの作品をつくった人が持つ権利を何というか。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">個人情報</span></button>
+    <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">知的財産権</span></button>
+    <button class="q-c" data-v="c" data-correct="true"><span class="choice-label">ウ</span><span class="choice-text">著作権</span></button>
+    <button class="q-c" data-v="d"><span class="choice-label">エ</span><span class="choice-text">特許権</span></button>
+    <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">情報モラル</span></button>
+    <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">著作物権</span></button>
+  </div>
+  <div class="q-exp"><strong>ウ：著作権</strong>が正解です。著作権は知的財産権のひとつです。特許権（発明の権利）と区別して覚えましょう。</div>
+</div><div class="q-source">出典：青森県改題</div></div>
+
+<!-- 問3 -->
+<div class="q-card"><div class="q-header"><span class="q-num">3</span><span class="q-type">用語選択</span><span class="q-pref">補充問題（オリジナル）</span></div>
+<div class="q-body">
+  <div class="q-stem">著作権は何という権利の一種か。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">個人情報保護権</span></button>
+    <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">情報通信権</span></button>
+    <button class="q-c" data-v="c" data-correct="true"><span class="choice-label">ウ</span><span class="choice-text">知的財産権</span></button>
+    <button class="q-c" data-v="d"><span class="choice-label">エ</span><span class="choice-text">デジタル財産権</span></button>
+    <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">メディア権</span></button>
+    <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">創作財産権</span></button>
+  </div>
+  <div class="q-exp"><strong>ウ：知的財産権</strong>が正解です。知的財産権は「人間の知的な創造から生まれた権利の総称」。著作権・特許権などが含まれます。</div>
+</div><div class="q-source">出典：補充問題（オリジナル）</div></div>
+
+<!-- 問4 -->
+<div class="q-card"><div class="q-header"><span class="q-num">4</span><span class="q-type">用語選択</span><span class="q-pref">補充問題（オリジナル）</span></div>
+<div class="q-body">
+  <div class="q-stem">インターネットやSNSで広まる、意図的に作られた嘘の情報を何というか。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">デジタルデバイド</span></button>
+    <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">メディアリテラシー</span></button>
+    <button class="q-c" data-v="c" data-correct="true"><span class="choice-label">ウ</span><span class="choice-text">フェイクニュース</span></button>
+    <button class="q-c" data-v="d"><span class="choice-label">エ</span><span class="choice-text">著作権侵害</span></button>
+    <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">情報モラル違反</span></button>
+    <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">フィッシング詐欺</span></button>
+  </div>
+  <div class="q-exp"><strong>ウ：フェイクニュース</strong>が正解です。「フェイク（fake）」は「偽物」という意味。見た目が本物そっくりで、SNSで急速に広まりやすいのが特徴です。</div>
+</div><div class="q-source">出典：補充問題（オリジナル）</div></div>
+
+<!-- 問5 -->
+<div class="q-card"><div class="q-header"><span class="q-num">5</span><span class="q-type">説明選択</span><span class="q-pref">補充問題（オリジナル）</span></div>
+<div class="q-body">
+  <div class="q-stem">「メディアリテラシー」の説明として最も正しいものはどれか。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">インターネットのマナーやルールを守る態度のこと</span></button>
+    <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">インターネットを使える人と使えない人との情報格差のこと</span></button>
+    <button class="q-c" data-v="c"><span class="choice-label">ウ</span><span class="choice-text">インターネット上の嘘の情報のこと</span></button>
+    <button class="q-c" data-v="d" data-correct="true"><span class="choice-label">エ</span><span class="choice-text">メディアからの情報を正しく読みとき、批判的に分析して活用する能力のこと</span></button>
+    <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">テレビ・新聞などのメディアを管理・運営する権限のこと</span></button>
+    <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">スマートフォンやカードで支払いができるお金のこと</span></button>
+  </div>
+  <div class="q-exp"><strong>エ</strong>が正解です。ア＝情報モラル、イ＝デジタルデバイド、ウ＝フェイクニュース、カ＝電子マネーの説明です。似た語句の説明を区別して覚えましょう。</div>
+</div><div class="q-source">出典：補充問題（オリジナル）</div></div>
+
+<!-- 問6 -->
+<div class="q-card"><div class="q-header"><span class="q-num">6</span><span class="q-type">場面判断</span><span class="q-pref">補充問題（オリジナル）</span></div>
+<div class="q-body">
+  <div class="q-stem">著作権を侵害している行為として、最も当てはまるものはどれか。</div>
+  <div class="q-choices">
+    <button class="q-c" data-v="a"><span class="choice-label">ア</span><span class="choice-text">図書館で本を借りて読む</span></button>
+    <button class="q-c" data-v="b"><span class="choice-label">イ</span><span class="choice-text">音楽配信サービスで曲を購入して聴く</span></button>
+    <button class="q-c" data-v="c" data-correct="true"><span class="choice-label">ウ</span><span class="choice-text">人気マンガの画像をネットから無断でダウンロードして、自分のSNSに掲載する</span></button>
+    <button class="q-c" data-v="d"><span class="choice-label">エ</span><span class="choice-text">授業の感想文で本の一部を引用し、出典を明記する</span></button>
+    <button class="q-c" data-v="e"><span class="choice-label">オ</span><span class="choice-text">著作権フリーの画像をダウンロードして使用する</span></button>
+    <button class="q-c" data-v="f"><span class="choice-label">カ</span><span class="choice-text">友人が撮った写真を友人の許可を得てSNSに投稿する</span></button>
+  </div>
+  <div class="q-exp"><strong>ウ</strong>が正解です。他人の作品を無断でダウンロード・転載することは著作権侵害です。エ（引用・出典明記）は適切な引用として認められます。著作権フリーや許可を得た場合は問題ありません。</div>
+</div><div class="q-source">出典：補充問題（オリジナル）</div></div>
+
+<div id="score-panel">
+  <div style="font-size:1em;font-weight:700;color:#0369a1;">🔐 結果発表</div>
+  <div class="score-main" id="score-main">0 / 6</div>
+  <div class="score-msg" id="score-msg"></div>
+  <button class="retry-btn" onclick="location.reload()">🔄 もう一度挑戦する</button>
+</div>
+
+<nav class="pagenav">
+  <a href="c01l04.html"><span class="label">◀ レッスン</span><span class="title">L4 情報化②</span></a>
+  <a href="c01l04_check.html" class="next"><span class="label">NEXT ▶</span><span class="title">確認問題へ</span></a>
+</nav>
+</main></div>
+
+<div class="hanafubuki-overlay" id="hanafubuki"></div>
+<div class="pass-overlay" id="pass-overlay">
+  <div class="pass-dialog">
+    <div class="pass-emoji">🌸</div><h2>合　格！</h2>
+    <p>全問正解！すばらしい！</p>
+    <div class="pass-score" id="pass-score-text">6 / 6 問正解</div>
+    <button class="btn" onclick="location.href='c01l04_check.html'">▶ 確認問題へ</button>
+    <button class="btn outline" onclick="closePass()">閉じる</button>
+  </div>
+</div>
+
+<script>
+const TOTAL=6;let answered=0,correct=0;
+document.querySelectorAll('.q-card').forEach(card=>{
+  const btns=card.querySelectorAll('.q-c'),exp=card.querySelector('.q-exp');
+  btns.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(btn.disabled)return;
+      btns.forEach(b=>b.disabled=true);
+      const ok=btn.dataset.correct==='true';
+      if(ok){btn.classList.add('correct');exp.classList.add('show','exp-correct');card.classList.add('answered-correct');correct++;}
+      else{btn.classList.add('wrong');exp.classList.add('show','exp-wrong');card.classList.add('answered-wrong');btns.forEach(b=>{if(b.dataset.correct==='true')b.classList.add('correct');});}
+      answered++;updateProgress();
+      if(answered===TOTAL)setTimeout(showResult,600);
+    });
+  });
+});
+function updateProgress(){
+  document.getElementById('prog-text').textContent=`${answered} / ${TOTAL} 問 回答済み`;
+  document.getElementById('prog-score').textContent=`正解 ${correct}問`;
+  document.getElementById('prog-fill').style.width=(answered/TOTAL*100)+'%';
+}
+function showResult(){
+  const panel=document.getElementById('score-panel'),msg=document.getElementById('score-msg');
+  document.getElementById('score-main').textContent=`${correct} / ${TOTAL} 問正解`;
+  if(correct===TOTAL){msg.textContent='🎉 パーフェクト！全問正解です！';msg.style.color='var(--success)';setTimeout(()=>showPass(correct,TOTAL),400);}
+  else if(correct>=4){msg.textContent='よくできました！まちがえた問題を確認しよう。';msg.style.color='var(--accent)';}
+  else{msg.textContent='もう一度レッスンに戻って確認しよう！';msg.style.color='var(--danger)';}
+  panel.style.display='block';panel.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function showPass(c,t){
+  launchHanafubuki();
+  document.getElementById('pass-score-text').textContent=`${c} / ${t} 問正解`;
+  document.getElementById('pass-overlay').classList.add('show');
+}
+function closePass(){document.getElementById('pass-overlay').classList.remove('show');}
+function launchHanafubuki(){
+  const c=document.getElementById('hanafubuki');c.innerHTML='';
+  const p=['🌸','🔐','📱','✨','⭐','🎊','🎉','💮','🌷','🎀','🏆','🛡️'];
+  for(let i=0;i<70;i++){
+    const el=document.createElement('div');el.className='petal';
+    el.textContent=p[Math.floor(Math.random()*p.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(2+Math.random()*2.5)+'s';
+    el.style.animationDelay=(Math.random()*1.8)+'s';
+    el.style.fontSize=(.85+Math.random()*1.3)+'em';
+    c.appendChild(el);
+  }
+  setTimeout(()=>{c.innerHTML='';},5500);
+}
+</script>
+</body>
+</html>

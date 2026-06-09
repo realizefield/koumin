@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L12 基本的人権・国民の義務 | GAMBA公民</title>
+<style>
+:root{--primary:#1d4ed8;--primary-light:#dbeafe;--primary-mid:#3b82f6;--accent:#f59e0b;--accent-light:#fef3c7;--success:#16a34a;--success-light:#dcfce7;--danger:#dc2626;--danger-light:#fee2e2;--bg:#f0f4ff;--card:#fff;--border:#bfdbfe;--text:#1e293b;--text-sub:#64748b;--radius:12px;--shadow:0 2px 12px rgba(29,78,216,.10);}
+*{box-sizing:border-box;margin:0;padding:0;}*::before,*::after{box-sizing:inherit;}
+body{font-family:'BIZ UDPGothic','BIZ UDP Gothic','Meiryo',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;font-size:15px;padding-bottom:80px;}
+.topnav{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:.82em;font-weight:700;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(29,78,216,.3);}
+.topnav .sep{opacity:.4;}.topnav a{color:#bfdbfe;text-decoration:none;}.topnav a:hover{color:#fff;}
+.hero{background:linear-gradient(135deg,#1e1b4b 0%,#312e81 50%,#4338ca 100%);color:#fff;padding:24px 18px 20px;position:relative;overflow:hidden;}
+.hero::before{content:'📜';position:absolute;right:16px;top:12px;font-size:4.5em;opacity:.13;pointer-events:none;}
+.crumb{font-size:.75em;opacity:.75;margin-bottom:6px;}
+.hero h1{font-size:clamp(1.25em,5vw,1.7em);font-weight:700;margin-bottom:6px;}
+.hero .sub{font-size:.83em;opacity:.88;line-height:1.6;}
+.hero .badges{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;}
+.hero .badge{display:inline-block;padding:3px 10px;border-radius:50px;font-size:.72em;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);}
+.wrap{max-width:720px;margin:0 auto;padding:0 12px;}
+.unit{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);margin:16px 0;box-shadow:var(--shadow);}
+.unit-title{background:linear-gradient(135deg,#1e1b4b,#312e81);color:#fff;padding:10px 16px;font-size:.9em;font-weight:700;display:flex;align-items:center;gap:8px;border-radius:var(--radius) var(--radius) 0 0;}
+.unit-title .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.25);font-size:.85em;font-weight:700;flex-shrink:0;}
+.stage{padding:16px 16px 4px;}
+.stage-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.stage-label{font-size:.78em;font-weight:700;padding:3px 10px;border-radius:50px;background:var(--primary-light);color:var(--primary);}
+.stage-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.ch-btn{font-family:inherit;padding:5px 12px;border-radius:50px;font-size:.78em;font-weight:700;cursor:pointer;transition:all .15s;border:1.5px solid;}
+.ch-btn.start{background:#eff6ff;border-color:var(--primary);color:var(--primary);}
+.ch-btn.start:hover{background:var(--primary);color:#fff;}
+.ch-btn.judge{background:#dcfce7;border-color:var(--success);color:var(--success);}
+.ch-btn.judge:hover{background:var(--success);color:#fff;}
+.ch-btn.example{background:#fef3c7;border-color:var(--accent);color:#92400e;}
+.ch-btn.reset{background:#f1f5f9;border-color:#94a3b8;color:#64748b;}
+.ch-btn.cancel{background:#fee2e2;border-color:var(--danger);color:var(--danger);}
+.challenge-timer{font-size:.82em;font-weight:700;color:var(--danger);min-width:48px;text-align:center;}
+.word-bank-inline{display:none;background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px solid var(--accent);border-radius:10px;padding:12px 14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(245,158,11,.2);}
+.challenge-active .word-bank-inline{display:block;animation:fadeIn .2s ease;}
+.wb-title{font-size:.8em;font-weight:700;color:#92400e;margin-bottom:10px;}
+.wb-words{display:flex;gap:8px;flex-wrap:wrap;}
+.wb-word{font-family:inherit;padding:6px 16px;border-radius:50px;border:2px solid var(--accent);background:#fff;font-size:.88em;font-weight:700;color:#92400e;cursor:pointer;transition:all .15s;}
+.wb-word:hover{background:var(--accent);color:#fff;transform:translateY(-1px);}
+.wb-word.used{opacity:.3;pointer-events:none;text-decoration:line-through;}
+.wb-word.selected-word{background:var(--accent);color:#fff;box-shadow:0 0 0 3px #fbbf24;transform:translateY(-1px);}
+.read-box{background:#f8faff;border:1px solid #c7d7fd;border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:.92em;line-height:1.85;}
+.read-box p{margin-bottom:.85em;}.read-box p:last-child{margin-bottom:0;}
+.kw{color:var(--primary);font-weight:700;border-bottom:2px solid var(--primary-mid);cursor:pointer;position:relative;white-space:nowrap;}
+.kw[data-tip]:hover::after,.kw[data-tip]:focus::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);background:#1e1b4b;color:#fff;font-size:.76em;font-weight:400;line-height:1.55;padding:7px 11px;border-radius:8px;width:max-content;max-width:260px;white-space:normal;box-shadow:0 4px 16px rgba(30,27,75,.3);z-index:300;pointer-events:none;animation:fadeUp .15s ease;}
+.kw[data-tip]:hover::before,.kw[data-tip]:focus::before{content:'';position:absolute;left:50%;bottom:calc(100% + 1px);transform:translateX(-50%);border:5px solid transparent;border-top-color:#1e1b4b;z-index:301;pointer-events:none;}
+@keyframes fadeUp{from{opacity:0;transform:translateX(-50%) translateY(4px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+.kw-blank{display:inline-block;min-width:4em;padding:1px 6px;border-radius:4px;border-bottom:2px solid var(--primary-mid);color:var(--primary);font-weight:700;cursor:default;}
+.challenge-active .kw-blank{background:#e0e7ff;color:transparent;border:2px dashed var(--primary-mid);border-radius:6px;cursor:pointer;min-width:5em;text-align:center;display:inline-block;padding:1px 6px;}
+.challenge-active .kw-blank:hover{background:#c7d2fe;}
+.challenge-active .kw-blank.selected{background:#fef9c3;color:var(--text);border-color:var(--accent);}
+.challenge-active .kw-blank.correct-blink{background:#dcfce7;color:var(--success);border-color:var(--success);}
+.challenge-active .kw-blank.wrong-blink{background:#fee2e2;color:var(--danger);border-color:var(--danger);}
+/* 表・カードは省略せず以下に続く */
+.thinker-table{width:100%;border-collapse:collapse;font-size:.85em;margin-bottom:14px;}
+.thinker-table th{background:linear-gradient(135deg,#1e1b4b,#312e81);color:#fff;padding:8px 10px;text-align:center;font-size:.84em;}
+.thinker-table td{padding:8px 10px;border:1px solid #ddd6fe;vertical-align:middle;line-height:1.65;}
+.thinker-table tr:nth-child(even) td{background:#f5f3ff;}
+.thinker-table .name{font-weight:700;color:#312e81;text-align:center;}
+.thinker-table .book{color:#4338ca;font-weight:700;text-align:center;}
+.timeline{margin-bottom:14px;}
+.tl-row{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px;font-size:.87em;line-height:1.7;}
+.tl-year{flex-shrink:0;width:44px;background:#312e81;color:#fff;text-align:center;padding:3px 0;border-radius:6px;font-weight:700;font-size:.85em;margin-top:2px;}
+.tl-body strong{color:#1e1b4b;}
+.tl-note{font-size:.8em;color:var(--text-sub);}
+.compare-table{width:100%;border-collapse:collapse;font-size:.83em;margin-bottom:14px;}
+.compare-table th{padding:8px 10px;text-align:center;color:#fff;font-size:.84em;}
+.compare-table th.item{background:#475569;}
+.compare-table th.old{background:#7f1d1d;}
+.compare-table th.new{background:#14532d;}
+.compare-table td{padding:8px 10px;border:1px solid #e2e8f0;vertical-align:middle;line-height:1.6;}
+.compare-table tr:nth-child(even) td{background:#f8faff;}
+.compare-table .row-label{font-weight:700;background:#f1f5f9;text-align:center;}
+.compare-table .bad{color:#dc2626;font-weight:700;}
+.compare-table .good{color:#16a34a;font-weight:700;}
+.point-box{background:linear-gradient(135deg,#f5f3ff,#fef9c3);border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin-bottom:14px;}
+.point-box .label{font-size:.8em;font-weight:700;color:#92400e;display:block;margin-bottom:6px;}
+.point-box ul{padding-left:0;list-style:none;}
+.point-box li{font-size:.88em;line-height:1.7;color:var(--text);padding:2px 0 2px 16px;position:relative;}
+.point-box li::before{content:'✦';position:absolute;left:0;color:var(--accent);font-size:.75em;top:5px;}
+.ranking{padding:8px 16px 12px;border-top:1px solid var(--border);}
+.ranking h3{font-size:.82em;font-weight:700;color:var(--primary);margin-bottom:6px;}
+.ranking-list{list-style:none;font-size:.8em;color:var(--text-sub);}
+.ranking-list li{padding:2px 0;}
+.minitest-block{border-top:1.5px solid var(--border);padding:14px 16px;background:#fafbff;}
+.mt-block-title{font-size:.82em;font-weight:700;color:var(--primary);margin-bottom:10px;}
+.minitest{background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.mt-stem{font-size:.88em;line-height:1.75;margin-bottom:10px;}
+.mt-num{font-weight:700;color:var(--primary);background:var(--primary-light);padding:1px 7px;border-radius:5px;margin-right:6px;font-size:.85em;}
+.mt-choices{display:flex;flex-direction:column;gap:6px;}
+.mt-c{font-family:inherit;width:100%;text-align:left;padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);background:#fff;font-size:.87em;color:var(--text);cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;display:flex;align-items:flex-start;gap:8px;line-height:1.6;}
+.mt-c:hover:not(:disabled){border-color:var(--primary-mid);background:var(--primary-light);transform:translateX(2px);}
+.mt-c .cl{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#e0e7ff;color:#312e81;font-size:.78em;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.mt-c .ct{flex:1;}
+.mt-c.correct{background:var(--success-light);border-color:var(--success);color:var(--success);}
+.mt-c.correct .cl{background:var(--success);color:#fff;}
+.mt-c.wrong{background:var(--danger-light);border-color:var(--danger);color:var(--danger);}
+.mt-c.wrong .cl{background:var(--danger);color:#fff;}
+.mt-c:disabled{cursor:not-allowed;transform:none;}
+.mt-exp{display:none;margin-top:8px;padding:9px 13px;border-radius:8px;font-size:.85em;line-height:1.7;}
+.mt-exp.show{display:block;animation:fadeIn .2s ease;}
+.mt-exp.ok{background:var(--success-light);border-left:3px solid var(--success);}
+.mt-exp.ng{background:var(--danger-light);border-left:3px solid var(--danger);}
+.mt-block-result{text-align:center;font-size:.9em;font-weight:700;padding:8px;color:var(--text-sub);min-height:28px;}
+.mt-block-reset{font-family:inherit;background:#f1f5f9;border:1.5px solid #cbd5e1;color:#64748b;padding:5px 16px;border-radius:50px;cursor:pointer;font-size:.78em;margin-top:4px;}
+.mt-block-reset:hover{background:#e2e8f0;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+.fireworks-overlay{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden;}
+.fw-particle{position:absolute;border-radius:50%;animation:fw-fly linear forwards;}
+@keyframes fw-fly{0%{transform:translate(0,0) scale(1);opacity:1;}100%{transform:translate(var(--fx),var(--fy)) scale(0);opacity:0;}}
+.fail-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#dc2626;color:#fff;padding:10px 20px;border-radius:50px;font-size:.84em;font-weight:700;opacity:0;pointer-events:none;transition:all .3s;z-index:500;white-space:nowrap;}
+.fail-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.pass-time{font-size:1.4em;font-weight:700;color:var(--primary);margin-bottom:8px;}
+.lesson-end{background:var(--card);border:2px solid var(--accent);border-radius:var(--radius);padding:16px;margin:16px 0;text-align:center;}
+.lesson-end .end-title{font-size:.92em;font-weight:700;color:#92400e;margin-bottom:12px;}
+.lesson-end .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.lesson-end .links a{text-decoration:none;padding:8px 16px;border-radius:8px;font-size:.82em;font-weight:700;transition:.15s;border:1.5px solid;}
+.lesson-end .links a.main-link{background:var(--primary);color:#fff;border-color:var(--primary);}
+.lesson-end .links a.sub-link{background:#fff;color:var(--primary);border-color:var(--primary-mid);}
+.pagenav{display:flex;gap:8px;padding:16px 12px 0;max-width:720px;margin:0 auto;}
+.pagenav a{flex:1;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:12px 14px;text-decoration:none;color:var(--text);transition:all .15s;display:block;}
+.pagenav a:hover{border-color:var(--primary-mid);box-shadow:var(--shadow);}
+.pagenav a.next{text-align:right;border-color:var(--primary);background:var(--primary-light);}
+.pagenav a .label{display:block;font-size:.72em;color:var(--text-sub);margin-bottom:2px;}
+.pagenav a .title{display:block;font-size:.88em;font-weight:700;color:var(--primary);}
+.hanafubuki-overlay{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;}
+.petal{position:absolute;top:-20px;animation:fall linear forwards;opacity:.9;}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);}80%{opacity:.9;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+.pass-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s;}
+.pass-overlay.show{opacity:1;pointer-events:all;}
+.pass-dialog{background:#fff;border-radius:20px;padding:32px 28px;text-align:center;max-width:320px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,.25);transform:scale(.85);transition:transform .3s;}
+.pass-overlay.show .pass-dialog{transform:scale(1);}
+.pass-emoji{font-size:3em;margin-bottom:8px;}
+.pass-dialog h2{font-size:1.6em;font-weight:700;color:var(--success);margin-bottom:6px;}
+.pass-dialog p{font-size:.9em;color:var(--text-sub);margin-bottom:14px;}
+.pass-dialog .btn{font-family:inherit;padding:10px 24px;border-radius:50px;font-size:.88em;font-weight:700;cursor:pointer;border:2px solid var(--primary);background:var(--primary);color:#fff;}
+@media(max-width:480px){.stage{padding:12px 12px 4px;}.thinker-table,.compare-table{font-size:.76em;}.mt-c{font-size:.84em;}}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <span class="brand">🏛️ GAMBA 公民</span><span class="sep">|</span>
+  <a href="civics_index.html">📋 単元表</a>
+  <a href="c01l11.html">◀ L11へ</a>
+</nav>
+<header class="hero" style="background:linear-gradient(135deg,#4a1d96 0%,#7c3aed 50%,#a78bfa 100%);">
+  <div class="wrap">
+    <div class="crumb">人権と日本国憲法 / L12【第3章】</div>
+    <h1>基本的人権・国民の義務</h1>
+    <p class="sub">平等権・自由権・社会権・新しい権利・国民の三大義務を学びます。</p>
+    <div class="badges">
+      <span class="badge">⏱ 約7分</span>
+      <span class="badge">📖 3ユニット</span>
+      <span class="badge">✏️ ミニテスト各4問</span>
+    </div>
+  </div>
+</header>
+<div class="wrap"><main>
+
+<div class="unit">
+  <div class="unit-title"><span class="num">1</span>基本的人権の種類</div>
+  <div class="stage challenge" data-ch-id="u1" data-target="#l12-u1">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― タップして選び、空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+    <div class="read-box" id="l12-u1">
+      <p><span class="kw-blank" data-a="基本的人権">基本的人権</span>とは、人が人として生きるために生まれながらにもっている権利です。日本国憲法では「すべて国民は個人として尊重される」と定めています。</p>
+      <p>自由権は保障されていますが、「<span class="kw-blank" data-a="公共の福祉">公共の福祉</span>」（社会全体の利益）に反する場合は制限されることがあります。</p>
+      <p>憲法第25条（<span class="kw-blank" data-a="生存権">生存権</span>）には「すべて国民は、健康で文化的な<span class="kw-blank" data-a="最低限度">最低限度</span>の生活を営む権利を有する」と定められています。
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:.84em;margin-bottom:14px;">
+      <tr style="background:linear-gradient(135deg,#4a1d96,#7c3aed);color:#fff;"><th style="padding:8px 10px;">種類</th><th style="padding:8px 10px;">内容</th><th style="padding:8px 10px;">主な例</th></tr>
+      <tr><td style="padding:8px 10px;border:1px solid #e2e8f0;font-weight:700;color:#4a1d96;">平等権</td><td style="padding:8px 10px;border:1px solid #e2e8f0;">差別されない権利</td><td style="padding:8px 10px;border:1px solid #e2e8f0;font-size:.82em;">男女平等・人種差別の禁止</td></tr>
+      <tr style="background:#faf5ff;"><td style="padding:8px 10px;border:1px solid #e2e8f0;font-weight:700;color:#4a1d96;">自由権</td><td style="padding:8px 10px;border:1px solid #e2e8f0;">国家から干渉されない自由</td><td style="padding:8px 10px;border:1px solid #e2e8f0;font-size:.82em;">精神の自由（思想・信教・表現）<br>身体の自由・経済活動の自由</td></tr>
+      <tr><td style="padding:8px 10px;border:1px solid #e2e8f0;font-weight:700;color:#4a1d96;">社会権</td><td style="padding:8px 10px;border:1px solid #e2e8f0;">国が最低限の生活を保障</td><td style="padding:8px 10px;border:1px solid #e2e8f0;font-size:.82em;">生存権（第25条）・教育を受ける権利・労働基本権</td></tr>
+      <tr style="background:#faf5ff;"><td style="padding:8px 10px;border:1px solid #e2e8f0;font-weight:700;color:#4a1d96;">参政権</td><td style="padding:8px 10px;border:1px solid #e2e8f0;">人権を守るための権利</td><td style="padding:8px 10px;border:1px solid #e2e8f0;font-size:.82em;">選挙権・被選挙権・裁判を受ける権利</td></tr>
+    </table>
+    <div class="point-box">
+      <span class="label">★ ポイント</span>
+      <ul>
+        <li><strong>平等権</strong>…差別されない権利</li>
+        <li><strong>自由権</strong>…精神の自由・身体の自由・経済活動の自由</li>
+        <li><strong>社会権</strong>…生存権（第25条）・教育を受ける権利・労働基本権</li>
+        <li><strong>参政権</strong>…選挙権・被選挙権</li>
+        <li>自由権も<strong>公共の福祉</strong>に反する場合は制限される</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ranking"><h3>🏆 ベストタイム</h3><ul id="ranking-u1" class="ranking-list"></ul></div>
+  <div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト①（全4問）</div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問1</span>「すべて国民は、健康で文化的な最低限度の生活を営む権利を有する」と定めた条文は何権を保障していますか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">自由権</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">平等権</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">社会権（生存権）</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">参政権</span></button>
+      </div>
+      <div class="mt-exp">正解はウの社会権（生存権）です。憲法第25条に定められています。「健康で文化的な最低限度の生活」という表現はそのまま入試に出ます。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問2</span>思想・良心の自由や信教の自由は、自由権の中のどの分類に入りますか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">身体の自由</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">イ</span><span class="ct">精神の自由</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">経済活動の自由</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">社会的自由</span></button>
+      </div>
+      <div class="mt-exp">正解はイの精神の自由です。自由権は精神の自由・身体の自由・経済活動の自由の3つに分けられます。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問3</span>選挙権や被選挙権は何権にあたりますか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">自由権</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">社会権</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">平等権</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">エ</span><span class="ct">参政権</span></button>
+      </div>
+      <div class="mt-exp">正解はエの参政権です。選挙権（投票する権利）・被選挙権（選挙に出る権利）が含まれます。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問4</span>自由権が「公共の福祉」に反する場合に制限される例として、最も適切なものはどれですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">国民の宗教を政府が決める</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">男女で賃金に差をつける</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">他人に危害を加える恐れのある営業を制限する</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">貧しい人の生活費を削減する</span></button>
+      </div>
+      <div class="mt-exp">正解はウです。公共の福祉とは「社会全体の利益」のことです。自分の自由が他者の権利を侵害する場合は制限されます。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-1"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+  </div>
+</div>
+<div class="unit">
+  <div class="unit-title"><span class="num">2</span>新しい権利</div>
+  <div class="stage challenge" data-ch-id="u2" data-target="#l12-u2">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― タップして選び、空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+    <div class="read-box" id="l12-u2">
+      <p>憲法制定当時には想定されていなかった権利が、社会の変化とともに主張されるようになりました。これを<span class="kw-blank" data-a="新しい権利">新しい権利</span>といいます。</p>
+      <p><span class="kw-blank" data-a="環境権">環境権</span>は、良好な環境を享受する権利です。大気・水・日照・自然の景観などを守る権利です。</p>
+      <p><span class="kw-blank" data-a="知る権利">知る権利</span>は、国や地方公共団体が持つ情報の公開を求める権利です。2001年に<strong>情報公開法</strong>が施行されました。</p>
+      <p><span class="kw-blank" data-a="プライバシーの権利">プライバシーの権利</span>は、私生活や個人情報を勝手に公開されない権利です。2003年に<strong>個人情報保護法</strong>が制定されました。
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ ポイント</span>
+      <ul>
+        <li><strong>環境権</strong>…良好な環境を享受する権利</li>
+        <li><strong>知る権利</strong>…行政情報の公開を求める権利→<strong>情報公開法</strong>（2001年）</li>
+        <li><strong>プライバシーの権利</strong>…個人情報を公開されない権利→<strong>個人情報保護法</strong>（2003年）</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ranking"><h3>🏆 ベストタイム</h3><ul id="ranking-u2" class="ranking-list"></ul></div>
+  <div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト②（全4問）</div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問5</span>国や地方公共団体が持つ情報の公開を求める権利を何といいますか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">プライバシーの権利</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">環境権</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">知る権利</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">自己情報コントロール権</span></button>
+      </div>
+      <div class="mt-exp">正解はウの知る権利です。2001年に情報公開法が施行され、国民が行政機関に情報の公開を求めることができるようになりました。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問6</span>私生活や個人情報を勝手に公開されない権利を何といいますか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">知る権利</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">環境権</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">プライバシーの権利</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">生存権</span></button>
+      </div>
+      <div class="mt-exp">正解はウのプライバシーの権利です。2003年に個人情報保護法が制定されました。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問7</span>2001年に施行された、行政情報の公開を求めることができる法律を何といいますか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">個人情報保護法</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">通信傍受法</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">情報公開法</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">プライバシー保護法</span></button>
+      </div>
+      <div class="mt-exp">正解はウの情報公開法（2001年）です。個人情報保護法（2003年）との区別が大切です。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問8</span>良好な環境を享受する権利を何といいますか。</div>
+      <div class="mt-choices">
+        <button class="mt-c" data-correct="true"><span class="cl">ア</span><span class="ct">環境権</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">知る権利</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">社会権</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">プライバシーの権利</span></button>
+      </div>
+      <div class="mt-exp">正解はアの環境権です。大気・水・日照・自然の景観などを享受する権利で、新しい権利のひとつです。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-2"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+  </div>
+</div>
+<div class="unit">
+  <div class="unit-title"><span class="num">3</span>国民の三大義務</div>
+  <div class="stage challenge" data-ch-id="u3" data-target="#l12-u3">
+    <div class="stage-head">
+      <span class="stage-label">📖 説明</span>
+      <div class="stage-actions">
+        <span class="challenge-timer" style="display:none;">0:00.0</span>
+        <button class="ch-btn start">🎯 チャレンジ開始</button>
+        <button class="ch-btn judge" style="display:none;">✓ 判定</button>
+        <button class="ch-btn example" style="display:none;">📖 手本</button>
+        <button class="ch-btn reset" style="display:none;">↻ リセット</button>
+        <button class="ch-btn cancel" style="display:none;">⏹ 中断</button>
+      </div>
+    </div>
+    <div class="word-bank-inline">
+      <div class="wb-title">📚 語群 ― タップして選び、空欄をタップ！</div>
+      <div class="wb-words"></div>
+    </div>
+    <div class="read-box" id="l12-u3">
+      <p>日本国憲法は権利だけでなく、国民が守らなければならない義務も定めています。これを<strong>国民の三大義務</strong>といいます。</p>
+      <p>第27条：<span class="kw-blank" data-a="勤労の義務">勤労の義務</span>。「すべて国民は、勤労の権利を有し、義務を負ふ」と定められています。勤労は権利と義務の両方です。</p>
+      <p>第30条：<span class="kw-blank" data-a="納税の義務">納税の義務</span>。国や地方公共団体の活動を支えるために税金を納める義務です。</p>
+      <p>第26条：保護する子女に<span class="kw-blank" data-a="普通教育">普通教育</span>を受けさせる義務。「教育を受ける義務」ではなく「保護する子女に受けさせる義務」が正確な表現です。
+    </div>
+
+    <div class="point-box">
+      <span class="label">★ ポイント</span>
+      <ul>
+        <li>三大義務：<strong>勤労の義務・納税の義務・普通教育を受けさせる義務</strong></li>
+        <li>「教育を受ける義務」ではなく「<strong>子女に普通教育を受けさせる義務</strong>」が正確</li>
+        <li>勤労は「義務」であると同時に「<strong>権利</strong>」でもある（第27条）</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ranking"><h3>🏆 ベストタイム</h3><ul id="ranking-u3" class="ranking-list"></ul></div>
+  <div class="minitest-block">
+    <div class="mt-block-title">✏️ ミニテスト③（全4問）</div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問9</span>日本国憲法が定める国民の三大義務として正しいものはどれですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">勤労・納税・選挙</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">勤労・納税・教育を受ける義務</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">勤労・納税・子女に普通教育を受けさせる義務</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">納税・兵役・教育</span></button>
+      </div>
+      <div class="mt-exp">正解はウです。「教育を受ける義務」ではなく「保護する子女に普通教育を受けさせる義務」が正確です。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問10</span>納税の義務について定めた条文はどれですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">第25条</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">第26条</span></button>
+        <button class="mt-c"><span class="cl">ウ</span><span class="ct">第27条</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">エ</span><span class="ct">第30条</span></button>
+      </div>
+      <div class="mt-exp">正解はエの第30条です。第25条は生存権、第26条は教育、第27条は勤労です。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問11</span>勤労について、日本国憲法が定めていることとして正しいものはどれですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">勤労は義務のみで権利ではない</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">勤労は権利のみで義務ではない</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">勤労は権利であると同時に義務でもある</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">勤労の規定は憲法にない</span></button>
+      </div>
+      <div class="mt-exp">正解はウです。第27条に「すべて国民は、勤労の権利を有し、義務を負ふ」と定められています。</div>
+    </div>
+    <div class="minitest">
+      <div class="mt-stem"><span class="mt-num">問12</span>憲法第26条に定められている内容として正しいものはどれですか。</div>
+      <div class="mt-choices">
+        <button class="mt-c"><span class="cl">ア</span><span class="ct">納税の義務</span></button>
+        <button class="mt-c"><span class="cl">イ</span><span class="ct">勤労の権利と義務</span></button>
+        <button class="mt-c" data-correct="true"><span class="cl">ウ</span><span class="ct">教育を受ける権利・子女に普通教育を受けさせる義務</span></button>
+        <button class="mt-c"><span class="cl">エ</span><span class="ct">生存権</span></button>
+      </div>
+      <div class="mt-exp">正解はウです。第26条は教育に関する条文で、①教育を受ける権利と②普通教育を受けさせる義務の2点が定められています。</div>
+    </div>
+    <div class="mt-block-result" id="mt-result-3"></div>
+    <div style="text-align:center;"><button class="mt-block-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+  </div>
+</div>
+<div class="lesson-end">
+  <div class="end-title">🎉 L12 完了！次に進もう</div>
+  <div class="links">
+    <a href="c01l12_practice.html" class="main-link">📝 練習問題へ</a>
+    <a href="c01l13.html" class="sub-link">▶ L13へ</a>
+    <a href="civics_index.html" class="sub-link">📋 単元表へ</a>
+  </div>
+</div>
+<nav class="pagenav">
+  <a href="c01l11.html"><span class="label">◀ L11</span><span class="title">三大原則・第9条・憲法改正</span></a>
+  <a href="c01l12_practice.html" class="next"><span class="label">NEXT ▶</span><span class="title">練習問題</span></a>
+</nav>
+</main></div>
+<div class="fail-toast" id="fail-toast"></div>
+<div class="hanafubuki-overlay" id="hanafubuki"></div>
+<div class="pass-overlay" id="pass-overlay">
+  <div class="pass-dialog">
+    <div class="pass-emoji">🌸</div><h2>合　格！</h2>
+    <div class="pass-time" id="pass-time-display"></div>
+    <p id="pass-msg">全問正解！すばらしい！</p>
+    <button class="btn" onclick="closePass()">つぎへ進む</button>
+  </div>
+</div>
+<script>
+const RANKING_MAX=5;
+document.querySelectorAll('.stage.challenge').forEach(function(stage){
+  var sel=null,tmr=null,t0=0;
+  var cid=stage.dataset.chId,tsel=stage.dataset.target;
+  var wbEl=stage.querySelector('.wb-words'),telEl=stage.querySelector('.challenge-timer');
+  var bS=stage.querySelector('.ch-btn.start'),bJ=stage.querySelector('.ch-btn.judge');
+  var bE=stage.querySelector('.ch-btn.example'),bR=stage.querySelector('.ch-btn.reset'),bC=stage.querySelector('.ch-btn.cancel');
+  var rb=document.querySelector(tsel);
+  if(!rb)return;
+  function getBlanks(){return rb.querySelectorAll('.kw-blank');}
+  function getAnss(){return Array.from(getBlanks()).map(function(b){return b.dataset.a;});}
+  function stopTmr(){if(tmr){clearInterval(tmr);tmr=null;}}
+  function pickW(btn){stage.querySelectorAll('.wb-word').forEach(function(w){w.classList.remove('selected-word');});if(sel===btn){sel=null;return;}btn.classList.add('selected-word');sel=btn;}
+  function fillB(b){
+    if(!sel)return;
+    var prev=b.dataset.filled;
+    if(prev){stage.querySelectorAll('.wb-word').forEach(function(w){if(w.textContent===prev&&w.classList.contains('used'))w.classList.remove('used');});}
+    b.textContent=sel.textContent;b.dataset.filled=sel.textContent;
+    b.classList.add('selected');b.classList.remove('correct-blink','wrong-blink');
+    sel.classList.add('used');sel.classList.remove('selected-word');sel=null;
+  }
+  function endCh(ok){
+    stopTmr();stage.classList.remove('challenge-active');
+    if(bS)bS.style.display='';if(bJ)bJ.style.display='none';if(bE)bE.style.display='none';if(bR)bR.style.display='none';if(bC)bC.style.display='none';if(telEl)telEl.style.display='none';
+    if(!ok){var ans=getAnss();getBlanks().forEach(function(b,i){b.textContent=ans[i];});}
+  }
+  if(bS)bS.addEventListener('click',function(){
+    sel=null;stage.classList.add('challenge-active');
+    var ans=getAnss();
+    getBlanks().forEach(function(b){b.textContent='　　';b.classList.remove('selected','correct-blink','wrong-blink');b.dataset.filled='';});
+    var ws=chShuffle(Array.from(new Set(ans)));wbEl.innerHTML='';
+    ws.forEach(function(w){var btn=document.createElement('button');btn.className='wb-word';btn.textContent=w;btn.addEventListener('click',function(){pickW(btn);});wbEl.appendChild(btn);});
+    if(bS)bS.style.display='none';if(bJ)bJ.style.display='';if(bE)bE.style.display='';if(bR)bR.style.display='';if(bC)bC.style.display='';if(telEl)telEl.style.display='';
+    t0=Date.now();stopTmr();tmr=setInterval(function(){if(telEl)telEl.textContent=chFmt(Date.now()-t0);},100);
+    getBlanks().forEach(function(b){var f=b.cloneNode(true);b.parentNode.replaceChild(f,b);f.textContent='　　';f.dataset.filled='';f.classList.remove('selected','correct-blink','wrong-blink');f.addEventListener('click',function(){fillB(f);});});
+  });
+  if(bJ)bJ.addEventListener('click',function(){
+    var ans=getAnss();var ok=true;
+    getBlanks().forEach(function(b,i){
+      if(b.dataset.filled===ans[i]){b.classList.add('correct-blink');b.classList.remove('wrong-blink','selected');}
+      else{b.classList.add('wrong-blink');b.classList.remove('correct-blink','selected');ok=false;
+        var w=b.dataset.filled;
+        if(w){stage.querySelectorAll('.wb-word').forEach(function(bw){if(bw.textContent===w&&bw.classList.contains('used'))bw.classList.remove('used','selected-word');});b.textContent='　　';b.dataset.filled='';}
+      }
+    });
+    if(ok){stopTmr();var ms=Date.now()-t0;chSaveR(cid,ms);chShowR(cid);endCh(true);chShowPassC(chFmt(ms));}
+    else{chShowFT('まだ間違いがあります！');}
+  });
+  if(bE)bE.addEventListener('click',function(){stopTmr();var ans=getAnss();getBlanks().forEach(function(b,i){b.textContent=ans[i];b.dataset.filled=ans[i];b.classList.remove('selected','wrong-blink');b.classList.add('correct-blink');});stage.querySelectorAll('.wb-word').forEach(function(w){w.classList.add('used');});});
+  if(bR)bR.addEventListener('click',function(){stopTmr();endCh(false);setTimeout(function(){if(bS)bS.click();},80);});
+  if(bC)bC.addEventListener('click',function(){endCh(false);});
+});
+function chSaveR(id,ms){var k='gcr_l12_'+id;var a=JSON.parse(localStorage.getItem(k)||'[]');a.push(ms);a.sort(function(x,y){return x-y;});a=a.slice(0,RANKING_MAX);localStorage.setItem(k,JSON.stringify(a));}
+function chShowR(id){var k='gcr_l12_'+id;var a=JSON.parse(localStorage.getItem(k)||'[]');var ul=document.getElementById('ranking-'+id);if(ul)ul.innerHTML=a.map(function(ms,i){return '<li>'+(i+1)+'位：'+chFmt(ms)+'</li>';}).join('')||'<li>まだ記録がありません</li>';}
+function chFmt(ms){var s=Math.floor(ms/1000),d=Math.floor((ms%1000)/100);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'.'+d;}
+function chShowPassC(t){var el=document.getElementById('pass-time-display');if(el)el.textContent='⏱ '+t;showPass('チャレンジ完了！');}
+function chShowFT(msg){var t=document.getElementById('fail-toast');if(t){t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2500);}}
+function chShuffle(arr){for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;}return arr;}
+
+document.querySelectorAll('.minitest').forEach(function(mt){
+  var exp=mt.querySelector('.mt-exp');
+  var btns=mt.querySelectorAll('.mt-c');
+  btns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(btn.disabled)return;
+      btns.forEach(function(b){b.disabled=true;});
+      var ok=btn.dataset.correct==='true';
+      if(ok){btn.classList.add('correct');if(exp){exp.classList.add('show','ok');}miniHanafubuki();}
+      else{btn.classList.add('wrong');if(exp){exp.classList.add('show','ng');}btns.forEach(function(b){if(b.dataset.correct==='true')b.classList.add('correct');});}
+      checkBlockResult(mt.closest('.minitest-block'));
+    });
+  });
+});
+function checkBlockResult(block){
+  var tests=block.querySelectorAll('.minitest');
+  var resultEl=block.querySelector('.mt-block-result');
+  var correct=0,answered=0;
+  tests.forEach(function(t){var c=t.querySelector('.mt-c.correct,.mt-c.wrong');if(!c)return;answered++;if(c.classList.contains('correct'))correct++;});
+  if(answered<tests.length)return;
+  if(correct===tests.length){resultEl.innerHTML='🎉 全問正解！';resultEl.style.color='var(--success)';checkAllDone();}
+  else{resultEl.innerHTML=correct+'/'+tests.length+'問 正解。';resultEl.style.color='var(--danger)';}
+}
+function checkAllDone(){
+  var blocks=document.querySelectorAll('.minitest-block');var allDone=true;
+  blocks.forEach(function(b){var res=b.querySelector('.mt-block-result');if(!res||res.textContent.indexOf('全問正解')<0)allDone=false;});
+  if(allDone){launchFireworks();setTimeout(function(){showPass('全ミニテスト完了！');},600);}
+}
+function resetBlock(btn){
+  var block=btn.closest('.minitest-block');
+  block.querySelectorAll('.mt-c').forEach(function(b){b.classList.remove('correct','wrong');b.disabled=false;});
+  block.querySelectorAll('.mt-exp').forEach(function(e){e.classList.remove('show','ok','ng');});
+  var r=block.querySelector('.mt-block-result');if(r){r.innerHTML='';r.style.color='';}
+}
+function launchFireworks(){
+  var fwEl=document.getElementById('fireworks-overlay');
+  if(!fwEl){fwEl=document.createElement('div');fwEl.id='fireworks-overlay';fwEl.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden;';document.body.appendChild(fwEl);}
+  fwEl.innerHTML='';
+  var colors=['#f59e0b','#ef4444','#3b82f6','#10b981','#8b5cf6','#f97316','#ec4899','#facc15','#fff'];
+  for(var b=0;b<12;b++){
+    (function(b){setTimeout(function(){
+      var cx=15+Math.random()*70,cy=10+Math.random()*60;
+      var cnt=22+Math.floor(Math.random()*18);
+      var c1=colors[Math.floor(Math.random()*colors.length)];
+      var c2=colors[Math.floor(Math.random()*colors.length)];
+      for(var i=0;i<cnt;i++){
+        var angle=(360/cnt)*i+Math.random()*10;
+        var dist=60+Math.random()*90;
+        var rad=angle*Math.PI/180;
+        var p=document.createElement('div');
+        p.style.cssText='position:absolute;border-radius:50%;animation:fw-fly linear forwards;left:'+cx+'vw;top:'+cy+'vh;width:'+(3+Math.random()*5)+'px;height:'+(3+Math.random()*5)+'px;background:'+(i%2===0?c1:c2)+';--fx:'+(Math.cos(rad)*dist)+'px;--fy:'+(Math.sin(rad)*dist)+'px;animation-duration:'+(0.6+Math.random()*0.7)+'s;';
+        fwEl.appendChild(p);
+      }
+    },b*180);})(b);
+  }
+  setTimeout(function(){if(fwEl)fwEl.innerHTML='';},4500);
+}
+function miniHanafubuki(){
+  var c=document.getElementById('hanafubuki');
+  var p=['🌸','⭐','✨','🎉','💮','🎊','🌷','🏆'];
+  for(var i=0;i<28;i++){
+    var el=document.createElement('div');el.className='petal';
+    el.textContent=p[Math.floor(Math.random()*p.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(1.2+Math.random()*1.5)+'s';
+    el.style.animationDelay=(Math.random()*0.6)+'s';
+    el.style.fontSize=(.8+Math.random()*1.0)+'em';
+    c.appendChild(el);
+  }
+  setTimeout(function(){Array.from(c.children).slice(0,28).forEach(function(el){el.remove();});},3000);
+}
+function showPass(msg){
+  launchHanafubuki();
+  document.getElementById('pass-msg').textContent=msg;
+  document.getElementById('pass-overlay').classList.add('show');
+}
+function closePass(){document.getElementById('pass-overlay').classList.remove('show');}
+function launchHanafubuki(){
+  var c=document.getElementById('hanafubuki');c.innerHTML='';
+  var p=['🌸','📜','⚖️','✨','⭐','🎊','🎉','💮','🌷','🎀','🏆','📖'];
+  for(var i=0;i<65;i++){
+    var el=document.createElement('div');el.className='petal';
+    el.textContent=p[Math.floor(Math.random()*p.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(2+Math.random()*2.5)+'s';
+    el.style.animationDelay=(Math.random()*1.5)+'s';
+    el.style.fontSize=(.9+Math.random()*1.2)+'em';
+    c.appendChild(el);
+  }
+  setTimeout(function(){c.innerHTML='';},5500);
+}
+document.querySelectorAll('.kw[data-tip]').forEach(function(kw){
+  kw.setAttribute('tabindex','0');
+  kw.addEventListener('touchstart',function(e){e.preventDefault();kw.focus();},{passive:false});
+});
+chShowR('u1');chShowR('u2');chShowR('u3');
+
+chShowR('u1');chShowR('u2');chShowR('u3');</script>
+</body>
+</html>
